@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "gtapexadditions:block/casing/hearth_casing_top",
+    "bottom": "gtapexadditions:block/casing/hearth_casing_bottom",
+    "side": "gtapexadditions:block/casing/hearth_casing"
+  }
+}

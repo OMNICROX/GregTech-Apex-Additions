@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "gtapexadditions:block/casing/incoloy_ds_fluid_containment_block"
+  }
+}

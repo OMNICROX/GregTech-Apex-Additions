@@ -1,0 +1,6 @@
+{
+  "parent": "gtceu:block/overlay/front",
+  "textures": {
+    "overlay": "gtapexadditions:block/overlay/bec/condensate_detector_hatch"
+  }
+}

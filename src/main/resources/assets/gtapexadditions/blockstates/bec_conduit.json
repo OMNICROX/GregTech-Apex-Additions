@@ -1,0 +1,57 @@
+{
+ "multipart": [
+  {
+   "apply": {
+    "model": "gtapexadditions:block/bec_conduit_core"
+   }
+  },
+  {
+   "when": {
+    "north": "true"
+   },
+   "apply": {
+    "model": "gtapexadditions:block/bec_conduit_north"
+   }
+  },
+  {
+   "when": {
+    "south": "true"
+   },
+   "apply": {
+    "model": "gtapexadditions:block/bec_conduit_south"
+   }
+  },
+  {
+   "when": {
+    "west": "true"
+   },
+   "apply": {
+    "model": "gtapexadditions:block/bec_conduit_west"
+   }
+  },
+  {
+   "when": {
+    "east": "true"
+   },
+   "apply": {
+    "model": "gtapexadditions:block/bec_conduit_east"
+   }
+  },
+  {
+   "when": {
+    "down": "true"
+   },
+   "apply": {
+    "model": "gtapexadditions:block/bec_conduit_down"
+   }
+  },
+  {
+   "when": {
+    "up": "true"
+   },
+   "apply": {
+    "model": "gtapexadditions:block/bec_conduit_up"
+   }
+  }
+ ]
+}

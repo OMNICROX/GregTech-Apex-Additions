@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "gtapexadditions:block/casing/energy_sustainment_matrix_uev"
+  }
+}

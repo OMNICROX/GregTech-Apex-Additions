@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "gtapexadditions:block/beamline_pipe"
+    },
+    "axis=z": {
+      "model": "gtapexadditions:block/beamline_pipe",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "gtapexadditions:block/beamline_pipe",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

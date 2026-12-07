@@ -1,0 +1,24 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.omnicrox.gtaa.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "ForgeOfGodsStarFuelMixin",
+    "SteamSpeedMixin",
+    "PatternCasingFirstMixin",
+    "BlockPatternInvoker",
+    "AutoBuildCasingFirstMixin",
+    "GlassTierElectricMixin",
+    "GlassTierWorkingMixin",
+    "HnnSimCostMixin",
+    "InsaneCellTypesMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  },
+  "client": [
+    "MouseHandlerScrollMixin",
+    "ClientCommandClickMixin"
+  ]
+}

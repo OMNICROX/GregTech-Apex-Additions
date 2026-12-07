@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "gtapexadditions:block/casing/containment_field_machine_casing"
+  }
+}

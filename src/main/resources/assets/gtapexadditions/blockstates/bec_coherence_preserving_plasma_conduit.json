@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "axis=x": { "model": "gtapexadditions:block/bec_coherence_preserving_plasma_conduit_horizontal", "x": 90, "y": 90 },
+    "axis=y": { "model": "gtapexadditions:block/bec_coherence_preserving_plasma_conduit" },
+    "axis=z": { "model": "gtapexadditions:block/bec_coherence_preserving_plasma_conduit_horizontal", "x": 90 }
+  }
+}

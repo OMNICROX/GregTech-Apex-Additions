@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "gtapexadditions:block/superconducting_magnet_solenoid_uev"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "gtapexadditions:block/casing/tesla_secondary_windings_top",
+    "side": "gtapexadditions:block/casing/tesla_secondary_windings"
+  }
+}

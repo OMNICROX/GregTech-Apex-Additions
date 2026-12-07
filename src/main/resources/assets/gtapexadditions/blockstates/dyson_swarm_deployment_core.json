@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "gtapexadditions:block/dyson_swarm_deployment_core"
+    }
+  }
+}

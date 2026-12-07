@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "gtapexadditions:item/eternity_bottle"
+  },
+  "loader": "gtapexadditions:cosmic",
+  "cosmic": {
+    "mask": "gtapexadditions:item/eternity_bottle_mask"
+  }
+}

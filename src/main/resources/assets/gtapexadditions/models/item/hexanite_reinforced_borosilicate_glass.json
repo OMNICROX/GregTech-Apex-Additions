@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "gtapexadditions:block/casing/hexanite_reinforced_borosilicate_glass"
+  },
+  "render_type": "minecraft:translucent"
+}

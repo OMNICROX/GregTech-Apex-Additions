@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "gtapexadditions:block/casing/wash_plant_casing",
+    "end": "gtapexadditions:block/casing/wash_plant_casing_top"
+  }
+}

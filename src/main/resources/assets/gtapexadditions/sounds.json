@@ -1,0 +1,10 @@
+{
+  "lhc_spin_up": {
+    "subtitle": "subtitles.gtapexadditions.lhc_spin_up",
+    "sounds": [
+      {
+        "name": "gtapexadditions:lhc_spin_up"
+      }
+    ]
+  }
+}

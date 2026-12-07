@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "gtapexadditions:block/casing/dyson_swarm_control_secondary",
+    "end": "gtapexadditions:block/casing/dyson_swarm_control_secondary_top"
+  }
+}

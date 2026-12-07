@@ -1,0 +1,6 @@
+{
+  "parent": "gtceu:block/overlay/front",
+  "textures": {
+    "overlay": "gtapexadditions:block/overlay/bec/node_controller_hatch"
+  }
+}

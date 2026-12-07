@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "end": "gtapexadditions:block/casing/energy_conduction_glass_top",
+    "side": "gtapexadditions:block/casing/energy_conduction_glass"
+  }
+}

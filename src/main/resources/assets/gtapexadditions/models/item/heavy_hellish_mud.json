@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "gtapexadditions:item/heavy_hellish_mud"
+  }
+}

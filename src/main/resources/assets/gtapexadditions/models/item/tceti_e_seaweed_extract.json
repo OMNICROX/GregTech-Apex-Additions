@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "gtapexadditions:item/tceti_e_seaweed_extract"
+  }
+}

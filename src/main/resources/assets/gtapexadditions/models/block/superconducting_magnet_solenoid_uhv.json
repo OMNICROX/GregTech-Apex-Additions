@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "gtapexadditions:block/beamline/solenoid_uhv_top",
+    "side": "gtapexadditions:block/beamline/solenoid_uhv_side"
+  }
+}

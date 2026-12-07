@@ -1,0 +1,9257 @@
+{
+ "recipes": [
+  {
+   "id": "planned:cosmic_bh",
+   "t": "gtapexadditions:neutronium_compression",
+   "tier": 9,
+   "i": [
+    [
+     "gtceu:neutronium_ingot"
+    ],
+    [
+     "avaritia:crystal_matrix_ingot"
+    ]
+   ],
+   "o": [
+    "gtca:cosmic_neutronium_ingot"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "planned:cosmic_eic",
+   "t": "gtapexadditions:electric_implosion",
+   "tier": 9,
+   "i": [
+    [
+     "gtceu:neutronium_dust"
+    ],
+    [
+     "gtceu:nether_star_dust"
+    ]
+   ],
+   "o": [
+    "gtca:cosmic_neutronium_dust"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:alloy_blast_smelter/ported/prismatic_naquadah",
+   "t": "gtceu:alloy_blast_smelter",
+   "tier": 6,
+   "d": 400,
+   "i": [
+    [
+     "gtceu:enriched_naquadah_dust"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:prismatic_acid"
+   ],
+   "fo": [
+    "gtapexadditions:prismatic_naquadah"
+   ]
+  },
+  {
+   "id": "gtapexadditions:bec_condensate_entangling/bec/entangle_transcendentmetal",
+   "t": "gtapexadditions:bec_condensate_entangling",
+   "tier": 12,
+   "d": 1600,
+   "i": [],
+   "o": [],
+   "fi": [
+    "gtna:transcendent_metal"
+   ],
+   "fo": [
+    "gtapexadditions:entangled_transcendentmetal"
+   ]
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/dimethyl_terephthalate",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 4,
+   "d": 250,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:terephthalic_acid",
+    "gtceu:methanol",
+    "gtceu:sulfuric_acid"
+   ],
+   "fo": [
+    "gtapexadditions:dimethyl_terephthalate",
+    "gtceu:diluted_sulfuric_acid"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembly_line/gtnl_wireless/gemini_containment_system",
+   "t": "gtceu:assembly_line",
+   "tier": 10,
+   "d": 1200,
+   "i": [
+    [
+     "gtceu:large_packer"
+    ],
+    [
+     "gtceu:uhv_packer"
+    ],
+    [
+     "gtapexadditions:advanced_iridium_plated_casing"
+    ],
+    [
+     "gtceu:uhv_electric_motor"
+    ],
+    [
+     "gtceu:uhv_electric_piston"
+    ],
+    [
+     "gtceu:gravi_star"
+    ],
+    [
+     "gtca:optical_supercomputer",
+     "gtna:optical_computer",
+     "gtna:exotic_assembly"
+    ],
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ],
+    [
+     "gtna:laser_lens_special"
+    ],
+    [
+     "gtna:silver_nanites"
+    ],
+    [
+     "gtceu:ruthenium_trinium_americium_neutronate_hex_wire"
+    ],
+    [
+     "gtceu:dense_neutronium_plate"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:gemini_containment_system"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtceu:lubricant",
+    "gtceu:polybenzimidazole",
+    "gtceu:pcb_coolant"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/nano_resin/lanthanum",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:lanthanum_dust"
+    ],
+    [
+     "gtceu:graphene_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:p507"
+   ],
+   "fo": [
+    "gtapexadditions:lanthanum_extracting_nano_resin"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembly_line/bec/bec_teleportation_node",
+   "t": "gtceu:assembly_line",
+   "tier": 12,
+   "d": 3000,
+   "i": [
+    [
+     "gtapexadditions:bec_coherence_preserving_plasma_conduit"
+    ],
+    [
+     "gtapexadditions:los_connector_hatch"
+    ],
+    [
+     "gtceu:uxv_conveyor_module"
+    ],
+    [
+     "gtceu:uxv_robot_arm"
+    ],
+    [
+     "gtapexadditions:cosmic_assembly",
+     "gtapexadditions:transcendent_processor",
+     "gtna:exotic_mainframe"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bec_teleportation_node"
+   ],
+   "fi": [
+    "gtceu:soldering_alloy",
+    "avaritia_integration:infinity",
+    "gtna:transcendent_metal"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:bec_condensate_assembly/bec/node/coherence_preserving_plasma_conduit",
+   "t": "gtapexadditions:bec_condensate_assembly",
+   "tier": 0,
+   "d": 18238,
+   "i": [
+    [
+     "gtapexadditions:pur_quark_pipe"
+    ],
+    [
+     "gtapexadditions:bec_peace_enforcement_casing"
+    ],
+    [
+     "gtceu:neutronium_huge_fluid_pipe"
+    ],
+    [
+     "gtapexadditions:gravity_stabilization_casing"
+    ],
+    [
+     "gtca:cosmic_neutronium_foil"
+    ],
+    [
+     "gtceu:uiv_electric_pump"
+    ],
+    [
+     "gtceu:naquadah_alloy_rotor"
+    ],
+    [
+     "gtceu:naquadah_alloy_rotor"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bec_coherence_preserving_plasma_conduit"
+   ],
+   "fi": [
+    "gtapexadditions:entangled_chromaticglass",
+    "gtapexadditions:entangled_infinity",
+    "gtapexadditions:entangled_celestialtungsten"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/spirited_crystal_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:spirited_crystal_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:spirited_crystal_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:vacuum_freezer/ported/prismatic_acid",
+   "t": "gtceu:vacuum_freezer",
+   "tier": 7,
+   "d": 500,
+   "i": [],
+   "o": [],
+   "fi": [
+    "gtapexadditions:prismatic_gas",
+    "gtceu:liquid_air"
+   ],
+   "fo": [
+    "gtapexadditions:prismatic_acid"
+   ]
+  },
+  {
+   "id": "gtapexadditions:bec_condensate_entangling/bec/entangle_chromaticglass",
+   "t": "gtapexadditions:bec_condensate_entangling",
+   "tier": 10,
+   "d": 800,
+   "i": [],
+   "o": [],
+   "fi": [
+    "gtna:chronomatic_glass"
+   ],
+   "fo": [
+    "gtapexadditions:entangled_chromaticglass"
+   ]
+  },
+  {
+   "id": "gtapexadditions:space_assembler/dyson_sphere_program/solar_sail_128",
+   "t": "gtapexadditions:space_assembler",
+   "tier": 0,
+   "d": 18238,
+   "i": [
+    [
+     "gtapexadditions:cosmic_computer",
+     "gtapexadditions:transcendent_assembly"
+    ],
+    [
+     "gtceu:graphene_foil"
+    ],
+    [
+     "gtceu:neutronium_wafer"
+    ],
+    [
+     "gtceu:opv_emitter"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:solar_sail"
+   ],
+   "fi": [
+    "gtceu:silicon",
+    "gtna:magnetohydrodynamically_constrained_star_matter",
+    "gtna:universium"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/ethylene_glycol",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 3,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:ethylene_oxide",
+    "minecraft:water"
+   ],
+   "fo": [
+    "gtapexadditions:ethylene_glycol"
+   ]
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/unknown_nutrient_agar",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 9,
+   "d": 600,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:agar_dust"
+    ],
+    [
+     "gtceu:stem_cells"
+    ],
+    [
+     "gtceu:meat_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtceu:sterilized_growth_medium"
+   ],
+   "fo": [
+    "gtapexadditions:unknown_nutrient_agar"
+   ]
+  },
+  {
+   "id": "gtapexadditions:dsp_launch/dyson_sphere_program/launch_small_launch_vehicle",
+   "t": "gtapexadditions:dsp_launch",
+   "tier": 0,
+   "d": 15649,
+   "i": [
+    [
+     "gtapexadditions:small_launch_vehicle"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:empty_small_launch_vehicle"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:distillation_tower/ported/nether_semifluid_distillation",
+   "t": "gtceu:distillation_tower",
+   "tier": 5,
+   "d": 480,
+   "i": [],
+   "o": [
+    "gtapexadditions:heavy_hellish_mud"
+   ],
+   "fi": [
+    "gtapexadditions:nether_semifluid"
+   ],
+   "fo": [
+    "gtapexadditions:nefarious_gas",
+    "gtceu:coal_gas",
+    "gtceu:sulfur_trioxide",
+    "gtceu:sulfur_dioxide",
+    "gtceu:nitrogen_dioxide",
+    "gtceu:neon"
+   ]
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/pulsating_alloy_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:pulsating_alloy_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:pulsating_alloy_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/gtnl_wireless/superconducting_magnetic_presser",
+   "t": "gtceu:assembly_line",
+   "tier": 10,
+   "d": 1200,
+   "i": [
+    [
+     "gtceu:large_material_press"
+    ],
+    [
+     "gtceu:uhv_forming_press"
+    ],
+    [
+     "gtapexadditions:shielded_accelerator_casing"
+    ],
+    [
+     "gtapexadditions:advanced_iridium_plated_casing"
+    ],
+    [
+     "gtapexadditions:extreme_density_casing"
+    ],
+    [
+     "gtceu:uhv_electric_motor"
+    ],
+    [
+     "gtceu:uhv_electric_piston"
+    ],
+    [
+     "gtceu:gravi_star"
+    ],
+    [
+     "gtna:laser_lens_special"
+    ],
+    [
+     "gtca:optical_supercomputer",
+     "gtna:optical_computer",
+     "gtna:exotic_assembly"
+    ],
+    [
+     "gtna:superdense_infinity_plate"
+    ],
+    [
+     "gtceu:ruthenium_trinium_americium_neutronate_hex_wire"
+    ],
+    [
+     "gtna:silver_nanites"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:superconducting_magnetic_presser"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtceu:lubricant",
+    "gtceu:polybenzimidazole",
+    "gtca:pikyonium_64_y"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:mixer/ported/brittle_netherite_scrap",
+   "t": "gtceu:mixer",
+   "tier": 9,
+   "d": 200,
+   "i": [
+    [
+     "gtapexadditions:hot_netherite_scrap"
+    ],
+    [
+     "gtapexadditions:heavy_hellish_mud"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:brittle_netherite_scrap",
+    "minecraft:netherite_scrap"
+   ],
+   "fi": [
+    "gtapexadditions:poor_nether_waste"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:source_chamber/neutron_americium",
+   "t": "gtapexadditions:source_chamber",
+   "tier": 4,
+   "d": 20,
+   "i": [
+    [
+     "gtceu:americium_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/filled_nano_resin/gadolinium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 20,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:gadolinium_extracting_nano_resin",
+    "gtapexadditions:gadolinium_chloride_concentrate"
+   ],
+   "fo": [
+    "gtapexadditions:filled_gadolinium_extracting_nano_resin",
+    "gtapexadditions:chlorinated_rare_earth_concentrate"
+   ]
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/yellorium_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:yellorium_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:yellorium_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:dsp_launch/dyson_sphere_program/launch_solar_sail",
+   "t": "gtapexadditions:dsp_launch",
+   "tier": 9,
+   "d": 2400,
+   "i": [
+    [
+     "gtapexadditions:solar_sail"
+    ]
+   ],
+   "o": [],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/p507",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 4,
+   "d": 400,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtceu:phosphoric_acid",
+    "gtapexadditions:butanol"
+   ],
+   "fo": [
+    "gtapexadditions:p507",
+    "minecraft:water"
+   ]
+  },
+  {
+   "id": "gtapexadditions:cracker/ported/super_light_radox_cracking",
+   "t": "gtceu:cracker",
+   "tier": 8,
+   "d": 500,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:super_light_radox",
+    "gtceu:silver_plasma"
+   ],
+   "fo": [
+    "gtapexadditions:cracked_radox"
+   ]
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/chloride_concentrate/holmium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 7,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:holmium_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtceu:hydrochloric_acid"
+   ],
+   "fo": [
+    "gtapexadditions:holmium_chloride_concentrate",
+    "gtceu:hydrogen"
+   ]
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/filled_nano_resin/praseodymium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 20,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:praseodymium_extracting_nano_resin",
+    "gtapexadditions:praseodymium_chloride_concentrate"
+   ],
+   "fo": [
+    "gtapexadditions:filled_praseodymium_extracting_nano_resin",
+    "gtapexadditions:chlorinated_rare_earth_concentrate"
+   ]
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/blizz_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:blizz_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:blizz_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/starmetal_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:starmetal_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:starmetal_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/gtnl_wireless/field_forge_press",
+   "t": "gtceu:assembly_line",
+   "tier": 9,
+   "d": 1200,
+   "i": [
+    [
+     "gtceu:implosion_compressor"
+    ],
+    [
+     "gtceu:large_material_press"
+    ],
+    [
+     "gtceu:uhv_forge_hammer"
+    ],
+    [
+     "gtapexadditions:advanced_iridium_plated_casing"
+    ],
+    [
+     "gtceu:uev_electric_motor"
+    ],
+    [
+     "gtceu:uev_electric_piston"
+    ],
+    [
+     "gtceu:uev_field_generator"
+    ],
+    [
+     "gtceu:gravi_star"
+    ],
+    [
+     "gtapexadditions:cosmic_processor",
+     "gtca:optical_mainframe",
+     "gtna:optical_mainframe",
+     "gtna:exotic_computer"
+    ],
+    [
+     "gtna:laser_lens_special"
+    ],
+    [
+     "gtceu:dense_osmiridium_plate"
+    ],
+    [
+     "gtna:silver_nanites"
+    ],
+    [
+     "gtceu:tritanium_hex_wire"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:field_forge_press"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtceu:pcb_coolant",
+    "gtceu:lubricant",
+    "gtca:pikyonium_64_y"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/chloride_concentrate/europium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 7,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:europium_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtceu:hydrochloric_acid"
+   ],
+   "fo": [
+    "gtapexadditions:europium_chloride_concentrate",
+    "gtceu:hydrogen"
+   ]
+  },
+  {
+   "id": "gtapexadditions:cracker/ported/nefarious_oil",
+   "t": "gtceu:cracker",
+   "tier": 5,
+   "d": 520,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtca:purified_water_grade_1",
+    "gtapexadditions:nefarious_gas"
+   ],
+   "fo": [
+    "gtapexadditions:nefarious_oil"
+   ]
+  },
+  {
+   "id": "gtapexadditions:mixer/ported/prismarine_solution",
+   "t": "gtceu:mixer",
+   "tier": 5,
+   "d": 400,
+   "i": [
+    [
+     "minecraft:prismarine_shard"
+    ]
+   ],
+   "o": [
+    "gtceu:certus_quartz_dust"
+   ],
+   "fi": [
+    "gtceu:hydrofluoric_acid",
+    "gtceu:hydrogen_peroxide"
+   ],
+   "fo": [
+    "gtapexadditions:prismarine_solution"
+   ]
+  },
+  {
+   "id": "gtapexadditions:space_assembler/dyson_sphere_program/dyson_sphere_frame_component_1",
+   "t": "gtapexadditions:space_assembler",
+   "tier": 10,
+   "d": 6000,
+   "i": [
+    [
+     "gtapexadditions:stellar_construction_frame_material"
+    ],
+    [
+     "gtapexadditions:solar_sail"
+    ],
+    [
+     "gtna:optical_mainframe"
+    ],
+    [
+     "avaritia:eternal_singularity"
+    ],
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ],
+    [
+     "gtceu:uev_electric_motor"
+    ],
+    [
+     "gtceu:uev_field_generator"
+    ],
+    [
+     "gtceu:uev_emitter"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:dyson_sphere_frame_component"
+   ],
+   "fi": [
+    "gtna:transcendent_metal"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:space_assembler/dyson_sphere_program/dyson_sphere_frame_component_3",
+   "t": "gtapexadditions:space_assembler",
+   "tier": 10,
+   "d": 12000,
+   "i": [
+    [
+     "gtapexadditions:stellar_construction_frame_material"
+    ],
+    [
+     "gtapexadditions:solar_sail"
+    ],
+    [
+     "gtapexadditions:cosmic_assembly",
+     "gtapexadditions:transcendent_processor",
+     "gtna:exotic_mainframe"
+    ],
+    [
+     "avaritia:eternal_singularity"
+    ],
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ],
+    [
+     "gtceu:uiv_electric_motor"
+    ],
+    [
+     "gtceu:uiv_field_generator"
+    ],
+    [
+     "gtceu:uiv_emitter"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:dyson_sphere_frame_component"
+   ],
+   "fi": [
+    "gtna:space_time"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:space_assembler/dyson_sphere_program/dyson_sphere_frame_component_9",
+   "t": "gtapexadditions:space_assembler",
+   "tier": 10,
+   "d": 6000,
+   "i": [
+    [
+     "gtapexadditions:stellar_construction_frame_material"
+    ],
+    [
+     "gtapexadditions:solar_sail"
+    ],
+    [
+     "gtapexadditions:cosmic_computer",
+     "gtapexadditions:transcendent_assembly"
+    ],
+    [
+     "avaritia:eternal_singularity"
+    ],
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ],
+    [
+     "gtceu:uxv_electric_motor"
+    ],
+    [
+     "gtceu:uxv_field_generator"
+    ],
+    [
+     "gtceu:uxv_emitter"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:dyson_sphere_frame_component"
+   ],
+   "fi": [
+    "gtna:eternity",
+    "gtna:spatial_fluid",
+    "gtna:temporal_fluid",
+    "gtna:raw_star_matter"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/gtnl_wireless/nano_phagocytosis_plant",
+   "t": "gtceu:assembly_line",
+   "tier": 10,
+   "d": 1200,
+   "i": [
+    [
+     "gtceu:large_maceration_tower"
+    ],
+    [
+     "gtceu:uhv_macerator"
+    ],
+    [
+     "gtapexadditions:pur_naquadria_casing"
+    ],
+    [
+     "gtapexadditions:advanced_iridium_plated_casing"
+    ],
+    [
+     "gtceu:uhv_electric_motor"
+    ],
+    [
+     "gtceu:gravi_star"
+    ],
+    [
+     "gtca:optical_supercomputer",
+     "gtna:optical_computer",
+     "gtna:exotic_assembly"
+    ],
+    [
+     "gtna:laser_lens_special"
+    ],
+    [
+     "gtceu:quantum_star"
+    ],
+    [
+     "gtceu:dense_naquadah_alloy_plate"
+    ],
+    [
+     "gtna:carbon_nanites"
+    ],
+    [
+     "gtna:silver_nanites"
+    ],
+    [
+     "gtna:gold_nanites"
+    ],
+    [
+     "gtna:carbon_nanites"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:nano_phagocytosis_plant"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtceu:neutronium",
+    "gtceu:polybenzimidazole",
+    "gtca:pikyonium_64_y"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/gtnl_wireless/vortex_matter_centrifuge",
+   "t": "gtceu:assembly_line",
+   "tier": 9,
+   "d": 1000,
+   "i": [
+    [
+     "gtceu:large_centrifuge"
+    ],
+    [
+     "gtceu:uhv_centrifuge"
+    ],
+    [
+     "gtceu:uhv_thermal_centrifuge"
+    ],
+    [
+     "gtapexadditions:advanced_iridium_plated_casing"
+    ],
+    [
+     "gtca:enriched_holmium_frame"
+    ],
+    [
+     "gtceu:fusion_casing_mk3"
+    ],
+    [
+     "gtceu:uhv_electric_motor"
+    ],
+    [
+     "gtceu:uv_field_generator"
+    ],
+    [
+     "avaritia_integration:infinity_rotor"
+    ],
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ],
+    [
+     "gtceu:gravi_star"
+    ],
+    [
+     "gtna:silver_nanites"
+    ],
+    [
+     "gtna:laser_lens_special"
+    ],
+    [
+     "gtceu:dense_osmiridium_plate"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:vortex_matter_centrifuge"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtceu:pcb_coolant",
+    "gtceu:ruthenium_trinium_americium_neutronate",
+    "gtceu:lubricant"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/gtnl_wireless/chemical_complex",
+   "t": "gtceu:assembly_line",
+   "tier": 10,
+   "d": 1200,
+   "i": [
+    [
+     "gtceu:large_chemical_reactor"
+    ],
+    [
+     "gtceu:uhv_chemical_reactor"
+    ],
+    [
+     "gtceu:uhv_electric_motor"
+    ],
+    [
+     "gtceu:uhv_electric_pump"
+    ],
+    [
+     "gtceu:gravi_star"
+    ],
+    [
+     "gtca:optical_supercomputer",
+     "gtna:optical_computer",
+     "gtna:exotic_assembly"
+    ],
+    [
+     "gtceu:quantum_star"
+    ],
+    [
+     "gtna:laser_lens_special"
+    ],
+    [
+     "gtna:gold_nanites"
+    ],
+    [
+     "gtna:superdense_infinity_plate"
+    ],
+    [
+     "gtceu:neutronium_quadruple_fluid_pipe"
+    ],
+    [
+     "gtceu:polytetrafluoroethylene_quadruple_fluid_pipe"
+    ],
+    [
+     "gtceu:dense_neutronium_plate"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:chemical_complex"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtceu:polybenzimidazole",
+    "gtceu:polytetrafluoroethylene",
+    "gtca:pikyonium_64_y"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/fluorite_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:fluorite_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:fluorite_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/bottled_chaos/controller",
+   "t": "gtceu:assembler",
+   "tier": 9,
+   "d": 2400,
+   "i": [
+    [
+     "gtceu:uhv_machine_hull"
+    ],
+    [
+     "gtceu:dense_neutronium_plate"
+    ],
+    [
+     "gtceu:uhv_field_generator"
+    ],
+    [
+     "gtceu:uhv_emitter"
+    ],
+    [
+     "gtceu:uhv_sensor"
+    ],
+    [
+     "gtceu:uhv_robot_arm"
+    ],
+    [
+     "gtca:optical_supercomputer",
+     "gtna:optical_computer",
+     "gtna:exotic_assembly"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bottled_chaos"
+   ],
+   "fi": [
+    "gtceu:soldering_alloy"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/xenoxene",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 10,
+   "d": 3600,
+   "i": [
+    [
+     "gtceu:antimony_trioxide_dust"
+    ],
+    [
+     "gtceu:osmium_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtceu:oil"
+   ],
+   "fo": [
+    "gtapexadditions:xenoxene"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembly_line/bec/magmatter_nanites",
+   "t": "gtceu:assembly_line",
+   "tier": 13,
+   "d": 3750,
+   "i": [
+    [
+     "gtna:universium_nanites"
+    ],
+    [
+     "gtna:magmatter_block"
+    ],
+    [
+     "gtapexadditions:cosmic_assembly",
+     "gtapexadditions:transcendent_processor",
+     "gtna:exotic_mainframe"
+    ],
+    [
+     "gtceu:uxv_field_generator"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:magmatter_nanites"
+   ],
+   "fi": [
+    "gtna:quark_gluon_plasma",
+    "gtna:phonon_medium"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/gtnl_wireless/mega_wiremill",
+   "t": "gtceu:assembly_line",
+   "tier": 10,
+   "d": 1600,
+   "i": [
+    [
+     "gtceu:large_wiremill"
+    ],
+    [
+     "gtceu:uhv_wiremill"
+    ],
+    [
+     "gtceu:uhv_electric_motor"
+    ],
+    [
+     "gtceu:gravi_star"
+    ],
+    [
+     "gtca:optical_supercomputer",
+     "gtna:optical_computer",
+     "gtna:exotic_assembly"
+    ],
+    [
+     "gtceu:quantum_star"
+    ],
+    [
+     "gtna:laser_lens_special"
+    ],
+    [
+     "gtna:gold_nanites"
+    ],
+    [
+     "gtceu:ruthenium_trinium_americium_neutronate_hex_wire"
+    ],
+    [
+     "gtna:superdense_infinity_plate"
+    ],
+    [
+     "gtceu:long_neutronium_rod"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:mega_wiremill"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtceu:polybenzimidazole",
+    "gtceu:lubricant",
+    "gtca:pikyonium_64_y"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/pentaerythritol",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 3,
+   "d": 600,
+   "i": [
+    [
+     "gtceu:sodium_hydroxide_dust"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:pentaerythritol_dust"
+   ],
+   "fi": [
+    "gtceu:formaldehyde",
+    "gtapexadditions:acetaldehyde"
+   ],
+   "fo": [
+    "gtceu:carbon_monoxide"
+   ]
+  },
+  {
+   "id": "gtapexadditions:neutronium_compression/gtca/cosmic_neutronium_black_hole",
+   "t": "gtapexadditions:neutronium_compression",
+   "tier": 9,
+   "d": 200,
+   "i": [
+    [
+     "avaritia:neutron_ingot",
+     "gtceu:neutronium_ingot"
+    ],
+    [
+     "avaritia:crystal_matrix_ingot"
+    ]
+   ],
+   "o": [
+    "gtca:cosmic_neutronium_ingot"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:source_chamber/neutron_beryllium",
+   "t": "gtapexadditions:source_chamber",
+   "tier": 6,
+   "d": 20,
+   "i": [
+    [
+     "gtceu:beryllium_rod"
+    ]
+   ],
+   "o": [],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/lumium_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:lumium_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:lumium_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/gtnl_wireless/engraving_laser_plant",
+   "t": "gtceu:assembly_line",
+   "tier": 10,
+   "d": 1200,
+   "i": [
+    [
+     "gtna:dilithium_lens"
+    ],
+    [
+     "gtceu:large_engraving_laser"
+    ],
+    [
+     "gtceu:uhv_laser_engraver"
+    ],
+    [
+     "gtceu:fusion_casing_mk3"
+    ],
+    [
+     "gtapexadditions:compact_fusion_coil_mk2"
+    ],
+    [
+     "gtapexadditions:electrode_casing"
+    ],
+    [
+     "gtceu:uhv_emitter"
+    ],
+    [
+     "gtceu:uhv_electric_pump"
+    ],
+    [
+     "gtceu:uhv_electric_piston"
+    ],
+    [
+     "gtceu:uhv_field_generator"
+    ],
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ],
+    [
+     "gtca:optical_supercomputer",
+     "gtna:optical_computer",
+     "gtna:exotic_assembly"
+    ],
+    [
+     "gtna:silver_nanites"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:engraving_laser_plant"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtceu:pcb_coolant",
+    "gtceu:ruthenium_trinium_americium_neutronate",
+    "gtna:excited_dtpc"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:forge_hammer/ported/cerium_lutetium_garnet_flawless",
+   "t": "gtceu:forge_hammer",
+   "tier": 1,
+   "d": 64,
+   "i": [
+    [
+     "gtapexadditions:flawless_cerium_doped_lutetium_aluminium_garnet_gem"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:cerium_doped_lutetium_aluminium_garnet_gem"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/gtnl_wireless/heavy_rolling",
+   "t": "gtceu:assembly_line",
+   "tier": 10,
+   "d": 1200,
+   "i": [
+    [
+     "gtceu:large_material_press"
+    ],
+    [
+     "gtceu:uhv_bender"
+    ],
+    [
+     "gtapexadditions:extreme_density_casing"
+    ],
+    [
+     "gtceu:fusion_casing_mk3"
+    ],
+    [
+     "gtceu:uhv_electric_motor"
+    ],
+    [
+     "gtceu:uhv_electric_piston"
+    ],
+    [
+     "gtceu:uhv_field_generator"
+    ],
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ],
+    [
+     "gtceu:gravi_star"
+    ],
+    [
+     "gtca:optical_supercomputer",
+     "gtna:optical_computer",
+     "gtna:exotic_assembly"
+    ],
+    [
+     "gtna:superdense_infinity_plate"
+    ],
+    [
+     "gtceu:ruthenium_trinium_americium_neutronate_hex_wire"
+    ],
+    [
+     "gtna:laser_lens_special"
+    ],
+    [
+     "gtna:silver_nanites"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:heavy_rolling"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtceu:lubricant",
+    "gtceu:polybenzimidazole",
+    "gtca:pikyonium_64_y"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/prismarine_rich_nitrobenzene_recycled",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 5,
+   "d": 600,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:prismarine_solution",
+    "gtapexadditions:prismarine_contaminated_nitrobenzene_solution"
+   ],
+   "fo": [
+    "gtapexadditions:prismarine_contaminated_hydrogen_peroxide",
+    "gtapexadditions:prismarine_rich_nitrobenzene_solution"
+   ]
+  },
+  {
+   "id": "gtapexadditions:annihilate_generator/dyson_sphere_program/star/antimatter",
+   "t": "gtna:annihilate_generator",
+   "tier": 14,
+   "d": 200,
+   "i": [
+    [
+     "gtapexadditions:antimatter"
+    ]
+   ],
+   "o": [],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/dyson_sphere_program/small_launch_vehicle",
+   "t": "gtceu:assembler",
+   "tier": 10,
+   "d": 12000,
+   "i": [
+    [
+     "gtapexadditions:empty_small_launch_vehicle"
+    ],
+    [
+     "gtapexadditions:space_warper"
+    ],
+    [
+     "gtapexadditions:dyson_sphere_frame_component"
+    ],
+    [
+     "gtceu:gravi_star"
+    ],
+    [
+     "gtna:stable_boson_containment_unit"
+    ],
+    [
+     "gtapexadditions:cosmic_computer",
+     "gtapexadditions:transcendent_assembly"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:small_launch_vehicle"
+   ],
+   "fi": [
+    "gtceu:hydrogen_plasma"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/dyson_sphere_program/launch_site",
+   "t": "gtceu:assembly_line",
+   "tier": 0,
+   "d": 24477,
+   "i": [
+    [
+     "ad_astra:launch_pad"
+    ],
+    [
+     "gtca:cosmic_neutronium_frame"
+    ],
+    [
+     "gtceu:uev_field_generator"
+    ],
+    [
+     "gtapexadditions:cosmic_assembly",
+     "gtapexadditions:transcendent_processor",
+     "gtna:exotic_mainframe"
+    ],
+    [
+     "gtceu:uev_electric_motor"
+    ],
+    [
+     "gtceu:uev_electric_piston"
+    ],
+    [
+     "gtceu:uev_robot_arm"
+    ],
+    [
+     "gtceu:uev_sensor"
+    ],
+    [
+     "gtapexadditions:stellar_construction_frame_material"
+    ],
+    [
+     "gtceu:ruthenium_trinium_americium_neutronate_hex_wire"
+    ],
+    [
+     "gtna:infinity_gear"
+    ],
+    [
+     "gtceu:dense_tritanium_plate"
+    ],
+    [
+     "gtceu:high_power_casing"
+    ],
+    [
+     "gtapexadditions:space_elevator_base_casing"
+    ],
+    [
+     "gtapexadditions:ultra_high_strength_concrete_floor"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:dyson_sphere_launch_site"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtceu:uu_matter",
+    "gtceu:helium",
+    "gtca:cosmic_neutronium"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/bec/bec_containment_field",
+   "t": "gtceu:assembly_line",
+   "tier": 12,
+   "d": 6000,
+   "i": [
+    [
+     "gtapexadditions:bec_condensate_guidance_coil"
+    ],
+    [
+     "gtapexadditions:bec_electromagnetic_waveguide"
+    ],
+    [
+     "gtceu:uxv_field_generator"
+    ],
+    [
+     "gtapexadditions:cosmic_assembly",
+     "gtapexadditions:transcendent_processor",
+     "gtna:exotic_mainframe"
+    ],
+    [
+     "gtna:dense_infinity_plate"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bec_containment_field"
+   ],
+   "fi": [
+    "gtceu:soldering_alloy",
+    "avaritia_integration:infinity",
+    "gtna:transcendent_metal"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:chemical_bath/ported/hot_netherite_scrap",
+   "t": "gtceu:chemical_bath",
+   "tier": 2,
+   "d": 500,
+   "i": [
+    [
+     "minecraft:netherite_scrap"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:hot_netherite_scrap"
+   ],
+   "fi": [
+    "minecraft:lava"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:electrolyzer/ported/nano_resin_recovery/terbium",
+   "t": "gtceu:electrolyzer",
+   "tier": 8,
+   "d": 100,
+   "i": [],
+   "o": [
+    "gtceu:terbium_dust"
+   ],
+   "fi": [
+    "gtapexadditions:filled_terbium_extracting_nano_resin"
+   ],
+   "fo": [
+    "gtapexadditions:terbium_extracting_nano_resin"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembly_line/bec/bec_observation_array",
+   "t": "gtceu:assembly_line",
+   "tier": 12,
+   "d": 3000,
+   "i": [
+    [
+     "gtapexadditions:bec_fine_structure_constant_manipulator"
+    ],
+    [
+     "gtapexadditions:bec_coherence_preserving_plasma_conduit"
+    ],
+    [
+     "gtceu:uxv_sensor"
+    ],
+    [
+     "gtceu:uxv_emitter"
+    ],
+    [
+     "gtceu:uxv_robot_arm"
+    ],
+    [
+     "gtapexadditions:cosmic_assembly",
+     "gtapexadditions:transcendent_processor",
+     "gtna:exotic_mainframe"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bec_observation_array"
+   ],
+   "fi": [
+    "gtceu:soldering_alloy",
+    "avaritia_integration:infinity",
+    "gtna:transcendent_metal"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/bottled_chaos/containment_field_machine_casing",
+   "t": "gtceu:assembler",
+   "tier": 8,
+   "d": 400,
+   "i": [
+    [
+     "gtceu:neutronium_frame"
+    ],
+    [
+     "gtceu:naquadah_alloy_plate"
+    ],
+    [
+     "gtceu:uv_field_generator"
+    ],
+    [
+     "gtceu:crystal_processor_mainframe",
+     "gtceu:wetware_processor_computer",
+     "gtca:optical_processor",
+     "gtna:optical_processor"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:containment_field_machine_casing"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/nitro_crystal_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:nitro_crystal_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:nitro_crystal_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/gtnl_wireless/magnetic_energy_reaction_furnace",
+   "t": "gtceu:assembly_line",
+   "tier": 9,
+   "d": 1200,
+   "i": [
+    [
+     "gtceu:large_arc_smelter"
+    ],
+    [
+     "gtceu:large_arc_smelter"
+    ],
+    [
+     "gtceu:uv_arc_furnace"
+    ],
+    [
+     "gtapexadditions:electrode_casing"
+    ],
+    [
+     "gtapexadditions:advanced_iridium_plated_casing"
+    ],
+    [
+     "gtceu:energy_cluster"
+    ],
+    [
+     "gtceu:fusion_coil"
+    ],
+    [
+     "gtceu:uv_robot_arm"
+    ],
+    [
+     "gtceu:uv_electric_motor"
+    ],
+    [
+     "gtceu:uv_conveyor_module"
+    ],
+    [
+     "gtceu:enriched_naquadah_trinium_europium_duranide_hex_wire"
+    ],
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ],
+    [
+     "gtna:laser_lens_special"
+    ],
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ],
+    [
+     "gtna:carbon_nanites"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:magnetic_energy_reaction_furnace"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtceu:pcb_coolant",
+    "gtceu:oganesson",
+    "gtna:celestial_tungsten_plasma"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/chloride_concentrate/terbium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 7,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:terbium_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtceu:hydrochloric_acid"
+   ],
+   "fo": [
+    "gtapexadditions:terbium_chloride_concentrate",
+    "gtceu:hydrogen"
+   ]
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/grains_of_infinity_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:grains_of_infinity_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:grains_of_infinity_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:bec_condensate_entangling/bec/entangle_hypogen",
+   "t": "gtapexadditions:bec_condensate_entangling",
+   "tier": 12,
+   "d": 1600,
+   "i": [],
+   "o": [],
+   "fi": [
+    "gtna:hypogen"
+   ],
+   "fo": [
+    "gtapexadditions:entangled_hypogen"
+   ]
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/basalt_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:basalt_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:basalt_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/gtnl_wireless/high_energy_laser_lathe",
+   "t": "gtceu:assembly_line",
+   "tier": 10,
+   "d": 1200,
+   "i": [
+    [
+     "gtceu:large_cutter"
+    ],
+    [
+     "gtceu:uhv_lathe"
+    ],
+    [
+     "gtapexadditions:advanced_iridium_plated_casing"
+    ],
+    [
+     "gtceu:uhv_electric_motor"
+    ],
+    [
+     "gtceu:uhv_electric_piston"
+    ],
+    [
+     "gtceu:uhv_field_generator"
+    ],
+    [
+     "gtceu:uhv_emitter"
+    ],
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ],
+    [
+     "gtceu:gravi_star"
+    ],
+    [
+     "gtceu:dense_neutronium_plate"
+    ],
+    [
+     "gtceu:ruthenium_trinium_americium_neutronate_hex_wire"
+    ],
+    [
+     "gtna:silver_nanites"
+    ],
+    [
+     "gtna:laser_lens_special"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:high_energy_laser_lathe"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtceu:polybenzimidazole",
+    "gtceu:lubricant",
+    "gtceu:pcb_coolant"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:pyrolyse_oven/ported/raw_radox",
+   "t": "gtceu:pyrolyse_oven",
+   "tier": 8,
+   "d": 3600,
+   "i": [
+    [
+     "gtceu:coke_gem"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtceu:ash_dust"
+   ],
+   "fi": [
+    "gtapexadditions:xenoxene"
+   ],
+   "fo": [
+    "gtapexadditions:raw_radox"
+   ]
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/filled_nano_resin/cerium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 20,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:cerium_extracting_nano_resin",
+    "gtapexadditions:cerium_chloride_concentrate"
+   ],
+   "fo": [
+    "gtapexadditions:filled_cerium_extracting_nano_resin",
+    "gtapexadditions:chlorinated_rare_earth_concentrate"
+   ]
+  },
+  {
+   "id": "gtapexadditions:bec_condensate_assembly/bec/node/condensate_transformative_coil",
+   "t": "gtapexadditions:bec_condensate_assembly",
+   "tier": 11,
+   "d": 6000,
+   "i": [
+    [
+     "gtapexadditions:compact_fusion_coil_mk4"
+    ],
+    [
+     "gtna:infinity_frame"
+    ],
+    [
+     "gtceu:ruthenium_trinium_americium_neutronate_double_wire"
+    ],
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ],
+    [
+     "gtceu:uhv_sensor"
+    ],
+    [
+     "gtceu:uhv_emitter"
+    ],
+    [
+     "gtceu:uhv_field_generator"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bec_condensate_transformative_coil"
+   ],
+   "fi": [
+    "gtapexadditions:entangled_chromaticglass",
+    "gtapexadditions:entangled_infinity",
+    "gtapexadditions:entangled_celestialtungsten"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:electrolyzer/ported/nano_resin_recovery/neodymium",
+   "t": "gtceu:electrolyzer",
+   "tier": 8,
+   "d": 100,
+   "i": [],
+   "o": [
+    "gtceu:neodymium_dust"
+   ],
+   "fi": [
+    "gtapexadditions:filled_neodymium_extracting_nano_resin"
+   ],
+   "fo": [
+    "gtapexadditions:neodymium_extracting_nano_resin"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembly_line/bec/los_connector_hatch",
+   "t": "gtceu:assembly_line",
+   "tier": 11,
+   "d": 600,
+   "i": [
+    [
+     "gtceu:uiv_machine_hull"
+    ],
+    [
+     "gtceu:uiv_emitter"
+    ],
+    [
+     "gtceu:uiv_sensor"
+    ],
+    [
+     "gtceu:diamond_lens"
+    ],
+    [
+     "gtapexadditions:cosmic_processor",
+     "gtca:optical_mainframe",
+     "gtna:optical_mainframe",
+     "gtna:exotic_computer"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:los_connector_hatch"
+   ],
+   "fi": [
+    "gtceu:soldering_alloy",
+    "avaritia_integration:infinity"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:electrolyzer/ported/nano_resin_recovery/erbium",
+   "t": "gtceu:electrolyzer",
+   "tier": 8,
+   "d": 100,
+   "i": [],
+   "o": [
+    "gtceu:erbium_dust"
+   ],
+   "fi": [
+    "gtapexadditions:filled_erbium_extracting_nano_resin"
+   ],
+   "fo": [
+    "gtapexadditions:erbium_extracting_nano_resin"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembly_line/bec/condensate_transformative_coil",
+   "t": "gtceu:assembly_line",
+   "tier": 11,
+   "d": 600,
+   "i": [
+    [
+     "gtapexadditions:bec_condensate_guidance_coil"
+    ],
+    [
+     "gtapexadditions:compact_fusion_coil_mk4"
+    ],
+    [
+     "gtceu:ruthenium_trinium_americium_neutronate_double_wire"
+    ],
+    [
+     "gtceu:uhv_emitter"
+    ],
+    [
+     "gtceu:uhv_sensor"
+    ],
+    [
+     "gtceu:uhv_field_generator"
+    ],
+    [
+     "gtna:long_infinity_rod"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bec_condensate_transformative_coil"
+   ],
+   "fi": [
+    "gtna:chronomatic_glass",
+    "avaritia_integration:infinity",
+    "gtna:celestial_tungsten",
+    "gtceu:soldering_alloy"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/bec/conduit",
+   "t": "gtceu:assembler",
+   "tier": 10,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:neutronium_small_fluid_pipe"
+    ],
+    [
+     "gtna:transcendent_metal_foil"
+    ],
+    [
+     "gtna:fine_infinity_wire"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bec_conduit"
+   ],
+   "fi": [
+    "gtca:cosmic_neutronium"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/filled_nano_resin/samarium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 20,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:samarium_extracting_nano_resin",
+    "gtapexadditions:samarium_chloride_concentrate"
+   ],
+   "fo": [
+    "gtapexadditions:filled_samarium_extracting_nano_resin",
+    "gtapexadditions:chlorinated_rare_earth_concentrate"
+   ]
+  },
+  {
+   "id": "gtapexadditions:bec_condensate_entangling/bec/entangle_infinity",
+   "t": "gtapexadditions:bec_condensate_entangling",
+   "tier": 11,
+   "d": 800,
+   "i": [],
+   "o": [],
+   "fi": [
+    "avaritia_integration:infinity"
+   ],
+   "fo": [
+    "gtapexadditions:entangled_infinity"
+   ]
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/bio_cells",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 1200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:stem_cells"
+    ],
+    [
+     "gtca:cosmic_neutronium_dust"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bio_cells"
+   ],
+   "fi": [
+    "gtapexadditions:sterilized_bio_catalyst_medium"
+   ],
+   "fo": [
+    "gtceu:mutagen"
+   ]
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/flux_infused_ingot_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:flux_infused_ingot_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:flux_infused_ingot_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:centrifuge/ported/tceti_e_seaweed_extract",
+   "t": "gtceu:centrifuge",
+   "tier": 9,
+   "d": 3600,
+   "i": [],
+   "o": [
+    "gtapexadditions:tceti_e_seaweed_extract"
+   ],
+   "fi": [
+    "gtapexadditions:seaweed_broth"
+   ],
+   "fo": [
+    "minecraft:water"
+   ]
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/para_phenylenediamine",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 400,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:palladium_dust"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:para_phenylenediamine_dust"
+   ],
+   "fi": [
+    "gtceu:nitrogen_dioxide",
+    "gtceu:hydrogen",
+    "gtapexadditions:nitroaniline"
+   ],
+   "fo": [
+    "minecraft:water"
+   ]
+  },
+  {
+   "id": "gtapexadditions:mixer/ported/cerium_lutetium_blend",
+   "t": "gtceu:mixer",
+   "tier": 8,
+   "d": 100,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:cerium_dust"
+    ],
+    [
+     "gtceu:lutetium_dust"
+    ],
+    [
+     "gtceu:sapphire_dust"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:cerium_doped_lutetium_aluminium_oxygen_blend_dust"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/filled_nano_resin/lutetium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 20,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:lutetium_extracting_nano_resin",
+    "gtapexadditions:lutetium_chloride_concentrate"
+   ],
+   "fo": [
+    "gtapexadditions:filled_lutetium_extracting_nano_resin",
+    "gtapexadditions:chlorinated_rare_earth_concentrate"
+   ]
+  },
+  {
+   "id": "gtapexadditions:space_assembler/dyson_sphere_program/empty_small_launch_vehicle",
+   "t": "gtapexadditions:space_assembler",
+   "tier": 0,
+   "d": 18238,
+   "i": [
+    [
+     "ad_astra:rocket_nose_cone"
+    ],
+    [
+     "gtna:transcendent_metal_frame"
+    ],
+    [
+     "gtapexadditions:space_warper"
+    ],
+    [
+     "gtapexadditions:cosmic_assembly",
+     "gtapexadditions:transcendent_processor",
+     "gtna:exotic_mainframe"
+    ],
+    [
+     "gtapexadditions:stellar_construction_frame_material"
+    ],
+    [
+     "gtceu:dense_tritanium_plate"
+    ],
+    [
+     "ad_astra:calorite_engine"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:empty_small_launch_vehicle"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtapexadditions:radox_polymer",
+    "avaritia_integration:infinity",
+    "gtceu:uu_matter"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/terephthalic_acid",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 3,
+   "d": 150,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:cobalt_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtceu:dimethylbenzene",
+    "gtceu:oxygen"
+   ],
+   "fo": [
+    "gtapexadditions:terephthalic_acid",
+    "minecraft:water"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembly_line/gtnl_wireless/extreme_electric_furnace",
+   "t": "gtceu:assembly_line",
+   "tier": 10,
+   "d": 1200,
+   "i": [
+    [
+     "gtceu:alloy_blast_smelter"
+    ],
+    [
+     "gtceu:multi_smelter"
+    ],
+    [
+     "gtceu:uhv_alloy_smelter"
+    ],
+    [
+     "gtapexadditions:pur_naquadria_casing"
+    ],
+    [
+     "gtceu:dense_osmiridium_plate"
+    ],
+    [
+     "gtceu:ruthenium_trinium_americium_neutronate_quadruple_wire"
+    ],
+    [
+     "gtceu:uhv_electric_motor"
+    ],
+    [
+     "gtceu:uhv_electric_piston"
+    ],
+    [
+     "gtceu:gravi_star"
+    ],
+    [
+     "gtca:optical_supercomputer",
+     "gtna:optical_computer",
+     "gtna:exotic_assembly"
+    ],
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ],
+    [
+     "gtna:silver_nanites"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:extreme_electric_furnace"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtceu:lubricant",
+    "gtceu:polybenzimidazole",
+    "gtca:pikyonium_64_y"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:bec_condensate_entangling/bec/entangle_spacetime",
+   "t": "gtapexadditions:bec_condensate_entangling",
+   "tier": 12,
+   "d": 3200,
+   "i": [],
+   "o": [],
+   "fi": [
+    "gtna:space_time"
+   ],
+   "fo": [
+    "gtapexadditions:entangled_spacetime"
+   ]
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/phosgene",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 3,
+   "d": 100,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtceu:carbon_monoxide",
+    "gtceu:chlorine"
+   ],
+   "fo": [
+    "gtapexadditions:phosgene"
+   ]
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/aniline",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 4,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtceu:nitrobenzene",
+    "gtceu:hydrogen"
+   ],
+   "fo": [
+    "gtapexadditions:aniline",
+    "minecraft:water"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembler/ported_casing/reinforced_sc_turbine_casing",
+   "t": "gtceu:assembler",
+   "tier": 6,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:tungstensteel_turbine_casing"
+    ],
+    [
+     "gtceu:hsss_plate"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:reinforced_sc_turbine_casing"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/liquid_crystal_kevlar",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 600,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:calcium_chloride_dust"
+    ],
+    [
+     "gtapexadditions:para_phenylenediamine_dust"
+    ],
+    [
+     "gtapexadditions:terephthaloyl_chloride_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:n_methyl_pyrrolidone"
+   ],
+   "fo": [
+    "gtapexadditions:liquid_crystal_kevlar",
+    "gtceu:diluted_hydrochloric_acid"
+   ]
+  },
+  {
+   "id": "gtapexadditions:space_assembler/dyson_sphere_program/dyson_sphere_frame_component_27",
+   "t": "gtapexadditions:space_assembler",
+   "tier": 10,
+   "d": 6000,
+   "i": [
+    [
+     "gtapexadditions:stellar_construction_frame_material"
+    ],
+    [
+     "gtapexadditions:solar_sail"
+    ],
+    [
+     "gtapexadditions:cosmic_computer",
+     "gtapexadditions:transcendent_assembly"
+    ],
+    [
+     "avaritia:eternal_singularity"
+    ],
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ],
+    [
+     "gtceu:opv_electric_motor"
+    ],
+    [
+     "gtceu:opv_field_generator"
+    ],
+    [
+     "gtceu:opv_emitter"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:dyson_sphere_frame_component"
+   ],
+   "fi": [
+    "gtna:magnetohydrodynamically_constrained_star_matter",
+    "gtna:universium"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/filled_nano_resin/erbium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 20,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:erbium_extracting_nano_resin",
+    "gtapexadditions:erbium_chloride_concentrate"
+   ],
+   "fo": [
+    "gtapexadditions:filled_erbium_extracting_nano_resin",
+    "gtapexadditions:chlorinated_rare_earth_concentrate"
+   ]
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/filled_nano_resin/thulium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 20,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:thulium_extracting_nano_resin",
+    "gtapexadditions:thulium_chloride_concentrate"
+   ],
+   "fo": [
+    "gtapexadditions:filled_thulium_extracting_nano_resin",
+    "gtapexadditions:chlorinated_rare_earth_concentrate"
+   ]
+  },
+  {
+   "id": "gtapexadditions:alloy_smelter/ported_casing/reinforced_glass",
+   "t": "gtceu:alloy_smelter",
+   "tier": 2,
+   "d": 100,
+   "i": [
+    [
+     "minecraft:glass"
+    ],
+    [
+     "gtceu:stainless_steel_plate"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:reinforced_glass"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:miracle_top/dyson_sphere_program/matter_recombinator_3",
+   "t": "gtapexadditions:miracle_top",
+   "tier": 14,
+   "d": 6000,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:uxv_field_generator"
+    ],
+    [
+     "gtceu:uxv_emitter"
+    ],
+    [
+     "gtapexadditions:gravitational_lens"
+    ],
+    [
+     "gtna:laser_lens_special"
+    ],
+    [
+     "gtceu:neutronium_plate"
+    ],
+    [
+     "gtna:eternity_nanites"
+    ],
+    [
+     "gtna:universium_nanites"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:matter_recombinator"
+   ],
+   "fi": [
+    "gtna:dimensionally_transcendent_stellar_catalyst"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:miracle_top/dyson_sphere_program/matter_recombinator_1",
+   "t": "gtapexadditions:miracle_top",
+   "tier": 12,
+   "d": 4000,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:uxv_field_generator"
+    ],
+    [
+     "gtceu:uxv_emitter"
+    ],
+    [
+     "gtapexadditions:gravitational_lens"
+    ],
+    [
+     "gtna:laser_lens_special"
+    ],
+    [
+     "gtceu:neutronium_plate"
+    ],
+    [
+     "gtna:white_dwarf_matter_nanites"
+    ],
+    [
+     "gtna:black_dwarf_matter_nanites"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:matter_recombinator"
+   ],
+   "fi": [
+    "gtna:dimensionally_transcendent_stellar_catalyst"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:miracle_top/dyson_sphere_program/matter_recombinator_2",
+   "t": "gtapexadditions:miracle_top",
+   "tier": 13,
+   "d": 6000,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:uxv_field_generator"
+    ],
+    [
+     "gtceu:uxv_emitter"
+    ],
+    [
+     "gtapexadditions:gravitational_lens"
+    ],
+    [
+     "gtna:laser_lens_special"
+    ],
+    [
+     "gtceu:neutronium_plate"
+    ],
+    [
+     "gtna:eternity_nanites"
+    ],
+    [
+     "gtna:universium_nanites"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:matter_recombinator"
+   ],
+   "fi": [
+    "gtna:dimensionally_transcendent_stellar_catalyst"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/ported_casing/gtnl_heat_sink",
+   "t": "gtceu:assembler",
+   "tier": 4,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:titanium_frame"
+    ],
+    [
+     "gtceu:aluminium_plate"
+    ],
+    [
+     "gtceu:titanium_rotor"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:gtnl_heat_sink"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/vibrant_alloy_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:vibrant_alloy_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:vibrant_alloy_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:mixer/ported/rich_nether_waste",
+   "t": "gtceu:mixer",
+   "tier": 7,
+   "d": 300,
+   "i": [
+    [
+     "gtapexadditions:heavy_hellish_mud"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:poor_nether_waste"
+   ],
+   "fo": [
+    "gtapexadditions:rich_nether_waste"
+   ]
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/propionic_acid",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 4,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:nickel_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtceu:ethylene",
+    "gtceu:carbon_monoxide",
+    "minecraft:water"
+   ],
+   "fo": [
+    "gtapexadditions:propionic_acid"
+   ]
+  },
+  {
+   "id": "gtapexadditions:laser_engraver/ported/prismatic_crystal",
+   "t": "gtceu:laser_engraver",
+   "tier": 6,
+   "d": 200,
+   "i": [
+    [
+     "gtapexadditions:prismarine_precipitate"
+    ],
+    [
+     "gtna:magneto_resonatic_gem"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:prismatic_crystal"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/filled_nano_resin/neodymium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 20,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:neodymium_extracting_nano_resin",
+    "gtapexadditions:neodymium_chloride_concentrate"
+   ],
+   "fo": [
+    "gtapexadditions:filled_neodymium_extracting_nano_resin",
+    "gtapexadditions:chlorinated_rare_earth_concentrate"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembler/bottled_chaos/cryogenic_cooling_casing",
+   "t": "gtceu:assembler",
+   "tier": 8,
+   "d": 400,
+   "i": [
+    [
+     "gtceu:neutronium_frame"
+    ],
+    [
+     "gtceu:tritanium_plate"
+    ],
+    [
+     "gtceu:duranium_normal_fluid_pipe"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:cryogenic_cooling_casing"
+   ],
+   "fi": [
+    "gtceu:helium"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/radox_polymer",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 600,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:radox_gas",
+    "gtceu:oxygen_plasma",
+    "gtceu:titanium_plasma"
+   ],
+   "fo": [
+    "gtapexadditions:radox_polymer"
+   ]
+  },
+  {
+   "id": "gtapexadditions:bec_condensate_entangling/bec/entangle_quarkgluonplasma",
+   "t": "gtapexadditions:bec_condensate_entangling",
+   "tier": 11,
+   "d": 3200,
+   "i": [],
+   "o": [],
+   "fi": [
+    "gtna:quark_gluon_plasma"
+   ],
+   "fo": [
+    "gtapexadditions:entangled_quarkgluonplasma"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembly_line/bec/electromagnetically_isolated_casing",
+   "t": "gtceu:assembly_line",
+   "tier": 11,
+   "d": 600,
+   "i": [
+    [
+     "gtapexadditions:pur_quark_containment"
+    ],
+    [
+     "gtna:infinity_frame"
+    ],
+    [
+     "gtca:cosmic_neutronium_frame"
+    ],
+    [
+     "gtna:transcendent_metal_frame"
+    ],
+    [
+     "gtceu:dense_neutronium_plate"
+    ],
+    [
+     "gtna:transcendent_metal_plate"
+    ],
+    [
+     "gtceu:uev_field_generator"
+    ],
+    [
+     "gtna:six_phased_copper_screw"
+    ],
+    [
+     "gtna:hypogen_screw"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bec_electromagnetically_isolated_casing"
+   ],
+   "fi": [
+    "gtna:chronomatic_glass",
+    "avaritia_integration:infinity",
+    "gtna:celestial_tungsten",
+    "gtceu:soldering_alloy"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:bec_condensate_entangling/bec/entangle_universium",
+   "t": "gtapexadditions:bec_condensate_entangling",
+   "tier": 13,
+   "d": 4800,
+   "i": [],
+   "o": [],
+   "fi": [
+    "gtna:universium"
+   ],
+   "fo": [
+    "gtapexadditions:entangled_universium"
+   ]
+  },
+  {
+   "id": "gtapexadditions:fluid_solidifier/ported/kevlar_fiber",
+   "t": "gtceu:fluid_solidifier",
+   "tier": 4,
+   "d": 800,
+   "i": [
+    [
+     "gtceu:cylinder_casting_mold"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:kevlar_fiber"
+   ],
+   "fi": [
+    "gtapexadditions:liquid_crystal_kevlar"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/bottled_chaos/credential_frame_1",
+   "t": "gtceu:assembler",
+   "tier": 8,
+   "d": 400,
+   "i": [
+    [
+     "gtapexadditions:bottled_chaos_credential_frame_1"
+    ],
+    [
+     "gtceu:uv_emitter"
+    ],
+    [
+     "gtceu:crystal_processor_mainframe",
+     "gtceu:wetware_processor_computer",
+     "gtca:optical_processor",
+     "gtna:optical_processor"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bottled_chaos_credential_frame_4"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/bottled_chaos/credential_frame_2",
+   "t": "gtceu:assembler",
+   "tier": 9,
+   "d": 400,
+   "i": [
+    [
+     "gtapexadditions:bottled_chaos_credential_frame_4"
+    ],
+    [
+     "gtceu:uhv_emitter"
+    ],
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bottled_chaos_credential_frame_16"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/bottled_chaos/credential_frame_0",
+   "t": "gtceu:assembler",
+   "tier": 7,
+   "d": 400,
+   "i": [
+    [
+     "gtceu:naquadah_alloy_plate"
+    ],
+    [
+     "gtceu:gold_foil"
+    ],
+    [
+     "gtceu:zpm_emitter"
+    ],
+    [
+     "gtceu:quantum_processor_mainframe",
+     "gtceu:crystal_processor_computer",
+     "gtceu:wetware_processor_assembly"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bottled_chaos_credential_frame_1"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/bottled_chaos/credential_frame_5",
+   "t": "gtceu:assembler",
+   "tier": 12,
+   "d": 400,
+   "i": [
+    [
+     "gtapexadditions:bottled_chaos_credential_frame_256"
+    ],
+    [
+     "gtceu:uxv_emitter"
+    ],
+    [
+     "gtapexadditions:cosmic_assembly",
+     "gtapexadditions:transcendent_processor",
+     "gtna:exotic_mainframe"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bottled_chaos_credential_frame_1024"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/bottled_chaos/credential_frame_3",
+   "t": "gtceu:assembler",
+   "tier": 10,
+   "d": 400,
+   "i": [
+    [
+     "gtapexadditions:bottled_chaos_credential_frame_16"
+    ],
+    [
+     "gtceu:uev_emitter"
+    ],
+    [
+     "gtca:optical_supercomputer",
+     "gtna:optical_computer",
+     "gtna:exotic_assembly"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bottled_chaos_credential_frame_64"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/bottled_chaos/credential_frame_4",
+   "t": "gtceu:assembler",
+   "tier": 11,
+   "d": 400,
+   "i": [
+    [
+     "gtapexadditions:bottled_chaos_credential_frame_64"
+    ],
+    [
+     "gtceu:uiv_emitter"
+    ],
+    [
+     "gtapexadditions:cosmic_processor",
+     "gtca:optical_mainframe",
+     "gtna:optical_mainframe",
+     "gtna:exotic_computer"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bottled_chaos_credential_frame_256"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/gtnl_wireless/giant_electrochemical_workstation",
+   "t": "gtceu:assembly_line",
+   "tier": 10,
+   "d": 1200,
+   "i": [
+    [
+     "gtceu:large_electrolyzer"
+    ],
+    [
+     "gtceu:uhv_electrolyzer"
+    ],
+    [
+     "gtapexadditions:pur_naquadah_casing"
+    ],
+    [
+     "gtapexadditions:electrode_casing"
+    ],
+    [
+     "gtceu:uhv_electric_motor"
+    ],
+    [
+     "gtceu:gravi_star"
+    ],
+    [
+     "gtca:optical_supercomputer",
+     "gtna:optical_computer",
+     "gtna:exotic_assembly"
+    ],
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ],
+    [
+     "gtna:laser_lens_special"
+    ],
+    [
+     "gtna:gold_nanites"
+    ],
+    [
+     "gtceu:tritanium_coil_block"
+    ],
+    [
+     "gtceu:ruthenium_trinium_americium_neutronate_hex_wire"
+    ],
+    [
+     "gtna:dense_tengam_purified_plate"
+    ],
+    [
+     "gtna:dense_tengam_attuned_plate"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:giant_electrochemical_workstation"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtceu:lubricant",
+    "gtceu:polybenzimidazole",
+    "gtceu:pcb_coolant"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/niotic_crystal_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:niotic_crystal_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:niotic_crystal_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/nano_resin/gadolinium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:gadolinium_dust"
+    ],
+    [
+     "gtceu:graphene_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:p507"
+   ],
+   "fo": [
+    "gtapexadditions:gadolinium_extracting_nano_resin"
+   ]
+  },
+  {
+   "id": "gtapexadditions:electric_blast_furnace/ported/prismatic_gas",
+   "t": "gtceu:electric_blast_furnace",
+   "tier": 6,
+   "d": 1600,
+   "i": [
+    [
+     "gtapexadditions:prismatic_crystal"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtceu:boron_plasma"
+   ],
+   "fo": [
+    "gtapexadditions:prismatic_gas"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembly_line/bec/bec_hatch",
+   "t": "gtceu:assembly_line",
+   "tier": 11,
+   "d": 600,
+   "i": [
+    [
+     "gtceu:uiv_machine_hull"
+    ],
+    [
+     "gtapexadditions:bec_conduit_casing"
+    ],
+    [
+     "gtceu:uev_field_generator"
+    ],
+    [
+     "gtceu:uiv_electric_pump"
+    ],
+    [
+     "gtapexadditions:cosmic_processor",
+     "gtca:optical_mainframe",
+     "gtna:optical_mainframe",
+     "gtna:exotic_computer"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bec_hatch"
+   ],
+   "fi": [
+    "gtceu:soldering_alloy",
+    "avaritia_integration:infinity"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/nano_resin/ytterbium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:ytterbium_dust"
+    ],
+    [
+     "gtceu:graphene_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:p507"
+   ],
+   "fo": [
+    "gtapexadditions:ytterbium_extracting_nano_resin"
+   ]
+  },
+  {
+   "id": "gtapexadditions:electrolyzer/ported/nano_resin_recovery/lutetium",
+   "t": "gtceu:electrolyzer",
+   "tier": 8,
+   "d": 100,
+   "i": [],
+   "o": [
+    "gtceu:lutetium_dust"
+   ],
+   "fi": [
+    "gtapexadditions:filled_lutetium_extracting_nano_resin"
+   ],
+   "fo": [
+    "gtapexadditions:lutetium_extracting_nano_resin"
+   ]
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/energized_steel_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:energized_steel_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:energized_steel_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/dyson_sphere_program/ray_receiving_station",
+   "t": "gtceu:assembly_line",
+   "tier": 0,
+   "d": 24477,
+   "i": [
+    [
+     "gtceu:max_battery"
+    ],
+    [
+     "gtca:cosmic_neutronium_frame"
+    ],
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ],
+    [
+     "gtapexadditions:cosmic_assembly",
+     "gtapexadditions:transcendent_processor",
+     "gtna:exotic_mainframe"
+    ],
+    [
+     "gtceu:uev_sensor"
+    ],
+    [
+     "gtceu:uev_sensor"
+    ],
+    [
+     "gtceu:uev_emitter"
+    ],
+    [
+     "gtceu:uev_emitter"
+    ],
+    [
+     "gtapexadditions:stellar_construction_frame_material"
+    ],
+    [
+     "gtceu:uev_field_generator"
+    ],
+    [
+     "gtceu:ruthenium_trinium_americium_neutronate_hex_wire"
+    ],
+    [
+     "gtna:laser_lens_special"
+    ],
+    [
+     "gtapexadditions:space_warper"
+    ],
+    [
+     "gtapexadditions:space_elevator_base_casing"
+    ],
+    [
+     "gtapexadditions:ultra_high_strength_concrete_floor"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:dyson_sphere_ray_receiving_station"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtceu:uu_matter",
+    "gtceu:helium",
+    "gtca:cosmic_neutronium"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/acetaldehyde",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 2,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtceu:ethylene",
+    "gtceu:oxygen"
+   ],
+   "fo": [
+    "gtapexadditions:acetaldehyde"
+   ]
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/basalz_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:basalz_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:basalz_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:bec_condensate_assembly/bec/node/electromagnetically_isolated_casing",
+   "t": "gtapexadditions:bec_condensate_assembly",
+   "tier": 0,
+   "d": 18238,
+   "i": [
+    [
+     "gtapexadditions:pur_quark_containment"
+    ],
+    [
+     "gtna:infinity_frame"
+    ],
+    [
+     "gtca:cosmic_neutronium_frame"
+    ],
+    [
+     "gtna:transcendent_metal_frame"
+    ],
+    [
+     "gtceu:dense_neutronium_plate"
+    ],
+    [
+     "gtceu:uev_field_generator"
+    ],
+    [
+     "gtna:transcendent_metal_screw"
+    ],
+    [
+     "gtceu:neutronium_screw"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bec_electromagnetically_isolated_casing"
+   ],
+   "fi": [
+    "gtapexadditions:entangled_chromaticglass",
+    "gtapexadditions:entangled_infinity",
+    "gtapexadditions:entangled_celestialtungsten"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/chloride_concentrate/erbium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 7,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:erbium_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtceu:hydrochloric_acid"
+   ],
+   "fo": [
+    "gtapexadditions:erbium_chloride_concentrate",
+    "gtceu:hydrogen"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembly_line/gtnl_wireless/smart_sifting_hub",
+   "t": "gtceu:assembly_line",
+   "tier": 10,
+   "d": 1200,
+   "i": [
+    [
+     "gtceu:large_sifting_funnel"
+    ],
+    [
+     "gtceu:uhv_sifter"
+    ],
+    [
+     "gtapexadditions:advanced_iridium_plated_casing"
+    ],
+    [
+     "gtceu:heat_vent"
+    ],
+    [
+     "gtceu:uhv_field_generator"
+    ],
+    [
+     "gtceu:gravi_star"
+    ],
+    [
+     "gtca:optical_supercomputer",
+     "gtna:optical_computer",
+     "gtna:exotic_assembly"
+    ],
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ],
+    [
+     "gtna:laser_lens_special"
+    ],
+    [
+     "gtna:silver_nanites"
+    ],
+    [
+     "gtceu:ruthenium_trinium_americium_neutronate_hex_wire"
+    ],
+    [
+     "gtna:superdense_infinity_plate"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:smart_sifting_hub"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtceu:lubricant",
+    "gtceu:polybenzimidazole",
+    "gtceu:pcb_coolant"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/refined_obsidian_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:refined_obsidian_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:refined_obsidian_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/ported_casing/dyson_swarm_receiver_dish",
+   "t": "gtceu:assembly_line",
+   "tier": 10,
+   "d": 600,
+   "i": [
+    [
+     "gtceu:dense_neutronium_plate"
+    ],
+    [
+     "gtceu:neutronium_normal_fluid_pipe"
+    ],
+    [
+     "gtceu:uhv_field_generator"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:dyson_swarm_receiver_dish"
+   ],
+   "fi": [
+    "gtceu:soldering_alloy",
+    "gtceu:uu_matter"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:electrolyzer/ported/nano_resin_recovery/cerium",
+   "t": "gtceu:electrolyzer",
+   "tier": 8,
+   "d": 100,
+   "i": [],
+   "o": [
+    "gtceu:cerium_dust"
+   ],
+   "fi": [
+    "gtapexadditions:filled_cerium_extracting_nano_resin"
+   ],
+   "fo": [
+    "gtapexadditions:cerium_extracting_nano_resin"
+   ]
+  },
+  {
+   "id": "gtapexadditions:bec_condensate_entangling/bec/entangle_neutronium",
+   "t": "gtapexadditions:bec_condensate_entangling",
+   "tier": 9,
+   "d": 800,
+   "i": [],
+   "o": [],
+   "fi": [
+    "gtceu:neutronium"
+   ],
+   "fo": [
+    "gtapexadditions:entangled_neutronium"
+   ]
+  },
+  {
+   "id": "gtapexadditions:distillation_tower/ported/cracked_radox_distillation",
+   "t": "gtceu:distillation_tower",
+   "tier": 8,
+   "d": 600,
+   "i": [],
+   "o": [
+    "gtceu:ash_dust"
+   ],
+   "fi": [
+    "gtapexadditions:cracked_radox"
+   ],
+   "fo": [
+    "gtapexadditions:radox_gas",
+    "gtapexadditions:light_radox"
+   ]
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/chloride_concentrate/neodymium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 7,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:neodymium_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtceu:hydrochloric_acid"
+   ],
+   "fo": [
+    "gtapexadditions:neodymium_chloride_concentrate",
+    "gtceu:hydrogen"
+   ]
+  },
+  {
+   "id": "gtapexadditions:distillation_tower/ported/raw_radox_distillation",
+   "t": "gtceu:distillation_tower",
+   "tier": 9,
+   "d": 800,
+   "i": [],
+   "o": [
+    "gtceu:ash_dust"
+   ],
+   "fi": [
+    "gtapexadditions:raw_radox"
+   ],
+   "fo": [
+    "gtceu:oil_heavy",
+    "gtceu:oil",
+    "gtceu:creosote",
+    "minecraft:water",
+    "gtceu:fermented_biomass",
+    "gtapexadditions:super_heavy_radox",
+    "gtapexadditions:heavy_radox",
+    "gtapexadditions:diluted_xenoxene",
+    "gtapexadditions:light_radox",
+    "gtapexadditions:super_light_radox"
+   ]
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/copper_alloy_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:copper_alloy_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:copper_alloy_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/bottled_chaos/credential_hatch",
+   "t": "gtceu:assembler",
+   "tier": 8,
+   "d": 600,
+   "i": [
+    [
+     "gtceu:uv_machine_hull"
+    ],
+    [
+     "gtceu:uv_emitter"
+    ],
+    [
+     "gtceu:uv_sensor"
+    ],
+    [
+     "gtceu:crystal_processor_mainframe",
+     "gtceu:wetware_processor_computer",
+     "gtca:optical_processor",
+     "gtna:optical_processor"
+    ],
+    [
+     "minecraft:chest"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bottled_chaos_credential_hatch"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/neutronium_wire_cutter",
+   "t": "gtceu:assembly_line",
+   "tier": 9,
+   "d": 1000,
+   "i": [
+    [
+     "gtceu:large_cutter"
+    ],
+    [
+     "gtapexadditions:active_neutronium_casing"
+    ],
+    [
+     "gtceu:uhv_electric_motor"
+    ],
+    [
+     "gtceu:uhv_electric_piston"
+    ],
+    [
+     "gtceu:uhv_conveyor_module"
+    ],
+    [
+     "gtca:optical_supercomputer",
+     "gtna:optical_computer",
+     "gtna:exotic_assembly"
+    ],
+    [
+     "gtceu:ruthenium_trinium_americium_neutronate_hex_wire"
+    ],
+    [
+     "gtceu:dense_neutronium_plate"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:neutronium_wire_cutter"
+   ],
+   "fi": [
+    "gtceu:soldering_alloy",
+    "gtceu:lubricant"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/nano_resin/lutetium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:lutetium_dust"
+    ],
+    [
+     "gtceu:graphene_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:p507"
+   ],
+   "fo": [
+    "gtapexadditions:lutetium_extracting_nano_resin"
+   ]
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/methylamine",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 1500,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:sapphire_dust"
+    ],
+    [
+     "gtceu:silicon_dioxide_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtceu:methanol",
+    "gtceu:ammonia"
+   ],
+   "fo": [
+    "gtapexadditions:methylamine",
+    "minecraft:water"
+   ]
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/compressed_iron_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:compressed_iron_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:compressed_iron_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:bec_condensate_entangling/bec/entangle_magmatter",
+   "t": "gtapexadditions:bec_condensate_entangling",
+   "tier": 13,
+   "d": 4800,
+   "i": [],
+   "o": [],
+   "fi": [
+    "gtna:magmatter"
+   ],
+   "fo": [
+    "gtapexadditions:entangled_magmatter"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembler/bottled_chaos/structure_module",
+   "t": "gtceu:assembler",
+   "tier": 7,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:naquadah_alloy_plate"
+    ],
+    [
+     "gtceu:zpm_robot_arm"
+    ],
+    [
+     "gtceu:quantum_processor_mainframe",
+     "gtceu:crystal_processor_computer",
+     "gtceu:wetware_processor_assembly"
+    ],
+    [
+     "minecraft:chest"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bottled_chaos_machine_structure_module"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/ported_casing/bulk_production_frame",
+   "t": "gtceu:assembler",
+   "tier": 5,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:hssg_frame"
+    ],
+    [
+     "gtceu:hssg_plate"
+    ],
+    [
+     "gtceu:iv_electric_motor"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bulk_production_frame"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/quartz_enriched_iron_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:quartz_enriched_iron_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:quartz_enriched_iron_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:space_assembler/dyson_sphere_program/gravitational_lens",
+   "t": "gtapexadditions:space_assembler",
+   "tier": 11,
+   "d": 20,
+   "i": [
+    [
+     "gtapexadditions:space_warper"
+    ],
+    [
+     "gtna:laser_lens_special"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:gravitational_lens"
+   ],
+   "fi": [
+    "gtceu:naquadria"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/bec/nanite_detector_hatch",
+   "t": "gtceu:assembly_line",
+   "tier": 11,
+   "d": 600,
+   "i": [
+    [
+     "gtceu:uiv_machine_hull"
+    ],
+    [
+     "gtceu:uiv_sensor"
+    ],
+    [
+     "minecraft:comparator"
+    ],
+    [
+     "gtapexadditions:cosmic_processor",
+     "gtca:optical_mainframe",
+     "gtna:optical_mainframe",
+     "gtna:exotic_computer"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:nanite_detector_hatch"
+   ],
+   "fi": [
+    "gtceu:soldering_alloy",
+    "avaritia_integration:infinity"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:electrolyzer/ported/nano_resin_recovery/thulium",
+   "t": "gtceu:electrolyzer",
+   "tier": 8,
+   "d": 100,
+   "i": [],
+   "o": [
+    "gtceu:thulium_dust"
+   ],
+   "fi": [
+    "gtapexadditions:filled_thulium_extracting_nano_resin"
+   ],
+   "fo": [
+    "gtapexadditions:thulium_extracting_nano_resin"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembly_line/gtnl_wireless/horizontal_compressor",
+   "t": "gtceu:assembly_line",
+   "tier": 11,
+   "d": 1200,
+   "i": [
+    [
+     "gtceu:large_material_press"
+    ],
+    [
+     "gtceu:uhv_compressor"
+    ],
+    [
+     "gtceu:robust_machine_casing"
+    ],
+    [
+     "gtceu:uev_electric_piston"
+    ],
+    [
+     "gtceu:uev_electric_motor"
+    ],
+    [
+     "gtceu:gravi_star"
+    ],
+    [
+     "gtapexadditions:cosmic_processor",
+     "gtca:optical_mainframe",
+     "gtna:optical_mainframe",
+     "gtna:exotic_computer"
+    ],
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ],
+    [
+     "gtna:laser_lens_special"
+    ],
+    [
+     "gtna:neutronium_nanites"
+    ],
+    [
+     "gtceu:ruthenium_trinium_americium_neutronate_hex_wire"
+    ],
+    [
+     "gtceu:dense_neutronium_plate"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:horizontal_compressor"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtceu:lubricant",
+    "gtceu:neutronium",
+    "gtca:cosmic_neutronium"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/chloride_concentrate/praseodymium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 7,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:praseodymium_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtceu:hydrochloric_acid"
+   ],
+   "fo": [
+    "gtapexadditions:praseodymium_chloride_concentrate",
+    "gtceu:hydrogen"
+   ]
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/marble_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:marble_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:marble_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/gtnl_wireless/integrated_assembly_facility",
+   "t": "gtceu:assembly_line",
+   "tier": 11,
+   "d": 1600,
+   "i": [
+    [
+     "gtceu:large_assembler"
+    ],
+    [
+     "gtapexadditions:component_assembly_line"
+    ],
+    [
+     "gtceu:uev_assembler"
+    ],
+    [
+     "gtceu:gravi_star"
+    ],
+    [
+     "gtapexadditions:component_assembly_line_casing_uev"
+    ],
+    [
+     "gtceu:ruthenium_trinium_americium_neutronate_hex_wire"
+    ],
+    [
+     "gtna:superdense_infinity_plate"
+    ],
+    [
+     "gtna:dense_hypogen_plate"
+    ],
+    [
+     "gtapexadditions:cosmic_processor",
+     "gtca:optical_mainframe",
+     "gtna:optical_mainframe",
+     "gtna:exotic_computer"
+    ],
+    [
+     "gtceu:uev_conveyor_module"
+    ],
+    [
+     "gtceu:uev_robot_arm"
+    ],
+    [
+     "gtceu:uev_field_generator"
+    ],
+    [
+     "gtna:tesseract"
+    ],
+    [
+     "gtna:silver_nanites"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:integrated_assembly_facility"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtceu:pcb_coolant",
+    "gtceu:tin_plasma",
+    "gtceu:lubricant"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/ported_casing/gtnl_neutron_pipe_block",
+   "t": "gtceu:assembler",
+   "tier": 8,
+   "d": 800,
+   "i": [
+    [
+     "gtceu:neutronium_frame"
+    ],
+    [
+     "gtceu:neutronium_plate"
+    ],
+    [
+     "gtceu:neutronium_normal_fluid_pipe"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:gtnl_neutron_pipe_block"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/conductive_alloy_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:conductive_alloy_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:conductive_alloy_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:bec_condensate_assembly/bec/node/fine_structure_constant_manipulator",
+   "t": "gtapexadditions:bec_condensate_assembly",
+   "tier": 11,
+   "d": 12000,
+   "i": [
+    [
+     "gtapexadditions:bec_conflict_inducement_casing"
+    ],
+    [
+     "gtapexadditions:bec_electromagnetically_isolated_casing"
+    ],
+    [
+     "gtna:infinity_foil"
+    ],
+    [
+     "gtca:cosmic_neutronium_foil"
+    ],
+    [
+     "gtceu:uiv_sensor"
+    ],
+    [
+     "gtceu:uiv_emitter"
+    ],
+    [
+     "gtceu:small_neutronium_gear"
+    ],
+    [
+     "gtna:small_transcendent_metal_gear"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bec_fine_structure_constant_manipulator"
+   ],
+   "fi": [
+    "gtapexadditions:entangled_chromaticglass",
+    "gtapexadditions:entangled_infinity",
+    "gtapexadditions:entangled_celestialtungsten"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:space_assembler/dyson_sphere_program/antimatter_fuel_rod_64",
+   "t": "gtapexadditions:space_assembler",
+   "tier": 10,
+   "d": 640,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtna:annihilation_constrainer"
+    ],
+    [
+     "gtapexadditions:antimatter"
+    ],
+    [
+     "gtna:tesseract"
+    ],
+    [
+     "gtapexadditions:stellar_construction_frame_material"
+    ],
+    [
+     "gtceu:neutronium_foil"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:antimatter_fuel_rod"
+   ],
+   "fi": [
+    "gtceu:hydrogen_plasma"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:centrifuge/ported/super_heavy_radox",
+   "t": "gtceu:centrifuge",
+   "tier": 0,
+   "d": 26485,
+   "i": [],
+   "o": [],
+   "fi": [
+    "gtapexadditions:super_heavy_radox"
+   ],
+   "fo": [
+    "gtapexadditions:heavy_radox"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembler/ported_casing/gtnl_neutron_gearbox_casing",
+   "t": "gtceu:assembler",
+   "tier": 8,
+   "d": 800,
+   "i": [
+    [
+     "gtceu:neutronium_frame"
+    ],
+    [
+     "gtceu:neutronium_plate"
+    ],
+    [
+     "gtceu:neutronium_gear"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:gtnl_neutron_gearbox_casing"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/bottled_chaos/energy_conduction_glass",
+   "t": "gtceu:assembler",
+   "tier": 8,
+   "d": 400,
+   "i": [
+    [
+     "gtceu:fusion_glass"
+    ],
+    [
+     "gtceu:neutronium_foil"
+    ],
+    [
+     "gtceu:fine_europium_wire"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:energy_conduction_glass"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/ported_casing/dyson_swarm_deployment_magnet",
+   "t": "gtceu:assembly_line",
+   "tier": 10,
+   "d": 800,
+   "i": [
+    [
+     "gtceu:uiv_machine_hull"
+    ],
+    [
+     "gtceu:ruthenium_trinium_americium_neutronate_hex_wire"
+    ],
+    [
+     "gtapexadditions:cosmic_processor",
+     "gtca:optical_mainframe",
+     "gtna:optical_mainframe",
+     "gtna:exotic_computer"
+    ],
+    [
+     "minecraft:barrier"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:dyson_swarm_deployment_magnet"
+   ],
+   "fi": [
+    "gtceu:soldering_alloy",
+    "gtceu:uu_matter"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/ported_casing/dyson_swarm_receiver_casing",
+   "t": "gtceu:assembly_line",
+   "tier": 10,
+   "d": 800,
+   "i": [
+    [
+     "gtceu:uev_machine_hull"
+    ],
+    [
+     "gtceu:ruthenium_trinium_americium_neutronate_hex_wire"
+    ],
+    [
+     "gtceu:uev_sensor"
+    ],
+    [
+     "gtca:optical_supercomputer",
+     "gtna:optical_computer",
+     "gtna:exotic_assembly"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:dyson_swarm_receiver_casing"
+   ],
+   "fi": [
+    "gtceu:soldering_alloy",
+    "gtceu:uu_matter"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/gtnl_wireless/compound_extreme_cooling_unit",
+   "t": "gtceu:assembly_line",
+   "tier": 8,
+   "d": 1200,
+   "i": [
+    [
+     "gtceu:vacuum_freezer"
+    ],
+    [
+     "gtceu:vacuum_freezer"
+    ],
+    [
+     "gtceu:mega_vacuum_freezer"
+    ],
+    [
+     "gtceu:uv_fluid_solidifier"
+    ],
+    [
+     "gtceu:quantum_processor_mainframe",
+     "gtceu:crystal_processor_computer",
+     "gtceu:wetware_processor_assembly"
+    ],
+    [
+     "gtceu:crystal_processor_mainframe",
+     "gtceu:wetware_processor_computer",
+     "gtca:optical_processor",
+     "gtna:optical_processor"
+    ],
+    [
+     "gtceu:dense_neutronium_plate"
+    ],
+    [
+     "gtceu:double_tritanium_plate"
+    ],
+    [
+     "gtceu:double_americium_plate"
+    ],
+    [
+     "gtceu:double_neutronium_plate"
+    ],
+    [
+     "gtceu:uranium_rhodium_dinaquadide_hex_wire"
+    ],
+    [
+     "gtceu:zpm_field_generator"
+    ],
+    [
+     "gtceu:energy_module"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:compound_extreme_cooling_unit"
+   ],
+   "fi": [
+    "gtca:purified_water_grade_4"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/nano_resin/samarium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:samarium_dust"
+    ],
+    [
+     "gtceu:graphene_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:p507"
+   ],
+   "fo": [
+    "gtapexadditions:samarium_extracting_nano_resin"
+   ]
+  },
+  {
+   "id": "gtapexadditions:space_assembler/dyson_sphere_program/space_warper_1",
+   "t": "gtapexadditions:space_assembler",
+   "tier": 11,
+   "d": 10240,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtna:tesseract"
+    ],
+    [
+     "gtna:tesseract"
+    ],
+    [
+     "avaritia:eternal_singularity"
+    ],
+    [
+     "gtceu:uev_field_generator"
+    ],
+    [
+     "gtna:laser_lens_special"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:space_warper"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtceu:ruthenium_trinium_americium_neutronate"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:space_assembler/dyson_sphere_program/space_warper_2",
+   "t": "gtapexadditions:space_assembler",
+   "tier": 12,
+   "d": 5120,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtna:tesseract"
+    ],
+    [
+     "gtna:tesseract"
+    ],
+    [
+     "avaritia:eternal_singularity"
+    ],
+    [
+     "gtceu:uiv_field_generator"
+    ],
+    [
+     "gtna:laser_lens_special"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:space_warper"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtna:space_time"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:space_assembler/dyson_sphere_program/space_warper_4",
+   "t": "gtapexadditions:space_assembler",
+   "tier": 13,
+   "d": 2560,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtna:tesseract"
+    ],
+    [
+     "gtna:tesseract"
+    ],
+    [
+     "avaritia:eternal_singularity"
+    ],
+    [
+     "gtceu:uxv_field_generator"
+    ],
+    [
+     "gtna:laser_lens_special"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:space_warper"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtna:universium"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:electric_blast_furnace/ported/intensely_bonded_netherite_nanoparticles",
+   "t": "gtceu:electric_blast_furnace",
+   "tier": 7,
+   "d": 300,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtapexadditions:netherite_nanoparticles"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:intensely_bonded_netherite_nanoparticles"
+   ],
+   "fi": [
+    "gtapexadditions:hellish_metal"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/bec/condensate_detector_hatch",
+   "t": "gtceu:assembly_line",
+   "tier": 11,
+   "d": 600,
+   "i": [
+    [
+     "gtapexadditions:bec_hatch"
+    ],
+    [
+     "gtceu:uiv_sensor"
+    ],
+    [
+     "minecraft:comparator"
+    ],
+    [
+     "gtapexadditions:cosmic_processor",
+     "gtca:optical_mainframe",
+     "gtna:optical_mainframe",
+     "gtna:exotic_computer"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:condensate_detector_hatch"
+   ],
+   "fi": [
+    "gtceu:soldering_alloy",
+    "avaritia_integration:infinity"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:distillation_tower/ported/diphenylmethane_diisocyanate",
+   "t": "gtceu:distillation_tower",
+   "tier": 4,
+   "d": 400,
+   "i": [],
+   "o": [
+    "gtapexadditions:diphenylmethane_diisocyanate_dust"
+   ],
+   "fi": [
+    "gtapexadditions:diphenylmethane_diisocyanate_mixture"
+   ],
+   "fo": [
+    "gtapexadditions:aniline"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembly_line/ported_casing/dyson_swarm_control_casing",
+   "t": "gtceu:assembly_line",
+   "tier": 10,
+   "d": 1600,
+   "i": [
+    [
+     "gtceu:uiv_machine_hull"
+    ],
+    [
+     "gtapexadditions:cosmic_processor",
+     "gtca:optical_mainframe",
+     "gtna:optical_mainframe",
+     "gtna:exotic_computer"
+    ],
+    [
+     "gtceu:uiv_sensor"
+    ],
+    [
+     "gtceu:uiv_emitter"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:dyson_swarm_control_casing"
+   ],
+   "fi": [
+    "gtapexadditions:radox_polymer",
+    "gtceu:soldering_alloy"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/butanol",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 1,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:palladium_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtceu:butyraldehyde",
+    "gtceu:hydrogen"
+   ],
+   "fo": [
+    "gtapexadditions:butanol"
+   ]
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/filled_nano_resin/dysprosium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 20,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:dysprosium_extracting_nano_resin",
+    "gtapexadditions:dysprosium_chloride_concentrate"
+   ],
+   "fo": [
+    "gtapexadditions:filled_dysprosium_extracting_nano_resin",
+    "gtapexadditions:chlorinated_rare_earth_concentrate"
+   ]
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/gamma_butyrolactone",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 4,
+   "d": 100,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:copper_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtceu:butyraldehyde",
+    "gtceu:oxygen"
+   ],
+   "fo": [
+    "gtapexadditions:gamma_butyrolactone",
+    "minecraft:water"
+   ]
+  },
+  {
+   "id": "gtapexadditions:distillation_tower/ported/diluted_xenoxene_distillation",
+   "t": "gtceu:distillation_tower",
+   "tier": 8,
+   "d": 600,
+   "i": [],
+   "o": [
+    "gtceu:ash_dust"
+   ],
+   "fi": [
+    "gtapexadditions:diluted_xenoxene"
+   ],
+   "fo": [
+    "gtapexadditions:xenoxene",
+    "gtapexadditions:light_radox"
+   ]
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/menril_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:menril_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:menril_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/ported_casing/osmium_item_pipe_casing",
+   "t": "gtceu:assembler",
+   "tier": 6,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:tungsten_steel_frame"
+    ],
+    [
+     "gtceu:osmium_plate"
+    ],
+    [
+     "gtceu:osmium_normal_item_pipe"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:osmium_item_pipe_casing"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:cracker/ported/heavy_radox_cracking",
+   "t": "gtceu:cracker",
+   "tier": 8,
+   "d": 500,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:heavy_radox",
+    "gtceu:silver_plasma"
+   ],
+   "fo": [
+    "gtapexadditions:light_radox"
+   ]
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/uraninite_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:uraninite_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:uraninite_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:electrolyzer/ported/nano_resin_recovery/dysprosium",
+   "t": "gtceu:electrolyzer",
+   "tier": 8,
+   "d": 100,
+   "i": [],
+   "o": [
+    "gtceu:dysprosium_dust"
+   ],
+   "fi": [
+    "gtapexadditions:filled_dysprosium_extracting_nano_resin"
+   ],
+   "fo": [
+    "gtapexadditions:dysprosium_extracting_nano_resin"
+   ]
+  },
+  {
+   "id": "gtapexadditions:electrolyzer/ported/nano_resin_recovery/lanthanum",
+   "t": "gtceu:electrolyzer",
+   "tier": 8,
+   "d": 100,
+   "i": [],
+   "o": [
+    "gtceu:lanthanum_dust"
+   ],
+   "fi": [
+    "gtapexadditions:filled_lanthanum_extracting_nano_resin"
+   ],
+   "fo": [
+    "gtapexadditions:lanthanum_extracting_nano_resin"
+   ]
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/chloride_concentrate/ytterbium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 7,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:ytterbium_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtceu:hydrochloric_acid"
+   ],
+   "fo": [
+    "gtapexadditions:ytterbium_chloride_concentrate",
+    "gtceu:hydrogen"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembler/bottled_chaos/reinforced_bedrock_casing",
+   "t": "gtceu:assembler",
+   "tier": 5,
+   "d": 300,
+   "i": [
+    [
+     "minecraft:obsidian"
+    ],
+    [
+     "gtceu:tungsten_steel_frame"
+    ],
+    [
+     "gtceu:iridium_plate"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:reinforced_bedrock_casing"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/ported_casing/thermal_containment_casing",
+   "t": "gtceu:assembler",
+   "tier": 5,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:stainless_steel_frame"
+    ],
+    [
+     "gtceu:tantalum_plate"
+    ],
+    [
+     "gtceu:tungsten_carbide_plate"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:thermal_containment_casing"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/gtnl_wireless/mega_canner",
+   "t": "gtceu:assembly_line",
+   "tier": 10,
+   "d": 1200,
+   "i": [
+    [
+     "gtceu:large_extractor"
+    ],
+    [
+     "gtceu:uhv_canner"
+    ],
+    [
+     "gtapexadditions:advanced_iridium_plated_casing"
+    ],
+    [
+     "gtceu:uhv_electric_pump"
+    ],
+    [
+     "gtceu:uhv_electric_motor"
+    ],
+    [
+     "gtceu:uhv_electric_pump"
+    ],
+    [
+     "gtceu:gravi_star"
+    ],
+    [
+     "gtca:optical_supercomputer",
+     "gtna:optical_computer",
+     "gtna:exotic_assembly"
+    ],
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ],
+    [
+     "gtna:laser_lens_special"
+    ],
+    [
+     "gtna:gold_nanites"
+    ],
+    [
+     "gtceu:dense_neutronium_plate"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:mega_canner"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtceu:lubricant",
+    "gtceu:polybenzimidazole",
+    "gtceu:osmium"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:chemical_bath/ported/brittle_netherite_scrap_from_seed",
+   "t": "gtceu:chemical_bath",
+   "tier": 5,
+   "d": 1200,
+   "i": [
+    [
+     "gtapexadditions:netherite_scrap_seed"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:brittle_netherite_scrap",
+    "gtapexadditions:netherite_scrap_seed"
+   ],
+   "fi": [
+    "gtapexadditions:poor_nether_waste"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:plasma_generator/fermium",
+   "t": "gtceu:plasma_generator",
+   "tier": 5,
+   "d": 112,
+   "i": [],
+   "o": [],
+   "fi": [
+    "gtceu:fermium_plasma"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/gtnl_wireless/molten_core",
+   "t": "gtceu:assembly_line",
+   "tier": 10,
+   "d": 1200,
+   "i": [
+    [
+     "gtceu:uhv_fluid_heater"
+    ],
+    [
+     "gtceu:uv_fluid_heater"
+    ],
+    [
+     "gtceu:large_brewer"
+    ],
+    [
+     "gtapexadditions:advanced_iridium_plated_casing"
+    ],
+    [
+     "gtceu:uhv_electric_pump"
+    ],
+    [
+     "gtceu:uhv_emitter"
+    ],
+    [
+     "gtceu:gravi_star"
+    ],
+    [
+     "gtca:optical_supercomputer",
+     "gtna:optical_computer",
+     "gtna:exotic_assembly"
+    ],
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ],
+    [
+     "gtna:laser_lens_special"
+    ],
+    [
+     "gtna:gold_nanites"
+    ],
+    [
+     "gtceu:ruthenium_trinium_americium_neutronate_hex_wire"
+    ],
+    [
+     "gtceu:dense_neutronium_plate"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:molten_core"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtceu:lubricant",
+    "gtceu:blaze",
+    "gtceu:helium_plasma"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/bec/bec_maxwell_gate",
+   "t": "gtceu:assembly_line",
+   "tier": 12,
+   "d": 1500,
+   "i": [
+    [
+     "gtapexadditions:bec_peace_enforcement_casing"
+    ],
+    [
+     "gtapexadditions:bec_conflict_inducement_casing"
+    ],
+    [
+     "gtapexadditions:bec_hatch"
+    ],
+    [
+     "gtceu:uxv_field_generator"
+    ],
+    [
+     "gtapexadditions:cosmic_assembly",
+     "gtapexadditions:transcendent_processor",
+     "gtna:exotic_mainframe"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bec_maxwell_gate"
+   ],
+   "fi": [
+    "gtceu:soldering_alloy",
+    "avaritia_integration:infinity",
+    "gtna:transcendent_metal"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/nitroaniline",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 4,
+   "d": 300,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:aniline",
+    "gtceu:acetic_anhydride",
+    "gtceu:nitration_mixture"
+   ],
+   "fo": [
+    "gtapexadditions:nitroaniline",
+    "gtceu:diluted_sulfuric_acid"
+   ]
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/redstone_alloy_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:redstone_alloy_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:redstone_alloy_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/nano_resin/erbium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:erbium_dust"
+    ],
+    [
+     "gtceu:graphene_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:p507"
+   ],
+   "fo": [
+    "gtapexadditions:erbium_extracting_nano_resin"
+   ]
+  },
+  {
+   "id": "gtapexadditions:electrolyzer/ported/nano_resin_recovery/praseodymium",
+   "t": "gtceu:electrolyzer",
+   "tier": 8,
+   "d": 100,
+   "i": [],
+   "o": [
+    "gtceu:praseodymium_dust"
+   ],
+   "fi": [
+    "gtapexadditions:filled_praseodymium_extracting_nano_resin"
+   ],
+   "fo": [
+    "gtapexadditions:praseodymium_extracting_nano_resin"
+   ]
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/chloride_concentrate/cerium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 7,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:cerium_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtceu:hydrochloric_acid"
+   ],
+   "fo": [
+    "gtapexadditions:cerium_chloride_concentrate",
+    "gtceu:hydrogen"
+   ]
+  },
+  {
+   "id": "gtapexadditions:electric_implosion/gtca/cosmic_neutronium_implosion",
+   "t": "gtapexadditions:electric_implosion",
+   "tier": 9,
+   "d": 200,
+   "i": [
+    [
+     "avaritia_integration:neutron_dust",
+     "gtceu:neutronium_dust"
+    ],
+    [
+     "gtceu:nether_star_dust"
+    ]
+   ],
+   "o": [
+    "gtca:cosmic_neutronium_dust"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:electrolyzer/ported/nano_resin_recovery/holmium",
+   "t": "gtceu:electrolyzer",
+   "tier": 8,
+   "d": 100,
+   "i": [],
+   "o": [
+    "gtceu:holmium_dust"
+   ],
+   "fi": [
+    "gtapexadditions:filled_holmium_extracting_nano_resin"
+   ],
+   "fo": [
+    "gtapexadditions:holmium_extracting_nano_resin"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembly_line/bec/coherence_preserving_plasma_conduit",
+   "t": "gtceu:assembly_line",
+   "tier": 11,
+   "d": 1200,
+   "i": [
+    [
+     "gtapexadditions:pur_quark_pipe"
+    ],
+    [
+     "gtapexadditions:bec_peace_enforcement_casing"
+    ],
+    [
+     "gtceu:neutronium_huge_fluid_pipe"
+    ],
+    [
+     "gtceu:uiv_electric_pump"
+    ],
+    [
+     "gtceu:naquadah_alloy_rotor"
+    ],
+    [
+     "gtca:cosmic_neutronium_foil"
+    ],
+    [
+     "gtna:transcendent_metal_screw"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bec_coherence_preserving_plasma_conduit"
+   ],
+   "fi": [
+    "gtna:chronomatic_glass",
+    "avaritia_integration:infinity",
+    "gtna:celestial_tungsten",
+    "gtceu:soldering_alloy"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:chemical_bath/ported/kevlar_plate",
+   "t": "gtceu:chemical_bath",
+   "tier": 1,
+   "d": 1200,
+   "i": [
+    [
+     "gtapexadditions:woven_kevlar"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:kevlar_plate"
+   ],
+   "fi": [
+    "gtapexadditions:polyurethane_resin"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/filled_nano_resin/terbium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 20,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:terbium_extracting_nano_resin",
+    "gtapexadditions:terbium_chloride_concentrate"
+   ],
+   "fo": [
+    "gtapexadditions:filled_terbium_extracting_nano_resin",
+    "gtapexadditions:chlorinated_rare_earth_concentrate"
+   ]
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/filled_nano_resin/lanthanum",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 20,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:lanthanum_extracting_nano_resin",
+    "gtapexadditions:lanthanum_chloride_concentrate"
+   ],
+   "fo": [
+    "gtapexadditions:filled_lanthanum_extracting_nano_resin",
+    "gtapexadditions:chlorinated_rare_earth_concentrate"
+   ]
+  },
+  {
+   "id": "gtapexadditions:bec_condensate_assembly/bec/node/condensate_guidance_coil",
+   "t": "gtapexadditions:bec_condensate_assembly",
+   "tier": 11,
+   "d": 3000,
+   "i": [
+    [
+     "gtapexadditions:compact_fusion_coil_mk3"
+    ],
+    [
+     "gtna:infinity_frame"
+    ],
+    [
+     "gtca:cosmic_neutronium_frame"
+    ],
+    [
+     "gtna:transcendent_metal_frame"
+    ],
+    [
+     "gtna:infinity_foil"
+    ],
+    [
+     "gtca:cosmic_neutronium_foil"
+    ],
+    [
+     "gtceu:fine_neutronium_wire"
+    ],
+    [
+     "gtna:fine_transcendent_metal_wire"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bec_condensate_guidance_coil"
+   ],
+   "fi": [
+    "gtapexadditions:entangled_chromaticglass",
+    "gtapexadditions:entangled_infinity",
+    "gtapexadditions:entangled_celestialtungsten"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:fluid_heater/ported/sterilized_bio_catalyst_medium",
+   "t": "gtceu:fluid_heater",
+   "tier": 6,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:raw_bio_catalyst_medium"
+   ],
+   "fo": [
+    "gtapexadditions:sterilized_bio_catalyst_medium"
+   ]
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/signalum_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:signalum_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:signalum_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/bec/conflict_inducement_casing",
+   "t": "gtceu:assembler",
+   "tier": 10,
+   "d": 200,
+   "i": [
+    [
+     "gtna:transcendent_metal_frame"
+    ],
+    [
+     "gtna:infinity_plate"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bec_conflict_inducement_casing"
+   ],
+   "fi": [
+    "gtca:cosmic_neutronium"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/rock_crystal_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:rock_crystal_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:rock_crystal_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:space_assembler/dyson_sphere_program/antimatter_fuel_rod_8",
+   "t": "gtapexadditions:space_assembler",
+   "tier": 10,
+   "d": 640,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtna:annihilation_constrainer"
+    ],
+    [
+     "gtapexadditions:antimatter"
+    ],
+    [
+     "gtna:tesseract"
+    ],
+    [
+     "gtapexadditions:stellar_construction_frame_material"
+    ],
+    [
+     "gtna:shirabon_foil"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:antimatter_fuel_rod"
+   ],
+   "fi": [
+    "gtceu:hydrogen_plasma",
+    "gtna:spatial_fluid",
+    "gtna:temporal_fluid"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:space_assembler/dyson_sphere_program/antimatter_fuel_rod_2",
+   "t": "gtapexadditions:space_assembler",
+   "tier": 10,
+   "d": 640,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtna:annihilation_constrainer"
+    ],
+    [
+     "gtapexadditions:antimatter"
+    ],
+    [
+     "gtna:tesseract"
+    ],
+    [
+     "gtapexadditions:stellar_construction_frame_material"
+    ],
+    [
+     "gtceu:neutronium_foil"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:antimatter_fuel_rod"
+   ],
+   "fi": [
+    "gtceu:hydrogen_plasma"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/ported_casing/tesla_secondary_windings",
+   "t": "gtceu:assembler",
+   "tier": 4,
+   "d": 300,
+   "i": [
+    [
+     "gtceu:titanium_frame"
+    ],
+    [
+     "gtceu:fine_electrum_wire"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:tesla_secondary_windings"
+   ],
+   "fi": [
+    "gtceu:glue"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:space_assembler/dyson_sphere_program/stellar_construction_frame_material_1",
+   "t": "gtapexadditions:space_assembler",
+   "tier": 10,
+   "d": 2560,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtca:cosmic_neutronium_frame"
+    ],
+    [
+     "gtceu:dense_tritanium_plate"
+    ],
+    [
+     "gtceu:dense_neutronium_plate"
+    ],
+    [
+     "gtna:neutronium_nanites"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:stellar_construction_frame_material"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtna:astral_titanium",
+    "gtna:celestial_tungsten"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:space_assembler/dyson_sphere_program/stellar_construction_frame_material_4",
+   "t": "gtapexadditions:space_assembler",
+   "tier": 10,
+   "d": 1280,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtca:cosmic_neutronium_frame"
+    ],
+    [
+     "gtceu:dense_tritanium_plate"
+    ],
+    [
+     "gtna:dense_space_time_plate"
+    ],
+    [
+     "gtna:neutronium_nanites"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:stellar_construction_frame_material"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtna:astral_titanium",
+    "gtna:celestial_tungsten"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/prismarine_rich_nitrobenzene",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 4,
+   "d": 300,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:prismarine_solution",
+    "gtceu:nitrobenzene"
+   ],
+   "fo": [
+    "gtapexadditions:prismarine_contaminated_hydrogen_peroxide",
+    "gtapexadditions:prismarine_rich_nitrobenzene_solution"
+   ]
+  },
+  {
+   "id": "gtapexadditions:cracker/ported/nefarious_oil_grade_2",
+   "t": "gtceu:cracker",
+   "tier": 5,
+   "d": 120,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtca:purified_water_grade_2",
+    "gtapexadditions:nefarious_gas"
+   ],
+   "fo": [
+    "gtapexadditions:nefarious_oil"
+   ]
+  },
+  {
+   "id": "gtapexadditions:autoclave/ported/netherite_scrap_seed",
+   "t": "gtceu:autoclave",
+   "tier": 5,
+   "d": 1200,
+   "i": [
+    [
+     "gtapexadditions:hot_netherite_scrap"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:netherite_scrap_seed",
+    "minecraft:netherite_scrap"
+   ],
+   "fi": [
+    "gtapexadditions:rich_nether_waste"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:mixer/ported/prismarine_solution_recycled",
+   "t": "gtceu:mixer",
+   "tier": 5,
+   "d": 400,
+   "i": [
+    [
+     "minecraft:prismarine_shard"
+    ]
+   ],
+   "o": [
+    "gtceu:nether_quartz_dust"
+   ],
+   "fi": [
+    "gtapexadditions:prismarine_contaminated_hydrogen_peroxide",
+    "gtceu:hydrogen_peroxide"
+   ],
+   "fo": [
+    "gtapexadditions:prismarine_solution"
+   ]
+  },
+  {
+   "id": "gtapexadditions:mixer/ported/seaweed_broth",
+   "t": "gtceu:mixer",
+   "tier": 9,
+   "d": 1200,
+   "i": [
+    [
+     "minecraft:kelp"
+    ],
+    [
+     "gtca:mytryl_dust"
+    ],
+    [
+     "gtceu:energium_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:unknown_nutrient_agar"
+   ],
+   "fo": [
+    "gtapexadditions:seaweed_broth"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembler/bottled_chaos/high_power_radiation_proof_casing",
+   "t": "gtceu:assembler",
+   "tier": 8,
+   "d": 400,
+   "i": [
+    [
+     "gtceu:neutronium_frame"
+    ],
+    [
+     "minecraft:barrier"
+    ],
+    [
+     "gtceu:naquadria_plate"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:high_power_radiation_proof_casing"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:autoclave/ported/cerium_lutetium_garnet_oganesson",
+   "t": "gtceu:autoclave",
+   "tier": 9,
+   "d": 128,
+   "i": [
+    [
+     "gtapexadditions:cerium_doped_lutetium_aluminium_oxygen_blend_dust"
+    ],
+    [
+     "gtapexadditions:cerium_doped_lutetium_aluminium_garnet_gem"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:exquisite_cerium_doped_lutetium_aluminium_garnet_gem",
+    "gtapexadditions:exquisite_cerium_doped_lutetium_aluminium_garnet_gem"
+   ],
+   "fi": [
+    "gtceu:oganesson"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/ported_casing/hastelloy_x_structural_block",
+   "t": "gtceu:assembler",
+   "tier": 5,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:hastelloy_x_frame"
+    ],
+    [
+     "gtceu:hastelloy_x_plate"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:hastelloy_x_structural_block"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:electric_blast_furnace/ported/netherite_ingot",
+   "t": "gtceu:electric_blast_furnace",
+   "tier": 6,
+   "d": 80,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "minecraft:gold_ingot"
+    ],
+    [
+     "gtapexadditions:intensely_bonded_netherite_nanoparticles"
+    ]
+   ],
+   "o": [
+    "minecraft:netherite_ingot"
+   ],
+   "fi": [
+    "gtceu:boron_plasma"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:source_chamber/electron_tungsten",
+   "t": "gtapexadditions:source_chamber",
+   "tier": 5,
+   "d": 20,
+   "i": [
+    [
+     "gtceu:tungsten_rod"
+    ]
+   ],
+   "o": [],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/ported_casing/dyson_swarm_deployment_core",
+   "t": "gtceu:assembly_line",
+   "tier": 10,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:uiv_machine_hull"
+    ],
+    [
+     "gtceu:uiv_conveyor_module"
+    ],
+    [
+     "gtceu:uiv_robot_arm"
+    ],
+    [
+     "gtceu:uiv_electric_piston"
+    ],
+    [
+     "minecraft:sea_lantern"
+    ],
+    [
+     "minecraft:sea_lantern"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:dyson_swarm_deployment_core"
+   ],
+   "fi": [
+    "gtceu:soldering_alloy",
+    "gtceu:uu_matter"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:gas_turbine/naquadah/naquadah_gas",
+   "t": "gtceu:gas_turbine",
+   "tier": 4,
+   "d": 5,
+   "i": [],
+   "o": [],
+   "fi": [
+    "gtapexadditions:naquadah_gas"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/cyanite_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:cyanite_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:cyanite_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:macerator/ported/netherite_nanoparticles",
+   "t": "gtceu:macerator",
+   "tier": 6,
+   "d": 320,
+   "i": [
+    [
+     "gtapexadditions:brittle_netherite_scrap"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:netherite_nanoparticles"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:quantum_inversion/dyson_sphere_program/core_element",
+   "t": "gtapexadditions:quantum_inversion",
+   "tier": 14,
+   "d": 1200,
+   "i": [
+    [
+     "gtapexadditions:matter_recombinator"
+    ],
+    [
+     "gtceu:energy_module"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:energy_shard",
+    "gtapexadditions:core_element"
+   ],
+   "fi": [
+    "gtna:dimensionally_transcendent_stellar_catalyst"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/thionyl_chloride",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 3,
+   "d": 150,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:sulfur_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtceu:sulfur_trioxide",
+    "gtceu:chlorine"
+   ],
+   "fo": [
+    "gtapexadditions:thionyl_chloride",
+    "gtceu:sulfur_dioxide"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembler/bec/peace_enforcement_casing",
+   "t": "gtceu:assembler",
+   "tier": 10,
+   "d": 200,
+   "i": [
+    [
+     "gtna:infinity_frame"
+    ],
+    [
+     "gtca:cosmic_neutronium_plate"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bec_peace_enforcement_casing"
+   ],
+   "fi": [
+    "gtna:transcendent_metal"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:plasma_generator/neptunium",
+   "t": "gtceu:plasma_generator",
+   "tier": 5,
+   "d": 96,
+   "i": [],
+   "o": [],
+   "fi": [
+    "gtceu:neptunium_plasma"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/bec/bec_entanglement_apparatus",
+   "t": "gtceu:assembly_line",
+   "tier": 12,
+   "d": 3000,
+   "i": [
+    [
+     "gtapexadditions:bec_condensate_transformative_coil"
+    ],
+    [
+     "gtapexadditions:bec_electromagnetically_isolated_casing"
+    ],
+    [
+     "gtceu:uxv_electric_pump"
+    ],
+    [
+     "gtceu:uxv_field_generator"
+    ],
+    [
+     "gtapexadditions:cosmic_assembly",
+     "gtapexadditions:transcendent_processor",
+     "gtna:exotic_mainframe"
+    ],
+    [
+     "gtna:dense_transcendent_metal_plate"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bec_entanglement_apparatus"
+   ],
+   "fi": [
+    "gtceu:soldering_alloy",
+    "avaritia_integration:infinity",
+    "gtna:transcendent_metal"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/gtnl_wireless/phase_change_cube",
+   "t": "gtceu:assembly_line",
+   "tier": 11,
+   "d": 1200,
+   "i": [
+    [
+     "gtceu:large_solidifier"
+    ],
+    [
+     "gtceu:uhv_extractor"
+    ],
+    [
+     "gtceu:uhv_fluid_solidifier"
+    ],
+    [
+     "gtceu:naquadah_large_fluid_pipe"
+    ],
+    [
+     "gtceu:uev_electric_piston"
+    ],
+    [
+     "gtceu:uev_electric_pump"
+    ],
+    [
+     "gtceu:gravi_star"
+    ],
+    [
+     "gtca:optical_supercomputer",
+     "gtna:optical_computer",
+     "gtna:exotic_assembly"
+    ],
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ],
+    [
+     "gtna:laser_lens_special"
+    ],
+    [
+     "gtna:glowstone_nanites"
+    ],
+    [
+     "gtceu:ruthenium_trinium_americium_neutronate_hex_wire"
+    ],
+    [
+     "gtceu:dense_neutronium_plate"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:phase_change_cube"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtceu:lubricant",
+    "gtna:atomic_separation_catalyst"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/refined_glowstone_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:refined_glowstone_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:refined_glowstone_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/nano_resin/terbium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:terbium_dust"
+    ],
+    [
+     "gtceu:graphene_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:p507"
+   ],
+   "fo": [
+    "gtapexadditions:terbium_extracting_nano_resin"
+   ]
+  },
+  {
+   "id": "gtapexadditions:source_chamber/electron_lanthanum",
+   "t": "gtapexadditions:source_chamber",
+   "tier": 5,
+   "d": 20,
+   "i": [
+    [
+     "gtceu:lanthanum_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/filled_nano_resin/holmium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 20,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:holmium_extracting_nano_resin",
+    "gtapexadditions:holmium_chloride_concentrate"
+   ],
+   "fo": [
+    "gtapexadditions:filled_holmium_extracting_nano_resin",
+    "gtapexadditions:chlorinated_rare_earth_concentrate"
+   ]
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/terephthaloyl_chloride",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 4,
+   "d": 400,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:terephthaloyl_chloride_dust",
+    "gtapexadditions:terephthaloyl_chloride_dust"
+   ],
+   "fi": [
+    "gtapexadditions:thionyl_chloride",
+    "gtapexadditions:dimethyl_terephthalate",
+    "gtceu:carbon_dioxide"
+   ],
+   "fo": [
+    "gtceu:diluted_hydrochloric_acid",
+    "gtceu:sulfur_dioxide"
+   ]
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/filled_nano_resin/ytterbium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 20,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:ytterbium_extracting_nano_resin",
+    "gtapexadditions:ytterbium_chloride_concentrate"
+   ],
+   "fo": [
+    "gtapexadditions:filled_ytterbium_extracting_nano_resin",
+    "gtapexadditions:chlorinated_rare_earth_concentrate"
+   ]
+  },
+  {
+   "id": "gtapexadditions:cracker/ported/light_radox_cracking",
+   "t": "gtceu:cracker",
+   "tier": 8,
+   "d": 500,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:light_radox",
+    "gtceu:silver_plasma"
+   ],
+   "fo": [
+    "gtapexadditions:super_light_radox"
+   ]
+  },
+  {
+   "id": "gtapexadditions:autoclave/ported/prismarine_shard",
+   "t": "gtceu:autoclave",
+   "tier": 6,
+   "d": 300,
+   "i": [
+    [
+     "minecraft:kelp"
+    ],
+    [
+     "ae2:certus_quartz_dust",
+     "gtceu:certus_quartz_dust"
+    ]
+   ],
+   "o": [
+    "minecraft:prismarine_shard"
+   ],
+   "fi": [
+    "gtca:purified_water_grade_1"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/n_methyl_pyrrolidone",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 5,
+   "d": 600,
+   "i": [],
+   "o": [],
+   "fi": [
+    "gtapexadditions:methylamine",
+    "gtapexadditions:gamma_butyrolactone"
+   ],
+   "fo": [
+    "gtapexadditions:n_methyl_pyrrolidone",
+    "minecraft:water"
+   ]
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/hop_graphite_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:hop_graphite_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:hop_graphite_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:autoclave/ported/cerium_lutetium_garnet_seed",
+   "t": "gtceu:autoclave",
+   "tier": 8,
+   "d": 500,
+   "i": [
+    [
+     "gtapexadditions:cerium_doped_lutetium_aluminium_oxygen_blend_dust"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:cerium_doped_lutetium_aluminium_garnet_gem"
+   ],
+   "fi": [
+    "gtceu:lutetium"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/bio_cells_from_growth_medium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 9,
+   "d": 2400,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:stem_cells"
+    ],
+    [
+     "gtca:cosmic_neutronium_dust"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bio_cells"
+   ],
+   "fi": [
+    "gtceu:sterilized_growth_medium"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:space_assembler/dyson_sphere_program/stellar_construction_frame_material_32",
+   "t": "gtapexadditions:space_assembler",
+   "tier": 10,
+   "d": 1280,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtna:transcendent_metal_frame"
+    ],
+    [
+     "gtceu:dense_tritanium_plate"
+    ],
+    [
+     "gtna:tesseract"
+    ],
+    [
+     "gtna:dense_eternity_plate"
+    ],
+    [
+     "gtna:neutronium_nanites"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:stellar_construction_frame_material"
+   ],
+   "fi": [
+    "gtna:raw_star_matter",
+    "gtna:astral_titanium",
+    "gtna:celestial_tungsten"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/gtnl_wireless/compound_distillation_fractionator",
+   "t": "gtceu:assembly_line",
+   "tier": 10,
+   "d": 1200,
+   "i": [
+    [
+     "gtceu:large_distillery"
+    ],
+    [
+     "gtceu:distillation_tower"
+    ],
+    [
+     "gtceu:uhv_distillery"
+    ],
+    [
+     "gtapexadditions:pur_naquadah_casing"
+    ],
+    [
+     "gtceu:heat_vent"
+    ],
+    [
+     "gtceu:uhv_electric_motor"
+    ],
+    [
+     "gtceu:uhv_electric_pump"
+    ],
+    [
+     "gtceu:uhv_field_generator"
+    ],
+    [
+     "gtceu:gravi_star"
+    ],
+    [
+     "gtca:optical_supercomputer",
+     "gtna:optical_computer",
+     "gtna:exotic_assembly"
+    ],
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ],
+    [
+     "gtceu:ruthenium_trinium_americium_neutronate_hex_wire"
+    ],
+    [
+     "gtna:dense_infinity_plate"
+    ],
+    [
+     "gtna:laser_lens_special"
+    ],
+    [
+     "gtna:silver_nanites"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:compound_distillation_fractionator"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtca:cosmic_neutronium",
+    "gtceu:polybenzimidazole",
+    "gtceu:pcb_coolant"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:combustion_generator/ported/ethanol_gasoline_fuel",
+   "t": "gtceu:combustion_generator",
+   "tier": 1,
+   "d": 60,
+   "i": [],
+   "o": [],
+   "fi": [
+    "gtapexadditions:ethanol_gasoline"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:plasma_generator/boron",
+   "t": "gtceu:plasma_generator",
+   "tier": 5,
+   "d": 24,
+   "i": [],
+   "o": [],
+   "fi": [
+    "gtceu:boron_plasma"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/chloride_concentrate/gadolinium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 7,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:gadolinium_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtceu:hydrochloric_acid"
+   ],
+   "fo": [
+    "gtapexadditions:gadolinium_chloride_concentrate",
+    "gtceu:hydrogen"
+   ]
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/nano_resin/neodymium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:neodymium_dust"
+    ],
+    [
+     "gtceu:graphene_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:p507"
+   ],
+   "fo": [
+    "gtapexadditions:neodymium_extracting_nano_resin"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembler/ported/woven_kevlar",
+   "t": "gtceu:assembler",
+   "tier": 4,
+   "d": 300,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtapexadditions:kevlar_fiber"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:woven_kevlar"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/bec/electromagnetic_waveguide",
+   "t": "gtceu:assembly_line",
+   "tier": 11,
+   "d": 2400,
+   "i": [
+    [
+     "gtapexadditions:antimatter_containment_casing"
+    ],
+    [
+     "gtapexadditions:compact_fusion_coil_mk3"
+    ],
+    [
+     "gtna:long_transcendent_metal_rod"
+    ],
+    [
+     "gtca:cosmic_neutronium_foil"
+    ],
+    [
+     "gtceu:uev_field_generator"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bec_electromagnetic_waveguide"
+   ],
+   "fi": [
+    "gtna:chronomatic_glass",
+    "avaritia_integration:infinity",
+    "gtna:celestial_tungsten",
+    "gtceu:soldering_alloy"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/aquamarine_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:aquamarine_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:aquamarine_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:bec_condensate_entangling/bec/entangle_cosmicneutronium",
+   "t": "gtapexadditions:bec_condensate_entangling",
+   "tier": 9,
+   "d": 800,
+   "i": [],
+   "o": [],
+   "fi": [
+    "gtca:cosmic_neutronium"
+   ],
+   "fo": [
+    "gtapexadditions:entangled_cosmicneutronium"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembly_line/gtnl_wireless/cracker_hub",
+   "t": "gtceu:assembly_line",
+   "tier": 10,
+   "d": 1200,
+   "i": [
+    [
+     "gtceu:cracker"
+    ],
+    [
+     "gtceu:uhv_chemical_reactor"
+    ],
+    [
+     "gtapexadditions:advanced_iridium_plated_casing"
+    ],
+    [
+     "gtceu:fusion_casing_mk3"
+    ],
+    [
+     "gtceu:tritanium_coil_block"
+    ],
+    [
+     "gtceu:uhv_electric_pump"
+    ],
+    [
+     "gtceu:uhv_sensor"
+    ],
+    [
+     "gtceu:uhv_emitter"
+    ],
+    [
+     "gtceu:gravi_star"
+    ],
+    [
+     "gtca:optical_supercomputer",
+     "gtna:optical_computer",
+     "gtna:exotic_assembly"
+    ],
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ],
+    [
+     "gtceu:ruthenium_trinium_americium_neutronate_hex_wire"
+    ],
+    [
+     "gtceu:dense_neutronium_plate"
+    ],
+    [
+     "gtna:laser_lens_special"
+    ],
+    [
+     "gtna:silver_nanites"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:cracker_hub"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtceu:lubricant",
+    "gtceu:polybenzimidazole",
+    "gtceu:blaze"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:electrolyzer/ported/nano_resin_recovery/europium",
+   "t": "gtceu:electrolyzer",
+   "tier": 8,
+   "d": 100,
+   "i": [],
+   "o": [
+    "gtceu:europium_dust"
+   ],
+   "fi": [
+    "gtapexadditions:filled_europium_extracting_nano_resin"
+   ],
+   "fo": [
+    "gtapexadditions:europium_extracting_nano_resin"
+   ]
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/polyurethane_resin",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtapexadditions:polyurethane_catalyst_a_dust"
+    ],
+    [
+     "gtapexadditions:pentaerythritol_dust"
+    ],
+    [
+     "gtapexadditions:diphenylmethane_diisocyanate_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:ethylene_glycol",
+    "gtapexadditions:silicone_oil"
+   ],
+   "fo": [
+    "gtapexadditions:polyurethane_resin"
+   ]
+  },
+  {
+   "id": "gtapexadditions:plasma_generator/calcium",
+   "t": "gtceu:plasma_generator",
+   "tier": 5,
+   "d": 24,
+   "i": [],
+   "o": [],
+   "fi": [
+    "gtceu:calcium_plasma"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/gtnl_wireless/aetron_pressor",
+   "t": "gtceu:assembly_line",
+   "tier": 10,
+   "d": 1200,
+   "i": [
+    [
+     "gtceu:large_extruder"
+    ],
+    [
+     "gtceu:uhv_extruder"
+    ],
+    [
+     "gtapexadditions:electrode_casing"
+    ],
+    [
+     "gtceu:high_power_casing"
+    ],
+    [
+     "gtceu:tritanium_frame"
+    ],
+    [
+     "gtceu:uev_field_generator"
+    ],
+    [
+     "gtceu:uev_electric_motor"
+    ],
+    [
+     "gtceu:uev_electric_piston"
+    ],
+    [
+     "gtapexadditions:cosmic_processor",
+     "gtca:optical_mainframe",
+     "gtna:optical_mainframe",
+     "gtna:exotic_computer"
+    ],
+    [
+     "gtceu:gravi_star"
+    ],
+    [
+     "gtceu:ruthenium_trinium_americium_neutronate_hex_wire"
+    ],
+    [
+     "gtna:laser_lens_special"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:aetron_pressor"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtapexadditions:radox_polymer",
+    "gtceu:polybenzimidazole",
+    "gtna:celestial_tungsten_plasma"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/ported_casing/dyson_swarm_control_toroid",
+   "t": "gtceu:assembly_line",
+   "tier": 10,
+   "d": 200,
+   "i": [
+    [
+     "gtapexadditions:tesla_toroid_casing"
+    ],
+    [
+     "gtceu:neutronium_screw"
+    ],
+    [
+     "gtceu:neutronium_foil"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:dyson_swarm_control_toroid"
+   ],
+   "fi": [
+    "gtapexadditions:radox_polymer",
+    "gtceu:soldering_alloy"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:electrolyzer/ported/nano_resin_recovery/gadolinium",
+   "t": "gtceu:electrolyzer",
+   "tier": 8,
+   "d": 100,
+   "i": [],
+   "o": [
+    "gtceu:gadolinium_dust"
+   ],
+   "fi": [
+    "gtapexadditions:filled_gadolinium_extracting_nano_resin"
+   ],
+   "fo": [
+    "gtapexadditions:gadolinium_extracting_nano_resin"
+   ]
+  },
+  {
+   "id": "gtapexadditions:bec_condensate_entangling/bec/entangle_eternity",
+   "t": "gtapexadditions:bec_condensate_entangling",
+   "tier": 13,
+   "d": 4800,
+   "i": [],
+   "o": [],
+   "fi": [
+    "gtna:eternity"
+   ],
+   "fo": [
+    "gtapexadditions:entangled_eternity"
+   ]
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/polyurethane_catalyst_a",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 4,
+   "d": 600,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:tin_dust"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:polyurethane_catalyst_a_dust"
+   ],
+   "fi": [
+    "gtapexadditions:butanol",
+    "gtapexadditions:propionic_acid",
+    "gtceu:iron_iii_chloride"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/diaminodiphenylmethane_mixture",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 4,
+   "d": 400,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:aniline",
+    "gtceu:formaldehyde",
+    "gtceu:hydrochloric_acid"
+   ],
+   "fo": [
+    "gtapexadditions:diaminodiphenylmethane_mixture",
+    "minecraft:water"
+   ]
+  },
+  {
+   "id": "gtapexadditions:bec_condensate_assembly/bec/node/electromagnetic_waveguide",
+   "t": "gtapexadditions:bec_condensate_assembly",
+   "tier": 11,
+   "d": 4800,
+   "i": [
+    [
+     "gtapexadditions:antimatter_containment_casing"
+    ],
+    [
+     "gtna:transcendent_metal_foil"
+    ],
+    [
+     "gtca:cosmic_neutronium_plate"
+    ],
+    [
+     "gtceu:uev_field_generator"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bec_electromagnetic_waveguide"
+   ],
+   "fi": [
+    "gtapexadditions:entangled_chromaticglass",
+    "gtapexadditions:entangled_infinity",
+    "gtapexadditions:entangled_celestialtungsten"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/blitz_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:blitz_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:blitz_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/ported_casing/dyson_swarm_deployment_casing",
+   "t": "gtceu:assembly_line",
+   "tier": 10,
+   "d": 800,
+   "i": [
+    [
+     "gtceu:uiv_machine_hull"
+    ],
+    [
+     "gtapexadditions:cosmic_processor",
+     "gtca:optical_mainframe",
+     "gtna:optical_mainframe",
+     "gtna:exotic_computer"
+    ],
+    [
+     "gtceu:uiv_electric_pump"
+    ],
+    [
+     "gtceu:uiv_conveyor_module"
+    ],
+    [
+     "gtapexadditions:radox_polymer_foil"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:dyson_swarm_deployment_casing"
+   ],
+   "fi": [
+    "gtceu:soldering_alloy",
+    "gtceu:uu_matter"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:space_assembler/dyson_sphere_program/solar_sail_27",
+   "t": "gtapexadditions:space_assembler",
+   "tier": 0,
+   "d": 20247,
+   "i": [
+    [
+     "gtapexadditions:cosmic_assembly",
+     "gtapexadditions:transcendent_processor",
+     "gtna:exotic_mainframe"
+    ],
+    [
+     "gtceu:graphene_foil"
+    ],
+    [
+     "gtceu:neutronium_wafer"
+    ],
+    [
+     "gtceu:uxv_emitter"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:solar_sail"
+   ],
+   "fi": [
+    "gtceu:silicon",
+    "gtna:primordial_matter",
+    "gtna:eternity"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:annihilate_generator/dyson_sphere_program/star/antimatter_fuel_rod",
+   "t": "gtna:annihilate_generator",
+   "tier": 14,
+   "d": 200,
+   "i": [
+    [
+     "gtapexadditions:antimatter_fuel_rod"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:stellar_construction_frame_material"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/bec/conduit_casing",
+   "t": "gtceu:assembler",
+   "tier": 10,
+   "d": 200,
+   "i": [
+    [
+     "gtapexadditions:bec_conduit"
+    ],
+    [
+     "gtna:transcendent_metal_frame"
+    ],
+    [
+     "gtca:cosmic_neutronium_plate"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bec_conduit_casing"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/nano_resin/cerium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:cerium_dust"
+    ],
+    [
+     "gtceu:graphene_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:p507"
+   ],
+   "fo": [
+    "gtapexadditions:cerium_extracting_nano_resin"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembly_line/bec/nanite_containment_bus",
+   "t": "gtceu:assembly_line",
+   "tier": 11,
+   "d": 600,
+   "i": [
+    [
+     "gtceu:uiv_machine_hull"
+    ],
+    [
+     "gtceu:ev_super_chest"
+    ],
+    [
+     "gtceu:uiv_conveyor_module"
+    ],
+    [
+     "gtceu:uiv_robot_arm"
+    ],
+    [
+     "gtapexadditions:cosmic_processor",
+     "gtca:optical_mainframe",
+     "gtna:optical_mainframe",
+     "gtna:exotic_computer"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:nanite_containment_bus"
+   ],
+   "fi": [
+    "gtceu:soldering_alloy",
+    "avaritia_integration:infinity"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:space_assembler/dyson_sphere_program/solar_sail_3",
+   "t": "gtapexadditions:space_assembler",
+   "tier": 12,
+   "d": 12000,
+   "i": [
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ],
+    [
+     "gtceu:graphene_foil"
+    ],
+    [
+     "gtceu:neutronium_wafer"
+    ],
+    [
+     "gtceu:uev_emitter"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:solar_sail"
+   ],
+   "fi": [
+    "gtceu:silicon",
+    "gtna:transcendent_metal"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:space_assembler/dyson_sphere_program/solar_sail_9",
+   "t": "gtapexadditions:space_assembler",
+   "tier": 0,
+   "d": 15649,
+   "i": [
+    [
+     "gtapexadditions:cosmic_processor",
+     "gtca:optical_mainframe",
+     "gtna:optical_mainframe",
+     "gtna:exotic_computer"
+    ],
+    [
+     "gtceu:graphene_foil"
+    ],
+    [
+     "gtceu:neutronium_wafer"
+    ],
+    [
+     "gtceu:uiv_emitter"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:solar_sail"
+   ],
+   "fi": [
+    "gtceu:silicon",
+    "gtna:space_time"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/filled_nano_resin/europium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 20,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:europium_extracting_nano_resin",
+    "gtapexadditions:europium_chloride_concentrate"
+   ],
+   "fo": [
+    "gtapexadditions:filled_europium_extracting_nano_resin",
+    "gtapexadditions:chlorinated_rare_earth_concentrate"
+   ]
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/nano_resin/praseodymium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:praseodymium_dust"
+    ],
+    [
+     "gtceu:graphene_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:p507"
+   ],
+   "fo": [
+    "gtapexadditions:praseodymium_extracting_nano_resin"
+   ]
+  },
+  {
+   "id": "gtapexadditions:forge_hammer/ported/cerium_lutetium_garnet_exquisite",
+   "t": "gtceu:forge_hammer",
+   "tier": 1,
+   "d": 64,
+   "i": [
+    [
+     "gtapexadditions:exquisite_cerium_doped_lutetium_aluminium_garnet_gem"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:flawless_cerium_doped_lutetium_aluminium_garnet_gem"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/ported_casing/radiation_proof_machine_casing",
+   "t": "gtceu:assembler",
+   "tier": 4,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:titanium_frame"
+    ],
+    [
+     "gtceu:lead_plate"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:radiation_proof_machine_casing"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/prismarine_precipitate",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 6,
+   "d": 800,
+   "i": [
+    [
+     "gtapexadditions:strontium_hydroxide_dust"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:prismarine_precipitate"
+   ],
+   "fi": [
+    "gtapexadditions:prismarine_rich_nitrobenzene_solution"
+   ],
+   "fo": [
+    "gtapexadditions:prismarine_contaminated_nitrobenzene_solution",
+    "gtceu:nitrobenzene"
+   ]
+  },
+  {
+   "id": "gtapexadditions:bec_condensate_entangling/bec/entangle_dimshiftedsuperfluid",
+   "t": "gtapexadditions:bec_condensate_entangling",
+   "tier": 11,
+   "d": 1600,
+   "i": [],
+   "o": [],
+   "fi": [
+    "gtna:dimensionally_shifted_superfluid"
+   ],
+   "fo": [
+    "gtapexadditions:entangled_dimshiftedsuperfluid"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembly_line/bec/condensate_guidance_coil",
+   "t": "gtceu:assembly_line",
+   "tier": 11,
+   "d": 300,
+   "i": [
+    [
+     "gtapexadditions:compact_fusion_coil_mk3"
+    ],
+    [
+     "gtna:infinity_frame"
+    ],
+    [
+     "gtca:cosmic_neutronium_frame"
+    ],
+    [
+     "gtna:transcendent_metal_frame"
+    ],
+    [
+     "gtna:long_transcendent_metal_rod"
+    ],
+    [
+     "gtca:cosmic_neutronium_foil"
+    ],
+    [
+     "gtceu:fine_neutronium_wire"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bec_condensate_guidance_coil"
+   ],
+   "fi": [
+    "gtna:chronomatic_glass",
+    "avaritia_integration:infinity",
+    "gtna:celestial_tungsten",
+    "gtceu:soldering_alloy"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/chloride_concentrate/lanthanum",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 7,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:lanthanum_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtceu:hydrochloric_acid"
+   ],
+   "fo": [
+    "gtapexadditions:lanthanum_chloride_concentrate",
+    "gtceu:hydrogen"
+   ]
+  },
+  {
+   "id": "gtapexadditions:chemical_bath/ported_casing/tinted_industrial_glass_light_gray",
+   "t": "gtceu:chemical_bath",
+   "tier": 2,
+   "d": 40,
+   "i": [
+    [
+     "gtceu:tempered_glass"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:tinted_industrial_glass_light_gray"
+   ],
+   "fi": [
+    "gtceu:light_gray_dye"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:alloy_blast_smelter/ported/hellish_metal",
+   "t": "gtceu:alloy_blast_smelter",
+   "tier": 7,
+   "d": 600,
+   "i": [
+    [
+     "gtceu:rhodium_dust"
+    ],
+    [
+     "minecraft:blaze_powder"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "minecraft:lava"
+   ],
+   "fo": [
+    "gtapexadditions:hellish_metal"
+   ]
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/chloride_concentrate/dysprosium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 7,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:dysprosium_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtceu:hydrochloric_acid"
+   ],
+   "fo": [
+    "gtapexadditions:dysprosium_chloride_concentrate",
+    "gtceu:hydrogen"
+   ]
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/diphenylmethane_diisocyanate_mixture",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 4,
+   "d": 600,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:diaminodiphenylmethane_mixture",
+    "gtapexadditions:phosgene"
+   ],
+   "fo": [
+    "gtapexadditions:diphenylmethane_diisocyanate_mixture",
+    "gtceu:hydrochloric_acid"
+   ]
+  },
+  {
+   "id": "gtapexadditions:electrolyzer/ported/nano_resin_recovery/ytterbium",
+   "t": "gtceu:electrolyzer",
+   "tier": 8,
+   "d": 100,
+   "i": [],
+   "o": [
+    "gtceu:ytterbium_dust"
+   ],
+   "fi": [
+    "gtapexadditions:filled_ytterbium_extracting_nano_resin"
+   ],
+   "fo": [
+    "gtapexadditions:ytterbium_extracting_nano_resin"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembly_line/eye_of_harmony_injector",
+   "t": "gtceu:assembly_line",
+   "tier": 12,
+   "d": 4000,
+   "i": [
+    [
+     "gtapexadditions:protomatter_activation_coil"
+    ],
+    [
+     "gtapexadditions:extreme_density_casing"
+    ],
+    [
+     "gtapexadditions:antimatter_forge"
+    ],
+    [
+     "gtapexadditions:black_hole_compressor"
+    ],
+    [
+     "gtna:eye_of_harmony"
+    ],
+    [
+     "gtceu:uxv_field_generator"
+    ],
+    [
+     "gtapexadditions:cosmic_assembly",
+     "gtapexadditions:transcendent_processor",
+     "gtna:exotic_mainframe"
+    ],
+    [
+     "gtapexadditions:gravity_stabilization_casing"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:eye_of_harmony_injector"
+   ],
+   "fi": [
+    "gtceu:soldering_alloy",
+    "gtceu:neutronium"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:vacuum_freezer/ported/nether_semifluid",
+   "t": "gtceu:vacuum_freezer",
+   "tier": 1,
+   "d": 200,
+   "i": [],
+   "o": [],
+   "fi": [
+    "gtceu:nether_air"
+   ],
+   "fo": [
+    "gtapexadditions:nether_semifluid"
+   ]
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/nano_resin/holmium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:holmium_dust"
+    ],
+    [
+     "gtceu:graphene_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:p507"
+   ],
+   "fo": [
+    "gtapexadditions:holmium_extracting_nano_resin"
+   ]
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/enderium_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:enderium_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:enderium_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/blazing_crystal_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:blazing_crystal_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:blazing_crystal_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/end_steel_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:end_steel_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:end_steel_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:bec_condensate_entangling/bec/entangle_mhdcsm",
+   "t": "gtapexadditions:bec_condensate_entangling",
+   "tier": 13,
+   "d": 4800,
+   "i": [],
+   "o": [],
+   "fi": [
+    "gtna:magnetohydrodynamically_constrained_star_matter"
+   ],
+   "fo": [
+    "gtapexadditions:entangled_mhdcsm"
+   ]
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/limestone_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:limestone_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:limestone_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/ethanol_gasoline",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 4,
+   "d": 100,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtceu:raw_gasoline",
+    "gtceu:ethanol"
+   ],
+   "fo": [
+    "gtapexadditions:ethanol_gasoline"
+   ]
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/energetic_alloy_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:energetic_alloy_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:energetic_alloy_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/ported_casing/neutronium_casing",
+   "t": "gtceu:assembler",
+   "tier": 8,
+   "d": 600,
+   "i": [
+    [
+     "gtceu:neutronium_frame"
+    ],
+    [
+     "gtceu:neutronium_plate"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:neutronium_casing"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/nano_resin/europium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:europium_dust"
+    ],
+    [
+     "gtceu:graphene_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:p507"
+   ],
+   "fo": [
+    "gtapexadditions:europium_extracting_nano_resin"
+   ]
+  },
+  {
+   "id": "gtapexadditions:mixer/ported/poor_nether_waste",
+   "t": "gtceu:mixer",
+   "tier": 5,
+   "d": 300,
+   "i": [
+    [
+     "gtceu:netherrack_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:nefarious_oil",
+    "gtceu:distilled_water"
+   ],
+   "fo": [
+    "gtapexadditions:poor_nether_waste"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembler/bottled_chaos/capacity_block_1",
+   "t": "gtceu:assembler",
+   "tier": 8,
+   "d": 600,
+   "i": [
+    [
+     "gtapexadditions:iridium_reinforced_neutronium_casing"
+    ],
+    [
+     "gtceu:uv_field_generator"
+    ],
+    [
+     "gtceu:crystal_processor_mainframe",
+     "gtceu:wetware_processor_computer",
+     "gtca:optical_processor",
+     "gtna:optical_processor"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bottled_chaos_capacity_block_1"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/bottled_chaos/capacity_block_3",
+   "t": "gtceu:assembler",
+   "tier": 10,
+   "d": 600,
+   "i": [
+    [
+     "gtapexadditions:bottled_chaos_capacity_block_2"
+    ],
+    [
+     "gtceu:uev_field_generator"
+    ],
+    [
+     "gtca:optical_supercomputer",
+     "gtna:optical_computer",
+     "gtna:exotic_assembly"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bottled_chaos_capacity_block_3"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/bottled_chaos/capacity_block_2",
+   "t": "gtceu:assembler",
+   "tier": 9,
+   "d": 600,
+   "i": [
+    [
+     "gtapexadditions:bottled_chaos_capacity_block_1"
+    ],
+    [
+     "gtceu:uhv_field_generator"
+    ],
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bottled_chaos_capacity_block_2"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/bottled_chaos/capacity_block_5",
+   "t": "gtceu:assembler",
+   "tier": 12,
+   "d": 600,
+   "i": [
+    [
+     "gtapexadditions:bottled_chaos_capacity_block_4"
+    ],
+    [
+     "gtceu:uxv_field_generator"
+    ],
+    [
+     "gtapexadditions:cosmic_assembly",
+     "gtapexadditions:transcendent_processor",
+     "gtna:exotic_mainframe"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bottled_chaos_capacity_block_5"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/bottled_chaos/capacity_block_4",
+   "t": "gtceu:assembler",
+   "tier": 11,
+   "d": 600,
+   "i": [
+    [
+     "gtapexadditions:bottled_chaos_capacity_block_3"
+    ],
+    [
+     "gtceu:uiv_field_generator"
+    ],
+    [
+     "gtapexadditions:cosmic_processor",
+     "gtca:optical_mainframe",
+     "gtna:optical_mainframe",
+     "gtna:exotic_computer"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bottled_chaos_capacity_block_4"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/raw_bio_catalyst_medium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 9,
+   "d": 1200,
+   "i": [
+    [
+     "gtapexadditions:bio_cells"
+    ],
+    [
+     "gtapexadditions:tceti_e_seaweed_extract"
+    ],
+    [
+     "avaritia:infinity_catalyst"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtceu:mutagen"
+   ],
+   "fo": [
+    "gtapexadditions:raw_bio_catalyst_medium"
+   ]
+  },
+  {
+   "id": "gtapexadditions:electrolyzer/ported/nano_resin_recovery/samarium",
+   "t": "gtceu:electrolyzer",
+   "tier": 8,
+   "d": 100,
+   "i": [],
+   "o": [
+    "gtceu:samarium_dust"
+   ],
+   "fi": [
+    "gtapexadditions:filled_samarium_extracting_nano_resin"
+   ],
+   "fo": [
+    "gtapexadditions:samarium_extracting_nano_resin"
+   ]
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/dark_steel_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:dark_steel_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:dark_steel_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/gtnl_wireless/mega_brewer",
+   "t": "gtceu:assembly_line",
+   "tier": 10,
+   "d": 1200,
+   "i": [
+    [
+     "gtceu:large_brewer"
+    ],
+    [
+     "gtceu:uhv_brewery"
+    ],
+    [
+     "gtceu:uhv_fermenter"
+    ],
+    [
+     "gtapexadditions:thermal_containment_casing"
+    ],
+    [
+     "gtceu:uhv_electric_pump"
+    ],
+    [
+     "gtceu:uhv_field_generator"
+    ],
+    [
+     "gtceu:gravi_star"
+    ],
+    [
+     "gtca:optical_supercomputer",
+     "gtna:optical_computer",
+     "gtna:exotic_assembly"
+    ],
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ],
+    [
+     "gtna:laser_lens_special"
+    ],
+    [
+     "gtna:gold_nanites"
+    ],
+    [
+     "gtceu:ruthenium_trinium_americium_neutronate_octal_wire"
+    ],
+    [
+     "gtna:superdense_infinity_plate"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:mega_brewer"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtceu:lubricant",
+    "gtceu:biomass",
+    "gtceu:fermented_biomass"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:annihilate_generator/dyson_sphere_program/star/strange_annihilation_fuel_rod",
+   "t": "gtna:annihilate_generator",
+   "tier": 14,
+   "d": 200,
+   "i": [
+    [
+     "gtapexadditions:strange_annihilation_fuel_rod"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:stellar_construction_frame_material"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:bec_condensate_entangling/bec/entangle_phononmedium",
+   "t": "gtapexadditions:bec_condensate_entangling",
+   "tier": 11,
+   "d": 2400,
+   "i": [],
+   "o": [],
+   "fi": [
+    "gtna:phonon_medium"
+   ],
+   "fo": [
+    "gtapexadditions:entangled_phononmedium"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembly_line/gtnl_wireless/mega_bath_tank",
+   "t": "gtceu:assembly_line",
+   "tier": 10,
+   "d": 1200,
+   "i": [
+    [
+     "gtceu:large_chemical_bath"
+    ],
+    [
+     "gtceu:uhv_chemical_bath"
+    ],
+    [
+     "gtceu:uhv_ore_washer"
+    ],
+    [
+     "gtapexadditions:pur_sterile_casing"
+    ],
+    [
+     "gtceu:uhv_electric_pump"
+    ],
+    [
+     "gtceu:uhv_electric_motor"
+    ],
+    [
+     "gtceu:gravi_star"
+    ],
+    [
+     "gtca:optical_supercomputer",
+     "gtna:optical_computer",
+     "gtna:exotic_assembly"
+    ],
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ],
+    [
+     "gtceu:ruthenium_trinium_americium_neutronate_hex_wire"
+    ],
+    [
+     "gtna:laser_lens_special"
+    ],
+    [
+     "gtna:silver_nanites"
+    ],
+    [
+     "gtna:superdense_infinity_plate"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:mega_bath_tank"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtceu:lubricant",
+    "gtceu:polybenzimidazole",
+    "gtca:pikyonium_64_y"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/ported_casing/dyson_swarm_control_primary",
+   "t": "gtceu:assembly_line",
+   "tier": 10,
+   "d": 800,
+   "i": [
+    [
+     "gtapexadditions:tesla_primary_windings_iv"
+    ],
+    [
+     "gtceu:neutronium_foil"
+    ],
+    [
+     "gtceu:tritanium_coil_block"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:dyson_swarm_control_primary"
+   ],
+   "fi": [
+    "gtapexadditions:radox_polymer",
+    "gtceu:soldering_alloy"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/silicone_oil",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 4,
+   "d": 15,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:ethylene_oxide",
+    "gtceu:dimethyldichlorosilane",
+    "minecraft:water"
+   ],
+   "fo": [
+    "gtapexadditions:silicone_oil"
+   ]
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/nano_resin/thulium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:thulium_dust"
+    ],
+    [
+     "gtceu:graphene_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:p507"
+   ],
+   "fo": [
+    "gtapexadditions:thulium_extracting_nano_resin"
+   ]
+  },
+  {
+   "id": "gtapexadditions:bec_condensate_entangling/bec/entangle_celestialtungsten",
+   "t": "gtapexadditions:bec_condensate_entangling",
+   "tier": 10,
+   "d": 800,
+   "i": [],
+   "o": [],
+   "fi": [
+    "gtna:celestial_tungsten"
+   ],
+   "fo": [
+    "gtapexadditions:entangled_celestialtungsten"
+   ]
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/soularium_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:soularium_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:soularium_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/chloride_concentrate/lutetium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 7,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:lutetium_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtceu:hydrochloric_acid"
+   ],
+   "fo": [
+    "gtapexadditions:lutetium_chloride_concentrate",
+    "gtceu:hydrogen"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembler/bottled_chaos/energy_sustainment_matrix_1",
+   "t": "gtceu:assembler",
+   "tier": 10,
+   "d": 800,
+   "i": [
+    [
+     "gtceu:neutronium_frame"
+    ],
+    [
+     "gtceu:dense_neutronium_plate"
+    ],
+    [
+     "gtceu:uev_field_generator"
+    ],
+    [
+     "gtceu:uev_emitter"
+    ],
+    [
+     "gtca:optical_supercomputer",
+     "gtna:optical_computer",
+     "gtna:exotic_assembly"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:energy_sustainment_matrix_uev"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/bottled_chaos/energy_sustainment_matrix_0",
+   "t": "gtceu:assembler",
+   "tier": 9,
+   "d": 800,
+   "i": [
+    [
+     "gtceu:neutronium_frame"
+    ],
+    [
+     "gtceu:dense_neutronium_plate"
+    ],
+    [
+     "gtceu:uhv_field_generator"
+    ],
+    [
+     "gtceu:uhv_emitter"
+    ],
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:energy_sustainment_matrix_uhv"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/bottled_chaos/energy_sustainment_matrix_3",
+   "t": "gtceu:assembler",
+   "tier": 12,
+   "d": 800,
+   "i": [
+    [
+     "gtceu:neutronium_frame"
+    ],
+    [
+     "gtceu:dense_neutronium_plate"
+    ],
+    [
+     "gtceu:uxv_field_generator"
+    ],
+    [
+     "gtceu:uxv_emitter"
+    ],
+    [
+     "gtapexadditions:cosmic_assembly",
+     "gtapexadditions:transcendent_processor",
+     "gtna:exotic_mainframe"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:energy_sustainment_matrix_uxv"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/bottled_chaos/energy_sustainment_matrix_2",
+   "t": "gtceu:assembler",
+   "tier": 11,
+   "d": 800,
+   "i": [
+    [
+     "gtceu:neutronium_frame"
+    ],
+    [
+     "gtceu:dense_neutronium_plate"
+    ],
+    [
+     "gtceu:uiv_field_generator"
+    ],
+    [
+     "gtceu:uiv_emitter"
+    ],
+    [
+     "gtapexadditions:cosmic_processor",
+     "gtca:optical_mainframe",
+     "gtna:optical_mainframe",
+     "gtna:exotic_computer"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:energy_sustainment_matrix_uiv"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/bottled_chaos/energy_sustainment_matrix_4",
+   "t": "gtceu:assembler",
+   "tier": 13,
+   "d": 800,
+   "i": [
+    [
+     "gtceu:neutronium_frame"
+    ],
+    [
+     "gtceu:dense_neutronium_plate"
+    ],
+    [
+     "gtceu:opv_field_generator"
+    ],
+    [
+     "gtceu:opv_emitter"
+    ],
+    [
+     "gtapexadditions:cosmic_computer",
+     "gtapexadditions:transcendent_assembly"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:energy_sustainment_matrix_opv"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/chloride_concentrate/samarium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 7,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:samarium_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtceu:hydrochloric_acid"
+   ],
+   "fo": [
+    "gtapexadditions:samarium_chloride_concentrate",
+    "gtceu:hydrogen"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembly_line/bec/node_controller_hatch",
+   "t": "gtceu:assembly_line",
+   "tier": 11,
+   "d": 600,
+   "i": [
+    [
+     "gtceu:uiv_machine_hull"
+    ],
+    [
+     "gtceu:uiv_robot_arm"
+    ],
+    [
+     "minecraft:lever"
+    ],
+    [
+     "gtapexadditions:cosmic_processor",
+     "gtca:optical_mainframe",
+     "gtna:optical_mainframe",
+     "gtna:exotic_computer"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:node_controller_hatch"
+   ],
+   "fi": [
+    "gtceu:soldering_alloy",
+    "avaritia_integration:infinity"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/gtnl_wireless/superconducting_electromagnetism",
+   "t": "gtceu:assembly_line",
+   "tier": 9,
+   "d": 1200,
+   "i": [
+    [
+     "gtceu:large_electromagnet"
+    ],
+    [
+     "gtceu:uhv_electromagnetic_separator"
+    ],
+    [
+     "gtceu:uhv_polarizer"
+    ],
+    [
+     "gtceu:naquadah_coil_block"
+    ],
+    [
+     "gtceu:high_power_casing"
+    ],
+    [
+     "gtapexadditions:electrode_casing"
+    ],
+    [
+     "gtceu:uhv_electric_pump"
+    ],
+    [
+     "gtceu:uhv_robot_arm"
+    ],
+    [
+     "gtceu:uhv_emitter"
+    ],
+    [
+     "gtceu:uhv_sensor"
+    ],
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ],
+    [
+     "gtna:laser_lens_special"
+    ],
+    [
+     "gtceu:dense_osmiridium_plate"
+    ],
+    [
+     "gtna:carbon_nanites"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:superconducting_electromagnetism"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtceu:pcb_coolant",
+    "gtceu:ruthenium_trinium_americium_neutronate",
+    "gtceu:xenon_plasma"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/gtnl_wireless/crystal_builder",
+   "t": "gtceu:assembly_line",
+   "tier": 11,
+   "d": 1200,
+   "i": [
+    [
+     "gtceu:large_autoclave"
+    ],
+    [
+     "gtceu:uhv_autoclave"
+    ],
+    [
+     "gtapexadditions:hyper_core"
+    ],
+    [
+     "gtceu:fusion_casing_mk3"
+    ],
+    [
+     "gtceu:uev_electric_pump"
+    ],
+    [
+     "gtceu:uev_emitter"
+    ],
+    [
+     "gtceu:uev_sensor"
+    ],
+    [
+     "gtceu:gravi_star"
+    ],
+    [
+     "gtapexadditions:cosmic_processor",
+     "gtca:optical_mainframe",
+     "gtna:optical_mainframe",
+     "gtna:exotic_computer"
+    ],
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ],
+    [
+     "gtapexadditions:energised_tesseract"
+    ],
+    [
+     "gtna:transcendent_metal_nanites"
+    ],
+    [
+     "gtna:superconductor_uiv_hex_wire"
+    ],
+    [
+     "gtna:dense_superconductor_uiv_base_plate"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:crystal_builder"
+   ],
+   "fi": [
+    "gtna:mutated_living_solder",
+    "gtceu:lubricant",
+    "gtceu:naquadria"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:source_chamber/proton_hydrogen",
+   "t": "gtapexadditions:source_chamber",
+   "tier": 7,
+   "d": 20,
+   "i": [],
+   "o": [],
+   "fi": [
+    "gtceu:hydrogen"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:quantum_inversion/dyson_sphere_program/antimatter",
+   "t": "gtapexadditions:quantum_inversion",
+   "tier": 6,
+   "d": 10240,
+   "i": [
+    [
+     "gtapexadditions:critical_photon"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:antimatter"
+   ],
+   "fi": [],
+   "fo": [
+    "gtceu:hydrogen_plasma"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembler/bottled_chaos/prototype_controller",
+   "t": "gtceu:assembler",
+   "tier": 8,
+   "d": 1200,
+   "i": [
+    [
+     "gtceu:uv_machine_hull"
+    ],
+    [
+     "gtceu:dense_naquadah_alloy_plate"
+    ],
+    [
+     "gtceu:uv_field_generator"
+    ],
+    [
+     "gtceu:uv_emitter"
+    ],
+    [
+     "gtceu:uv_sensor"
+    ],
+    [
+     "gtceu:uv_robot_arm"
+    ],
+    [
+     "gtceu:crystal_processor_mainframe",
+     "gtceu:wetware_processor_computer",
+     "gtca:optical_processor",
+     "gtna:optical_processor"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bottled_chaos_prototype"
+   ],
+   "fi": [
+    "gtceu:soldering_alloy"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembly_line/kerr_newman_homogenizer",
+   "t": "gtceu:assembly_line",
+   "tier": 11,
+   "d": 2000,
+   "i": [
+    [
+     "gtceu:large_mixer"
+    ],
+    [
+     "gtapexadditions:extreme_density_casing"
+    ],
+    [
+     "gtceu:uev_electric_motor"
+    ],
+    [
+     "gtceu:uev_field_generator"
+    ],
+    [
+     "gtapexadditions:cosmic_processor",
+     "gtca:optical_mainframe",
+     "gtna:optical_mainframe",
+     "gtna:exotic_computer"
+    ],
+    [
+     "gtapexadditions:gravity_stabilization_casing"
+    ],
+    [
+     "gtceu:ruthenium_trinium_americium_neutronate_hex_wire"
+    ],
+    [
+     "gtceu:dense_neutronium_plate"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:kerr_newman_homogenizer"
+   ],
+   "fi": [
+    "gtceu:soldering_alloy",
+    "gtceu:neutronium"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/ethylene_oxide",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 3,
+   "d": 50,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:silver_dust"
+    ],
+    [
+     "gtceu:sapphire_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtceu:ethylene",
+    "gtceu:oxygen"
+   ],
+   "fo": [
+    "gtapexadditions:ethylene_oxide"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembly_line/bec/fine_structure_constant_manipulator",
+   "t": "gtceu:assembly_line",
+   "tier": 11,
+   "d": 1200,
+   "i": [
+    [
+     "gtapexadditions:bec_conflict_inducement_casing"
+    ],
+    [
+     "gtapexadditions:bec_electromagnetically_isolated_casing"
+    ],
+    [
+     "gtapexadditions:compact_fusion_coil_mk3"
+    ],
+    [
+     "gtna:long_transcendent_metal_rod"
+    ],
+    [
+     "gtna:transcendent_metal_ring"
+    ],
+    [
+     "gtceu:small_neutronium_gear"
+    ],
+    [
+     "gtceu:uiv_sensor"
+    ],
+    [
+     "gtceu:uiv_emitter"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bec_fine_structure_constant_manipulator"
+   ],
+   "fi": [
+    "gtna:chronomatic_glass",
+    "avaritia_integration:infinity",
+    "gtna:celestial_tungsten",
+    "gtceu:soldering_alloy"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/chloride_concentrate/thulium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 7,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:thulium_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtceu:hydrochloric_acid"
+   ],
+   "fo": [
+    "gtapexadditions:thulium_chloride_concentrate",
+    "gtceu:hydrogen"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembly_line/ported_casing/dyson_swarm_control_secondary",
+   "t": "gtceu:assembly_line",
+   "tier": 10,
+   "d": 800,
+   "i": [
+    [
+     "gtapexadditions:tesla_secondary_windings"
+    ],
+    [
+     "gtceu:neutronium_foil"
+    ],
+    [
+     "gtceu:tritanium_coil_block"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:dyson_swarm_control_secondary"
+   ],
+   "fi": [
+    "gtapexadditions:radox_polymer",
+    "gtceu:soldering_alloy"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/strontium_hydroxide",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 2,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:strontium_dust"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:strontium_hydroxide_dust"
+   ],
+   "fi": [
+    "gtceu:oxygen",
+    "gtceu:hydrogen"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:mystical_cultivation_array/cultivation/mysticalagriculture/flux_infused_gem_seeds",
+   "t": "gtapexadditions:mystical_cultivation_array",
+   "tier": 1,
+   "d": 100,
+   "i": [
+    [
+     "mysticalagriculture:flux_infused_gem_seeds"
+    ]
+   ],
+   "o": [
+    "mysticalagriculture:flux_infused_gem_essence"
+   ],
+   "fi": [
+    "minecraft:water"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/ported/nano_resin/dysprosium",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 8,
+   "d": 200,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:dysprosium_dust"
+    ],
+    [
+     "gtceu:graphene_dust"
+    ]
+   ],
+   "o": [],
+   "fi": [
+    "gtapexadditions:p507"
+   ],
+   "fo": [
+    "gtapexadditions:dysprosium_extracting_nano_resin"
+   ]
+  },
+  {
+   "id": "gtapexadditions:assembler/bottled_chaos/stabilisation_field_generator_0",
+   "t": "gtceu:assembler",
+   "tier": 9,
+   "d": 800,
+   "i": [
+    [
+     "gtceu:neutronium_frame"
+    ],
+    [
+     "gtceu:dense_neutronium_plate"
+    ],
+    [
+     "gtceu:uhv_field_generator"
+    ],
+    [
+     "gtceu:uhv_sensor"
+    ],
+    [
+     "gtceu:wetware_processor_mainframe",
+     "gtca:optical_assembly",
+     "gtna:optical_assembly",
+     "gtna:exotic_processor"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bc_stabilisation_field_generator_uhv"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/bottled_chaos/stabilisation_field_generator_4",
+   "t": "gtceu:assembler",
+   "tier": 13,
+   "d": 800,
+   "i": [
+    [
+     "gtceu:neutronium_frame"
+    ],
+    [
+     "gtceu:dense_neutronium_plate"
+    ],
+    [
+     "gtceu:opv_field_generator"
+    ],
+    [
+     "gtceu:opv_sensor"
+    ],
+    [
+     "gtapexadditions:cosmic_computer",
+     "gtapexadditions:transcendent_assembly"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bc_stabilisation_field_generator_opv"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/bottled_chaos/stabilisation_field_generator_3",
+   "t": "gtceu:assembler",
+   "tier": 12,
+   "d": 800,
+   "i": [
+    [
+     "gtceu:neutronium_frame"
+    ],
+    [
+     "gtceu:dense_neutronium_plate"
+    ],
+    [
+     "gtceu:uxv_field_generator"
+    ],
+    [
+     "gtceu:uxv_sensor"
+    ],
+    [
+     "gtapexadditions:cosmic_assembly",
+     "gtapexadditions:transcendent_processor",
+     "gtna:exotic_mainframe"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bc_stabilisation_field_generator_uxv"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/bottled_chaos/stabilisation_field_generator_2",
+   "t": "gtceu:assembler",
+   "tier": 11,
+   "d": 800,
+   "i": [
+    [
+     "gtceu:neutronium_frame"
+    ],
+    [
+     "gtceu:dense_neutronium_plate"
+    ],
+    [
+     "gtceu:uiv_field_generator"
+    ],
+    [
+     "gtceu:uiv_sensor"
+    ],
+    [
+     "gtapexadditions:cosmic_processor",
+     "gtca:optical_mainframe",
+     "gtna:optical_mainframe",
+     "gtna:exotic_computer"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bc_stabilisation_field_generator_uiv"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/bottled_chaos/stabilisation_field_generator_1",
+   "t": "gtceu:assembler",
+   "tier": 10,
+   "d": 800,
+   "i": [
+    [
+     "gtceu:neutronium_frame"
+    ],
+    [
+     "gtceu:dense_neutronium_plate"
+    ],
+    [
+     "gtceu:uev_field_generator"
+    ],
+    [
+     "gtceu:uev_sensor"
+    ],
+    [
+     "gtca:optical_supercomputer",
+     "gtna:optical_computer",
+     "gtna:exotic_assembly"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:bc_stabilisation_field_generator_uev"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/pur_quark_release",
+   "t": "gtceu:assembler",
+   "tier": 10,
+   "d": 100,
+   "i": [
+    [
+     "gtceu:tritanium_plate"
+    ],
+    [
+     "gtceu:neutronium_frame"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:pur_quark_release"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:bender/gtna/dense_space_time_plate",
+   "t": "gtceu:bender",
+   "tier": 11,
+   "d": 900,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtna:space_time_plate"
+    ]
+   ],
+   "o": [
+    "gtna:dense_space_time_plate"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:assembler/space_elevator_base_casing",
+   "t": "gtceu:assembler",
+   "tier": 8,
+   "d": 100,
+   "i": [
+    [
+     "gtceu:neutronium_frame"
+    ],
+    [
+     "gtceu:tritanium_plate"
+    ],
+    [
+     "gtceu:programmed_circuit"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:space_elevator_base_casing"
+   ],
+   "fi": [],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:large_chemical_reactor/missing/heavy_rare_earth_leach",
+   "t": "gtceu:large_chemical_reactor",
+   "tier": 5,
+   "d": 600,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:rare_earth_dust"
+    ]
+   ],
+   "o": [
+    "gtceu:dysprosium_dust",
+    "gtceu:ytterbium_dust"
+   ],
+   "fi": [
+    "gtceu:hydrochloric_acid"
+   ],
+   "fo": [
+    "gtceu:hydrogen"
+   ]
+  },
+  {
+   "id": "gtapexadditions:autoclave/nuclear_star_plasma",
+   "t": "gtceu:autoclave",
+   "tier": 11,
+   "d": 20,
+   "i": [
+    [
+     "minecraft:nether_star"
+    ]
+   ],
+   "o": [
+    "gtapexadditions:nuclear_star"
+   ],
+   "fi": [
+    "gtna:infinity_plasma"
+   ],
+   "fo": []
+  },
+  {
+   "id": "gtapexadditions:chemical_reactor/missing/heavy_rare_earth_leach",
+   "t": "gtceu:chemical_reactor",
+   "tier": 5,
+   "d": 600,
+   "i": [
+    [
+     "gtceu:programmed_circuit"
+    ],
+    [
+     "gtceu:rare_earth_dust"
+    ]
+   ],
+   "o": [
+    "gtceu:dysprosium_dust",
+    "gtceu:ytterbium_dust"
+   ],
+   "fi": [
+    "gtceu:hydrochloric_acid"
+   ],
+   "fo": [
+    "gtceu:hydrogen"
+   ]
+  }
+ ],
+ "world": [
+  "gtca:raw_endium",
+  "gtca:endstone_endium_ore",
+  "gtceu:raw_trona",
+  "gtceu:endstone_trona_ore",
+  "gtca:raw_vinteum",
+  "gtca:deepslate_vinteum_ore",
+  "gtca:raw_strange_crystal",
+  "gtca:deepslate_strange_crystal_ore"
+ ],
+ "machines": {
+  "gtapexadditions:neutronium_compression": "gtapexadditions:black_hole_compressor",
+  "gtapexadditions:electric_implosion": "gtapexadditions:electric_implosion_compressor",
+  "gtapexadditions:dsp_launch": "gtapexadditions:dyson_sphere_launch_site",
+  "gtapexadditions:quantum_inversion": "gtapexadditions:miracle_top",
+  "gtapexadditions:bec_condensate_entangling": "gtapexadditions:bec_entanglement_apparatus",
+  "gtapexadditions:bec_condensate_assembly": "gtapexadditions:bec_teleportation_node"
+ },
+ "code_made": {
+  "gtna:quark_gluon_plasma": 12,
+  "gtapexadditions:particle_alpha": 3,
+  "gtapexadditions:critical_photon": 11,
+  "gtapexadditions:strange_annihilation_fuel_rod": 14
+ },
+ "note": "2026-11-30 dump has the rest; these two changed ingredients after it. world/code_made stay: veins and machine-made outputs never show in a dump. 2026-11-30 (8): Dyson / BEC / GTNL line recipes from the dev dump; Critical Photons (Ray Receiving Station) and Strange Annihilation Fuel Rods (Strange Matter Aggregator) are machine-made."
+}

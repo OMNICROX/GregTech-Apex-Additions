@@ -1,0 +1,52 @@
+{
+ "variants": {
+  "layer=0": {
+   "model": "gtapexadditions:block/bottled_chaos_capacity_block_2_0"
+  },
+  "layer=1": {
+   "model": "gtapexadditions:block/bottled_chaos_capacity_block_2_1"
+  },
+  "layer=2": {
+   "model": "gtapexadditions:block/bottled_chaos_capacity_block_2_2"
+  },
+  "layer=3": {
+   "model": "gtapexadditions:block/bottled_chaos_capacity_block_2_3"
+  },
+  "layer=4": {
+   "model": "gtapexadditions:block/bottled_chaos_capacity_block_2_4"
+  },
+  "layer=5": {
+   "model": "gtapexadditions:block/bottled_chaos_capacity_block_2_5"
+  },
+  "layer=6": {
+   "model": "gtapexadditions:block/bottled_chaos_capacity_block_2_6"
+  },
+  "layer=7": {
+   "model": "gtapexadditions:block/bottled_chaos_capacity_block_2_7"
+  },
+  "layer=8": {
+   "model": "gtapexadditions:block/bottled_chaos_capacity_block_2_8"
+  },
+  "layer=9": {
+   "model": "gtapexadditions:block/bottled_chaos_capacity_block_2_9"
+  },
+  "layer=10": {
+   "model": "gtapexadditions:block/bottled_chaos_capacity_block_2_10"
+  },
+  "layer=11": {
+   "model": "gtapexadditions:block/bottled_chaos_capacity_block_2_11"
+  },
+  "layer=12": {
+   "model": "gtapexadditions:block/bottled_chaos_capacity_block_2_12"
+  },
+  "layer=13": {
+   "model": "gtapexadditions:block/bottled_chaos_capacity_block_2_13"
+  },
+  "layer=14": {
+   "model": "gtapexadditions:block/bottled_chaos_capacity_block_2_14"
+  },
+  "layer=15": {
+   "model": "gtapexadditions:block/bottled_chaos_capacity_block_2_15"
+  }
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "parent": "block/block",
+ "render_type": "minecraft:cutout",
+ "textures": {
+  "pipe": "gtapexadditions:block/bec_conduit_pipe",
+  "bar": "gtapexadditions:block/bec_conduit_bar",
+  "particle": "gtapexadditions:block/bec_conduit_pipe"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#pipe"
+    },
+    "south": {
+     "texture": "#pipe"
+    },
+    "east": {
+     "texture": "#pipe"
+    },
+    "west": {
+     "texture": "#pipe"
+    },
+    "up": {
+     "texture": "#pipe"
+    },
+    "down": {
+     "texture": "#pipe"
+    }
+   }
+  },
+  {
+   "from": [
+    -0.01,
+    -0.01,
+    -0.01
+   ],
+   "to": [
+    16.01,
+    16.01,
+    16.01
+   ],
+   "faces": {
+    "north": {
+     "texture": "#bar",
+     "tintindex": 0
+    },
+    "south": {
+     "texture": "#bar",
+     "tintindex": 0
+    },
+    "east": {
+     "texture": "#bar",
+     "tintindex": 0
+    },
+    "west": {
+     "texture": "#bar",
+     "tintindex": 0
+    },
+    "up": {
+     "texture": "#bar",
+     "tintindex": 0
+    },
+    "down": {
+     "texture": "#bar",
+     "tintindex": 0
+    }
+   }
+  }
+ ]
+}

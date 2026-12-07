@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "gtapexadditions:item/brittle_netherite_scrap"
+  }
+}
