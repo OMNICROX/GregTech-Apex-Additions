@@ -11,7 +11,8 @@ q('start', '&b&lApplied Energistics', ['ae2:certus_quartz_crystal*8', 'ae2:charg
 ], ['lv/assembler'], kind='hub', guide='automation/ae2.md')
 
 # ---------------------------------------------------------------- LV
-q('inscriber', 'Inscriber', ['ae2:inscriber', 'ae2:fluix_crystal*8'], [
+q('inscriber', 'Forming Press', ['gtceu:lv_forming_press', 'ae2:fluix_crystal*8'], [
+    'There is no Inscriber here. GregTech\'s &eForming Press&r does its job, and the Assembler finishes the processors.',
     'Presses come from meteorites. Fluix is charged certus, redstone and nether quartz in water.',
 ], ['start'])
 q('network', '&7A First Network', ['ae2:energy_acceptor', 'ae2:drive', 'ae2:terminal'], [
@@ -105,7 +106,7 @@ q('meteor', 'Meteorites', ['ae2:meteorite_compass'], [
     'The compass points at the nearest meteorite. Inside is sky stone, certus quartz and a mysterious cube that breaks into the four inscriber presses.',
 ], ['start'])
 q('presses', 'The Presses', ['ae2:silicon_press'], [
-    'Silicon, logic, calculation, engineering. Copy a press in the inscriber with a block of iron, so you never have to find another.',
+    'Silicon, logic, calculation, engineering. A press and a block of iron in the Forming Press make a second press, so you never have to find another.',
 ], ['meteor'])
 q('charger', 'Charger', ['ae2:charger'], [
     'Charges certus quartz crystals. Charged certus, redstone and nether quartz dropped in water grow fluix crystals.',
@@ -114,8 +115,8 @@ q('fluix', 'Fluix', ['ae2:fluix_crystal*8'], [
     'The purple crystal every cable and most machines are made of.',
 ], ['charger'])
 q('processors', 'Processors', ['ae2:logic_processor*4', 'ae2:calculation_processor*4', 'ae2:engineering_processor*4'], [
-    'Press a circuit from gold, certus or diamond, press silicon, then press the two together over redstone.',
-    'Three inscribers in a row with hoppers between them do it without you.',
+    'In the Forming Press a gold, certus quartz or diamond &eplate&r with its press makes the printed circuit, and a silicon plate makes printed silicon. The press is not used up.',
+    'The Assembler joins a printed circuit and a printed silicon with molten redstone. Later the Large Material Press and Large Assembler do the same in bulk.',
 ], ['inscriber', 'presses'])
 also('network', 'processors')
 q('cable', 'Cable', ['ae2:fluix_glass_cable*16'], [

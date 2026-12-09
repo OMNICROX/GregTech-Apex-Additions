@@ -188,8 +188,8 @@ q('cultivation', 'Mystical Cultivation Array', ['gtapexadditions:mystical_cultiv
 q('lava_maker', 'Steam Lava Maker', ['gtna:steam_lava_maker'], [
     'Ten LV circuits in the assembler: a steam multiblock that melts stone, cobblestone, granite and diorite into lava.',
 ], ['assembler'], kind='opt')
-q('ae2', 'Applied Energistics Begins', ['ae2:inscriber'], [
-    'AE2 recipes are made in the assembler here, and the first ones are LV: the &eInscriber&r, the presses, and the processors behind the ME Controller.',
+q('ae2', 'Applied Energistics Begins', ['ae2:logic_processor'], [
+    'AE2 recipes are made in GregTech machines here, and the first ones are LV: printed circuits in the &eForming Press&r, and the processors behind the ME Controller in the assembler. There is no Inscriber.',
     'Digital storage this early is a big deal. Certus quartz and meteorites come first.',
 ], ['assembler'], kind='opt')
 q('pipes', 'Item Pipes', ['pipez:item_pipe'], [

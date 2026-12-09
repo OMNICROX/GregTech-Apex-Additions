@@ -1,5 +1,7 @@
 # GregTech Apex Additions
 
+[![Discord](https://img.shields.io/badge/Discord-Nation%20of%20Awesome-5865F2?logo=discord&logoColor=white)](https://discord.gg/a8VRt3jmuT)
+
 GTNH-style late-game multiblocks, systems and progression for **GregTech CEu Modern** (Minecraft 1.20.1, Forge).
 Made for the [Apex Ascension](https://www.curseforge.com/minecraft/modpacks/apex-ascension) modpack, but every
 machine is a real Java multiblock, so any GTCEu pack can use it. Recipes are normal GT recipes, so packs can change
@@ -167,6 +169,10 @@ also in [CHANGELOG.md](CHANGELOG.md).
 ## License
 GPL-3.0-or-later (LGPL-3.0 up to 0.1.0; it moved to the GPL to include ports from GPL-3.0 mods). Ported content keeps its original credits and, for GT-Not-Leisure, its additional terms; see [CREDITS.md](CREDITS.md) and `licenses/`.
 
+## Community
+Questions, bug reports, suggestions and the Apex Ascension server all live on the Discord: [join here](https://discord.gg/a8VRt3jmuT).
+Bug reports are also welcome as GitHub issues.
+
 ## The Apex mods
 
 | Mod | Job |
@@ -175,4 +181,4 @@ GPL-3.0-or-later (LGPL-3.0 up to 0.1.0; it moved to the GPL to include ports fro
 | **GregTech Apex Additions** | GregTech content: machines, materials, GTNH-style multiblocks. |
 | [Apex Core](https://github.com/OMNICROX/ApexCore) | The pack's own recipe changes and integrations, moved out of KubeJS. |
 | [Apex Guide](https://github.com/OMNICROX/ApexGuide) | The in-game guidebook. |
-| [GTNH ArchitectureCraft Shapes](https://github.com/OMNICROX/GTNH-Architecture-Shapes) | Sawbench shapes for building. |
+| [RE:Architecture Craft](https://github.com/OMNICROX/RE-Architecture-Craft) | ArchitectureCraft, rebuilt: Sawbench shapes for building (Forge, NeoForge, Fabric). |

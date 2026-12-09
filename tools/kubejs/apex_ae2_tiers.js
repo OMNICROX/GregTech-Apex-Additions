@@ -11,6 +11,8 @@
 //   UV  : MEGA 64M/256M; InsaneAE basics (G-size cells, insane processor, interface, hyper cable)
 //   UHV / UEV / UIV : InsaneAE T / P / E-size cells and crafting storage, quantum CPU, top energy cells
 //   InsaneAE's machine acceleration cards (Turbo / Overclock / Hypersonic / Warp) are disabled.
+//   The Inscriber, Extended Inscriber and Circuit Cutters are disabled: Apex Core moves their recipes to the Forming Press,
+//   Assembler and Macerator.
 // Inputs are the original recipe's ingredients (same counts) + soldering alloy.
 // Recipes that can't be converted (NBT ingredients, >9 different inputs) stay handcrafted and are logged.
 
@@ -40,7 +42,14 @@ const APEX_AE = {
     [/^insaneae:/, 'uv']
   ],
   // recipes removed outright (items hidden in client_scripts/apex_ae2_hide.js)
-  DISABLED: ['insaneae:turbo_card', 'insaneae:overclock_card', 'insaneae:hypersonic_card', 'insaneae:warp_card'],
+  // the Inscribers are replaced by GregTech machines (Apex Core's ae2.replaceInscriber)
+  DISABLED: ['insaneae:turbo_card', 'insaneae:overclock_card', 'insaneae:hypersonic_card', 'insaneae:warp_card',
+             'ae2:inscriber', 'expatternprovider:ex_inscriber',
+             'expatternprovider:circuit_cutter', 'extendedae_plus:circuit_cutter_plus',
+             // removed by V 2026-12-07: free AE power, bottomless storage
+             'insaneae:insane_me_cell'],
+  // every AE solar panel and every DISK drive (item, fluid, chemical) is removed too
+  DISABLED_PATTERN: /^insaneae:((advanced_|elite_|ultimate_)?solar_panel|(fluid_|chemical_)?disk_drive_\w+)$/,
   DEFAULT_TIER: 'hv',
 
   // exact ids -> tier
@@ -49,7 +58,7 @@ const APEX_AE = {
       'ae2:controller', 'ae2:drive', 'ae2:chest', 'ae2:terminal', 'ae2:crafting_terminal',
       'ae2:cell_component_1k', 'ae2:item_cell_housing', 'ae2:fluid_cell_housing',
       'ae2:energy_acceptor', 'ae2:cable_energy_acceptor', 'ae2:energy_cell', 'ae2:cell_workbench',
-      'ae2:inscriber', 'ae2:charger', 'ae2:growth_accelerator', 'ae2:crank', 'ae2:vibration_chamber',
+      'ae2:charger', 'ae2:growth_accelerator', 'ae2:crank', 'ae2:vibration_chamber',
       'ae2:import_bus', 'ae2:export_bus', 'ae2:storage_bus', 'ae2:level_emitter', 'ae2:energy_level_emitter',
       'ae2:toggle_bus', 'ae2:inverted_toggle_bus', 'ae2:annihilation_plane', 'ae2:formation_plane',
       'ae2:fluix_glass_cable', 'ae2:fluix_covered_cable', 'ae2:fluix_smart_cable', 'ae2:quartz_fiber',
@@ -136,6 +145,7 @@ ServerEvents.recipes(event => {
     return null
   }
   APEX_AE.DISABLED.forEach(id => { if (Item.exists(id)) event.remove({ output: id }) })
+  event.remove({ output: APEX_AE.DISABLED_PATTERN })
 
   let ingStr = i => {
     if (Array.isArray(i)) return i.length ? ingStr(i[0]) : null
@@ -156,7 +166,7 @@ ServerEvents.recipes(event => {
       let out = res && (typeof res === 'string' ? res : res.item)
       if (!out || out.indexOf(':') < 0) return
       let [ns, path] = out.split(':')
-      if (!nsOk(ns) || keep(path) || APEX_AE.DISABLED.indexOf(out) >= 0) return
+      if (!nsOk(ns) || keep(path) || APEX_AE.DISABLED.indexOf(out) >= 0 || APEX_AE.DISABLED_PATTERN.test(out)) return
       if (res.nbt) { skipped++; return }
 
       let counts = {}

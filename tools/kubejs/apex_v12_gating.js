@@ -10,6 +10,8 @@ const APEX_DISABLED_MULTIS = [
   //  Regulator and Nano Forge used to be here too; they are the only machines for their recipes (Black Dwarf Matter,
   //  milled ores, nanites...), so apex_controller_recipes.js gives them controllers and they stay on)
   'gtna:blaze_blast_furnace',
+  // one machine for every recipe type with cross-recipe parallels: skips the whole machine progression
+  'gtna:universal_factory', 'gtna:universal_factory_casing',
   'gtna:steam_elevator_entity_crusher_module_i', 'gtna:steam_elevator_entity_crusher_module_ii',
   'gtna:steam_elevator_entity_crusher_module_iii',
   'gtna:steam_elevator_oil_drill_module_i', 'gtna:steam_elevator_oil_drill_module_ii',
