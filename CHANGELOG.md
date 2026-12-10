@@ -2,6 +2,10 @@
 
 Versions are `main.update.bugfix`. Newest first.
 
+## 0.1.1
+- The Eternity Bottle shows its starry texture in the hand, on the ground and in item frames. With Re-Avaritia
+  installed it was a dark blank there; the cosmic look is kept in inventories and the hotbar.
+
 ## 0.1.0
 First public version. See the [README](README.md) for the full list of machines and systems.
 - GTNH-style late-game multiblocks for GregTech CEu Modern: Fusion MK IV / V, compact fusion, naquadah reactors and

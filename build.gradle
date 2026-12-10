@@ -84,6 +84,7 @@ dependencies {
     modCompileOnly "mezz.jei:jei-1.20.1-common-api:15.62.0.219"   // multiblock preview category (NEI Rewrite shows JEI categories)
     modCompileOnly "mezz.jei:jei-1.20.1-forge-api:15.62.0.219"
     compileOnly 'maven.modrinth:infiniverse:4ddkRT11'           // Infiniverse 1.20.1-1.0.0.5 (personal dimensions; optional at runtime)
+    modCompileOnly 'maven.modrinth:re-avaritia:vHvsPKHe'       // Re-Avaritia 1.4.5: cosmic item model API (Eternity Bottle; optional at runtime)
     modImplementation apexMod('ApexGuide', 'apexguide', project.apexguide_version)   // optional for players; in dev runs for the guide pages
     compileOnly 'org.jetbrains:annotations:26.0.1'
     compileOnly 'org.projectlombok:lombok:1.18.38'
