@@ -79,7 +79,7 @@ M = [
  ('micro_spacetime_fabricatorio', 'Micro SpaceTime Fabricatorio', 'UIV', 'Twist Space Technology', 'Processing',
   'Quantum anomalies and nuclear stars in bulk.'),
  ('strange_matter_aggregator', 'Strange Matter Aggregator', 'UIV', 'Twist Space Technology', 'Power',
-  'Breeds antimatter. 3-8 rings of GTNA field generators set its tier; feed hydrogen plasma, Nuclear Star constrainers and Stellar Alloy frames. With Antimatter items (from Critical Photons) in its buses it runs Twist Space Technology\'s own recipe instead and makes Antimatter Fuel Rods (see [The Dyson Sphere](../lines/dyson-sphere.md)).'),
+  'Breeds antimatter. 3-8 rings of Field Generators set its tier; feed hydrogen plasma, Nuclear Star constrainers and Stellar Alloy frames. With Antimatter items (from Critical Photons) in its buses it runs Twist Space Technology\'s own recipe instead and makes Antimatter Fuel Rods (see [The Dyson Sphere](../lines/dyson-sphere.md)).'),
  ('mass_fabricator_genesis', 'Mass Fabricator Genesis', 'UIV', 'Twist Space Technology', 'Processing',
   'UU-matter and fabrication with perfect overclocks; parallel hatches add up.'),
  ('divine_isa_forge', 'Divine Isa Forge', 'UXV', '123Technology', 'Processing',

@@ -69,7 +69,7 @@ Hatches in the preview (examples: any tier that fits the spot works; the hatch b
 |---|---|
 | **Force Field Glass** | 3160 |
 | <ItemLink id="gtna:neutronium_stable_casing" /> | 3096 |
-| <ItemLink id="gtna:dimensionally_transcendent_casing" /> | 1697 |
+| <ItemLink id="gtapexadditions:dimensionally_transcendent_casing" /> | 1697 |
 | **Infinity Cooled Casing** | 1031 |
 | **MagTech Casing** | 712 |
 | <ItemLink id="gtna:spacetime_assembly_line_unit" /> | 11 |

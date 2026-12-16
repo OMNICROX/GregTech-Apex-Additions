@@ -59,7 +59,7 @@ From the controller's tooltip:
 |---|---|
 | <ItemLink id="gtceu:high_temperature_smelting_casing" /> | 1661 |
 | <ItemLink id="gtceu:cupronickel_coil_block" /> | 510 |
-| <ItemLink id="gtna:radiant_naquadah_alloy_casing" /> | 399 |
+| <ItemLink id="gtapexadditions:radiant_naquadah_alloy_casing" /> | 399 |
 | <ItemLink id="gtceu:tungsten_steel_frame" /> | 277 |
 | **Osmium Item Pipe Casing** | 238 |
 | <ItemLink id="gtceu:steel_frame" /> | 222 |

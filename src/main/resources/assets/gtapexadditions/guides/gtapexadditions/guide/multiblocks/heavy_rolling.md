@@ -60,7 +60,7 @@ From the controller's tooltip:
 | <ItemLink id="gtna:pressure_containment_casing" /> | 461 |
 | <ItemLink id="gtceu:high_temperature_smelting_casing" /> | 396 |
 | <ItemLink id="gtceu:naquadah_alloy_frame" /> | 231 |
-| <ItemLink id="gtna:radiant_naquadah_alloy_casing" /> | 229 |
+| <ItemLink id="gtapexadditions:radiant_naquadah_alloy_casing" /> | 229 |
 | **Antifreeze Heatproof Machine Casing** | 209 |
 | **Advanced Iridium Plated Machine Casing** | 156 |
 | **Neutron Gearbox Casing** | 101 |

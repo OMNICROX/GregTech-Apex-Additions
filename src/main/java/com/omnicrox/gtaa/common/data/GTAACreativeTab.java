@@ -12,7 +12,7 @@ import static com.omnicrox.gtaa.GTAA.REGISTRATE;
 public class GTAACreativeTab {
 
     public static final RegistryEntry<CreativeModeTab> MAIN = REGISTRATE.defaultCreativeTab("main",
-            b -> b.displayItems(new GTCreativeModeTabs.RegistrateDisplayItemsGenerator("main", REGISTRATE))
+            b -> b.displayItems(hiding(new GTCreativeModeTabs.RegistrateDisplayItemsGenerator("main", REGISTRATE)))
                     .icon(() -> new ItemStack(Items.NETHER_STAR))
                     .title(REGISTRATE.addLang("itemGroup", GTAA.id("main"), GTAA.NAME))
                     .build())
@@ -23,4 +23,11 @@ public class GTAACreativeTab {
     }
 
     public static void init() {}
+
+    /** leaves out multiblocks turned off in config/gtapexadditions-machines.toml */
+    private static CreativeModeTab.DisplayItemsGenerator hiding(CreativeModeTab.DisplayItemsGenerator inner) {
+        return (params, out) -> inner.accept(params, (stack, vis) -> {
+            if (!com.omnicrox.gtaa.config.MachineToggles.isDisabled(stack)) out.accept(stack, vis);
+        });
+    }
 }

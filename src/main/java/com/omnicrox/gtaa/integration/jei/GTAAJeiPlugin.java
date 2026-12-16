@@ -34,23 +34,23 @@ public class GTAAJeiPlugin implements IModPlugin {
     public void registerCategories(IRecipeCategoryRegistration registration) {
         var gui = registration.getJeiHelpers().getGuiHelper();
         registration.addRecipeCategories(new BottledChaosCategories.RouteCategory(gui), new BottledChaosCategories.PackCategory(gui));
+        if (com.omnicrox.gtaa.common.arch.ArchShapes.available()) registration.addRecipeCategories(new ArchitectureShapesCategory(gui));
         if (!on()) return;
         registration.addRecipeCategories(new MultiblockPreviewCategory(registration.getJeiHelpers().getGuiHelper()));
         // our page replaces GregTech's, which builds a full 3D preview widget for every multiblock while JEI starts
         // (most of GregTech's ~15 s there): with its page hidden anyway, tell GregTech to skip them
-        if (com.omnicrox.gtaa.config.GTAAClientConfig.PREVIEW_HIDE_GREGTECH.get())
-            for (var def : GTRegistries.MACHINES.values())
-                if (def instanceof MultiblockMachineDefinition m) m.setRenderXEIPreview(false);
+        com.omnicrox.gtaa.client.preview.PreviewRecipes.skipGregTechPages();
     }
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
         registration.addRecipes(BottledChaosCategories.RouteCategory.TYPE, BottledChaosCategories.routes());
         registration.addRecipes(BottledChaosCategories.PackCategory.TYPE, BottledChaosCategories.packs());
+        if (com.omnicrox.gtaa.common.arch.ArchShapes.available())
+            registration.addRecipes(ArchitectureShapesCategory.TYPE, ArchitectureShapesCategory.all());
         if (!on()) return;
         List<MultiblockPreviewCategory.Recipe> recipes = new ArrayList<>();
-        for (var def : GTRegistries.MACHINES.values())
-            if (def instanceof MultiblockMachineDefinition m) recipes.add(MultiblockPreviewCategory.recipe(m));
+        for (var e : com.omnicrox.gtaa.client.preview.PreviewRecipes.all()) recipes.add(MultiblockPreviewCategory.recipe(e));
         registration.addRecipes(MultiblockPreviewCategory.TYPE, recipes);
     }
 
@@ -58,10 +58,40 @@ public class GTAAJeiPlugin implements IModPlugin {
     public void registerRecipeCatalysts(mezz.jei.api.registration.IRecipeCatalystRegistration registration) {
         var controller = com.omnicrox.gtaa.common.data.GTAABottledChaosMachines.BOTTLED_CHAOS.asStack();
         registration.addRecipeCatalyst(controller, BottledChaosCategories.RouteCategory.TYPE, BottledChaosCategories.PackCategory.TYPE);
+        if (com.omnicrox.gtaa.common.arch.ArchShapes.available())
+            registration.addRecipeCatalyst(com.omnicrox.gtaa.common.data.GTAAGTPPMachines.ARCHITECTURE_FABRICATOR.asStack(), ArchitectureShapesCategory.TYPE);
+    }
+
+    @Override
+    public void registerAdvanced(mezz.jei.api.registration.IAdvancedRegistration registration) {
+        // Architecture Fabricator pages for any looked-up block or shape item, made on demand like AE2's facades
+        if (com.omnicrox.gtaa.common.arch.ArchShapes.available()) registration.addRecipeManagerPlugin(new ArchitectureShapesLookup());
+    }
+
+    private static IJeiRuntime runtime;
+
+    /** dev only (GuiShotTest "jeishapes"): opens the Architecture Fabricator's shape pages */
+    public static void showShapes() {
+        if (runtime != null) runtime.getRecipesGui().showTypes(List.of(ArchitectureShapesCategory.TYPE));
+    }
+
+    /** dev only (GuiShotTest "jeiuses" / "jeishape"): shows the uses (or recipes) of a stack, as a player's lookup would */
+    public static void showFocus(net.minecraft.world.item.ItemStack stack, boolean output) {
+        if (runtime == null) return;
+        var role = output ? mezz.jei.api.recipe.RecipeIngredientRole.OUTPUT : mezz.jei.api.recipe.RecipeIngredientRole.INPUT;
+        runtime.getRecipesGui().show(runtime.getJeiHelpers().getFocusFactory().createFocus(role, mezz.jei.api.constants.VanillaTypes.ITEM_STACK, stack));
     }
 
     @Override
     public void onRuntimeAvailable(IJeiRuntime runtime) {
+        GTAAJeiPlugin.runtime = runtime;
+        // multiblocks turned off in config/gtapexadditions-machines.toml leave JEI, and so do
+        var off = new ArrayList<net.minecraft.world.item.ItemStack>();
+        for (var id : com.omnicrox.gtaa.config.MachineToggles.disabled()) {
+            var item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(id);
+            if (item != null && item != net.minecraft.world.item.Items.AIR) off.add(new net.minecraft.world.item.ItemStack(item));
+        }
+        if (!off.isEmpty()) runtime.getIngredientManager().removeIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK, off);
         com.omnicrox.gtaa.client.RecipeViewerWarmup.schedule();
         com.omnicrox.gtaa.client.preview.PreviewPanel.SHOW_RECIPES = (stack, uses) -> {
             try {

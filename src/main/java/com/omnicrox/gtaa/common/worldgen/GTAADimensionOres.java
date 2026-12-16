@@ -52,7 +52,7 @@ public final class GTAADimensionOres {
 
     public enum Realm {
         AETHER("aether", "Aether", new ResourceLocation("aether", "the_aether"), new ResourceLocation("aether", "holystone"),
-                new ResourceLocation("aether", "block/natural/holystone")),
+                new ResourceLocation("aether", "block/holystone")),
         UNDERGARDEN("undergarden", "Undergarden", new ResourceLocation("undergarden", "undergarden"),
                 new ResourceLocation("undergarden", "depthrock"), new ResourceLocation("undergarden", "block/depthrock"));
 

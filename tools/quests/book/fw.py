@@ -18,22 +18,26 @@ from core import hid, table_hex, to_snbt, Long, Dbl, NAMES, name, exists  # noqa
 TN = ['ULV', 'LV', 'MV', 'HV', 'EV', 'IV', 'LuV', 'ZPM', 'UV', 'UHV', 'UEV', 'UIV', 'UXV', 'OpV', 'MAX']
 TP = ['ulv', 'lv', 'mv', 'hv', 'ev', 'iv', 'luv', 'zpm', 'uv', 'uhv', 'uev', 'uiv', 'uxv', 'opv', 'max']
 MISSING, ERRORS = [], []
-KIND = {'hub': (2.25, 'gear'), 'main': (1.75, 'square'), 'quest': (1.0, 'square'), 'opt': (1.0, 'circle'), 'tip': (1.0, 'rsquare')}
+KIND = {'hub': (1.75, 'gear'), 'main': (1.5, 'square'), 'quest': (1.0, 'square'), 'opt': (1.0, 'circle'), 'tip': (1.0, 'rsquare')}
 
 
 class Q:
     def __init__(self, key, title, tasks, desc, deps=(), at=(0, 0), kind='quest', bag=None, pick=None, xp=None,
-                 any_dep=False, icon=None, hide=False, sub=None, guide=None):
+                 any_dep=False, icon=None, hide=False, sub=None, guide=None, items=None, cmds=None, raw=None, fixed_id=None):
         self.key, self.title, self.tasks, self.desc = key, title, list(tasks), desc
         self.deps = list(deps)
         self.x, self.y = float(at[0]), float(at[1])
         self.kind, self.bag, self.pick, self.xp = kind, bag, pick, xp
         self.any_dep, self.icon, self.hide, self.sub = any_dep, icon, hide, sub
         self.guide = guide   # Apex Guide page ('gregtech/tools.md'): adds a line that opens it, and the page links back
+        self.items = list(items or [])   # direct item rewards: 'mod:item' or 'mod:item*N'
+        self.cmds = list(cmds or [])     # console command rewards
+        self.raw = dict(raw or {})       # extra quest fields (can_repeat, repeat_cooldown ...)
+        self.fixed_id = fixed_id         # keep the id of a quest V made in game
 
     @property
     def id(self):
-        return hid('b2/' + self.key)
+        return self.fixed_id or hid('b2/' + self.key)
 
 
 class Chapter:
@@ -87,6 +91,9 @@ def _desc(desc, idmap, key):
                 out.append(p[2]); continue
             out.append(json.dumps({'text': '➤ ' + p[2], 'color': 'aqua', 'underlined': True,
                                    'clickEvent': {'action': 'change_page', 'value': target}}))
+        elif isinstance(p, tuple) and p[0] == 'url':   # ('url', address, text): opens a web page
+            out.append(json.dumps({'text': '➤ ' + p[2], 'color': 'aqua', 'underlined': True,
+                                   'clickEvent': {'action': 'open_url', 'value': p[1]}}))
         elif p.startswith('>'):
             out.append('&7&o' + p[1:].strip())
         else:
@@ -106,6 +113,7 @@ def quest_snbt(ch, q, idmap):
             MISSING.append((q.key, t))
     if not tasks: tasks = ['check']
     size, shape = KIND[q.kind]
+    shape = getattr(q, 'shape', None) or shape   # pathing.py: the numbered path is drawn as hexagons
     desc = _desc(q.desc, idmap, q.key)
     if q.guide:
         desc += ['', guide_line(q.guide)]
@@ -130,7 +138,16 @@ def quest_snbt(ch, q, idmap):
     if bag: rew.append({'id': hid(q.id + '/bag'), 'type': 'random', 'table_id': Long(int(table_hex(bag), 16))})
     pick = q.pick if q.pick is not None else (ch.tier_pick if q.kind in ('hub', 'main', 'quest') else None)
     if pick: rew.append({'id': hid(q.id + '/pick'), 'type': 'choice', 'table_id': Long(int(table_hex(pick), 16))})
+    for i, it in enumerate(q.items):
+        iid, n = (it.split('*') + ['1'])[:2]
+        r = {'id': hid(f'{q.id}/item{i}'), 'type': 'item', 'item': iid}
+        if int(n) > 1: r['count'] = int(n)
+        rew.append(r)
+    for i, c in enumerate(q.cmds):
+        rew.append({'id': hid(f'{q.id}/cmd{i}'), 'type': 'command', 'command': c, 'console': True,
+                    'exclude_from_claim_all': True})
     if rew: d['rewards'] = rew
+    d.update(q.raw)
     d['min_width'] = 300
     return d
 

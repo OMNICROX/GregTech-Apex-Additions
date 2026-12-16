@@ -1,12 +1,7 @@
 {
-  "loader": "athena:athena",
-  "athena:loader": "athena:ctm",
-  "ctm_textures": {
-    "particle": "gtapexadditions:block/casing/tungstensteel_reinforced_borosilicate_glass",
-    "empty": "gtapexadditions:block/casing/tungstensteel_reinforced_borosilicate_glass_ctm_empty",
-    "center": "gtapexadditions:block/casing/tungstensteel_reinforced_borosilicate_glass_ctm_center",
-    "vertical": "gtapexadditions:block/casing/tungstensteel_reinforced_borosilicate_glass_ctm_vertical",
-    "horizontal": "gtapexadditions:block/casing/tungstensteel_reinforced_borosilicate_glass_ctm_horizontal"
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "gtapexadditions:block/casing/tungstensteel_reinforced_borosilicate_glass"
   },
   "render_type": "minecraft:translucent"
 }

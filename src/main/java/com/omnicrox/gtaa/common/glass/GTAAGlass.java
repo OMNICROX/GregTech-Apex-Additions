@@ -72,6 +72,24 @@ public final class GTAAGlass {
     }
 
     /**
+     * Tiered glass of at least {@code minTier} (GTNH machines that need e.g. EV glass): lower glass doesn't match and the
+     * preview starts at that tier.
+     */
+    public static TraceabilityPredicate tieredFrom(int minTier) {
+        return new TraceabilityPredicate(s -> {
+            int t = tierOf(s.getBlockState().getBlock());
+            if (t < minTier) return false;
+            int[] min = s.getMatchContext().getOrPut(CTX, new int[] { Integer.MAX_VALUE });
+            min[0] = Math.min(min[0], t);
+            return true;
+        }, () -> {
+            previewedLimit = Math.max(previewedLimit, 0);
+            return family().stream().skip(Math.max(0, minTier - GTValues.HV)).flatMap(List::stream)
+                    .map(b -> BlockInfo.fromBlockState(b.defaultBlockState())).toArray(BlockInfo[]::new);
+        });
+    }
+
+    /**
      * Set whenever a preview is built for a slot whose glass limits the energy hatches: -1 none since the last reset,
      * otherwise the lowest glass tier that slot accepts (0 = any tiered glass). The tooltip scan resets it, builds one
      * machine's preview and reads it, to say on the controller item what the glass does.

@@ -38,6 +38,10 @@ public final class GTAACommonConfig {
     public static final ForgeConfigSpec.DoubleValue TIME_BOTTLE_VOLUME;
     public static final ForgeConfigSpec.IntValue ETERNITY_BOTTLE_HOURS;
     public static final ForgeConfigSpec.BooleanValue TIME_BOTTLE_DISPENSER;
+    public static final ForgeConfigSpec.IntValue SCREEN_MAX_WIDTH;
+    public static final ForgeConfigSpec.IntValue SCREEN_MAX_HEIGHT;
+    public static final ForgeConfigSpec.IntValue SCREEN_UPDATE_RANGE;
+    public static final ForgeConfigSpec.IntValue SCREEN_REFRESH_TICKS;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -71,6 +75,7 @@ public final class GTAACommonConfig {
                 "Tollan UXV). The mod has none: its gates are found in the world. Liquid Stargate needs sixteen.")
                 .define("gateRecipes", true);
         b.pop();
+
 
         b.push("antimatter");
         ANTIMATTER_AT_UEV = b.comment("true: antimatter starts at UEV. Protomatter from DT residue is a UEV laser engraver recipe and the first",
@@ -153,6 +158,18 @@ public final class GTAACommonConfig {
                 "Needs the Infiniverse mod. Off by default: GTNA has its own personal dimension. The portal has no recipe",
                 "while this is off (give it with /give); turning it off keeps the worlds on disk but the portals stop working.")
                 .define("enabled", false);
+        b.pop();
+        b.push("overviewScreen");
+        SCREEN_MAX_WIDTH = b.comment("Overview Screens side by side join into one display up to this many blocks wide.")
+                .defineInRange("maxWidth", 8, 1, 16);
+        SCREEN_MAX_HEIGHT = b.comment("... and up to this many blocks tall.")
+                .defineInRange("maxHeight", 6, 1, 16);
+        SCREEN_UPDATE_RANGE = b.comment("A screen only updates while a player is within this many blocks of it (it costs nothing",
+                "otherwise; the redstone output still follows the machines).")
+                .defineInRange("updateRange", 48, 8, 256);
+        SCREEN_REFRESH_TICKS = b.comment("How often (ticks) a watched screen looks at its machines. It sends data only when",
+                "something changed.")
+                .defineInRange("refreshTicks", 20, 5, 200);
         b.pop();
         SPEC = b.build();
     }

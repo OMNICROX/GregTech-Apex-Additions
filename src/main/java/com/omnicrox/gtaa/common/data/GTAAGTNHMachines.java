@@ -67,12 +67,12 @@ public final class GTAAGTNHMachines {
                     Component.literal("§65§7 Deepslate, §66§7 Netherrack, §67§7 End Stone (needs one of the block)"),
                     Component.literal("§b8 parallels§7 per voltage tier, §a200% faster"),
                     Component.literal("§8Ported from GT New Horizons (GT++)"))
-            .appearanceBlock(() -> modBlock("gtna:red_steel_casing", com.gregtechceu.gtceu.common.data.GCYMBlocks.CASING_HIGH_TEMPERATURE_SMELTING::get))
+            .appearanceBlock(() -> GTAACasings.own("gtna:red_steel_casing"))
             .pattern(definition -> com.omnicrox.gtaa.api.GTAAStructures.pattern("gt5u", "industrial_rock_breaker")
                     .where('~', controller(blocks(definition.get())))
                     .where('A', frames(com.gregtechceu.gtceu.common.data.GTMaterials.Tungsten))
                     .where('B', com.omnicrox.gtaa.common.glass.GTAAGlass.tiered())
-                    .where('C', blocks(modBlock("gtna:red_steel_casing", com.gregtechceu.gtceu.common.data.GCYMBlocks.CASING_HIGH_TEMPERATURE_SMELTING::get)).setMinGlobalLimited(30)
+                    .where('C', blocks(GTAACasings.any("gtna:red_steel_casing")).setMinGlobalLimited(30)
                             .or(abilities(PartAbility.IMPORT_ITEMS).setPreviewCount(1))
                             .or(abilities(PartAbility.EXPORT_ITEMS).setMinGlobalLimited(1).setPreviewCount(1))
                             .or(abilities(PartAbility.IMPORT_FLUIDS).setPreviewCount(1))
@@ -83,7 +83,7 @@ public final class GTAAGTNHMachines {
                     .where(' ', any())
                     .build())
             .modelProperty(GTMachineModelProperties.RECIPE_LOGIC_STATUS, RecipeLogic.Status.IDLE)
-            .model(createWorkableCasingMachineModel(new ResourceLocation("gtna", "block/casings/red_steel_casing"),
+            .model(createWorkableCasingMachineModel(GTAA.id("block/casing/red_steel_casing"),
                     GTAA.id("block/multiblock/industrial_rock_breaker")))
             .register();
 
@@ -184,7 +184,7 @@ public final class GTAAGTNHMachines {
                     Component.literal("§b16 parallels§7 (a Parallel Hatch adds more); coil heat and overclocks like the Electric Blast Furnace"),
                     Component.literal("§7Twist Space Technology's full 65x43x65 structure: 11,520 coils"),
                     Component.literal("§8After Twist Space Technology (GTNH addon)"))
-            .appearanceBlock(() -> modBlock("gtna:infinite_spacetime_energy_boundary_casing", GTBlocks.FUSION_CASING_MK3::get))
+            .appearanceBlock(() -> GTAACasings.own("gtna:infinite_spacetime_energy_boundary_casing"))
             .pattern(definition -> com.omnicrox.gtaa.api.GTAAStructures.pattern("tst", "plasma_forge_mk2")
                     .where('~', controller(blocks(definition.get())))
                     .where('A', heatingCoils())
@@ -193,7 +193,7 @@ public final class GTAAGTNHMachines {
                     .where('E', blocks(GTAABlocks.QUANTUM_GLASS.get()))
                     .where('F', blocks(GTAABlocks.ULTIMATE_MOLECULAR_CASING.get())
                             .or(abilities(PartAbility.PARALLEL_HATCH).setMaxGlobalLimited(1).setPreviewCount(1)))
-                    .where('B', blocks(modBlock("gtna:infinite_spacetime_energy_boundary_casing", GTBlocks.FUSION_CASING_MK3::get)).setMinGlobalLimited(3000).or(abilities(PartAbility.IMPORT_ITEMS).setPreviewCount(1))
+                    .where('B', blocks(GTAACasings.any("gtna:infinite_spacetime_energy_boundary_casing")).setMinGlobalLimited(3000).or(abilities(PartAbility.IMPORT_ITEMS).setPreviewCount(1))
                             .or(abilities(PartAbility.EXPORT_ITEMS).setPreviewCount(1))
                             .or(abilities(PartAbility.IMPORT_FLUIDS).setPreviewCount(1))
                             .or(abilities(PartAbility.EXPORT_FLUIDS).setPreviewCount(1))
@@ -201,7 +201,7 @@ public final class GTAAGTNHMachines {
                     .where(' ', any())
                     .build())
             .modelProperty(GTMachineModelProperties.RECIPE_LOGIC_STATUS, RecipeLogic.Status.IDLE)
-            .model(createWorkableCasingMachineModel(new ResourceLocation("gtna", "block/eye_of_harmony/boundary"),
+            .model(createWorkableCasingMachineModel(GTAA.id("block/casing/infinite_spacetime_energy_boundary_casing"),
                     gt("block/multiblock/fusion_reactor")))
             .register();
 
@@ -265,12 +265,12 @@ public final class GTAAGTNHMachines {
                     Component.literal("§7Its own §eMiracle Top§7 recipes only get the speed of the rings"),
                     Component.literal("§7Also runs §dQuantum Inversion§7: Critical Photons into Antimatter, Core Elements"),
                     Component.literal("§8After Twist Space Technology (GTNH addon)"))
-            .appearanceBlock(() -> modBlock("gtna:molecular_casing", GTBlocks.FUSION_CASING_MK3::get))
+            .appearanceBlock(() -> GTAACasings.own("gtna:molecular_casing"))
             .pattern(definition -> miracleTopPattern(definition, 2))
             .shapeInfos(definition -> variantShapes(miracleTopPattern(definition, 2), miracleTopPattern(definition, 8),
                     miracleTopPattern(definition, 16)))
             .modelProperty(GTMachineModelProperties.RECIPE_LOGIC_STATUS, RecipeLogic.Status.IDLE)
-            .model(createWorkableCasingMachineModel(new ResourceLocation("gtna", "block/casings/molecular_casing"),
+            .model(createWorkableCasingMachineModel(GTAA.id("block/casing/molecular_casing"),
                     gt("block/multiblock/gcym/large_circuit_assembler")))
             .register();
 
@@ -331,7 +331,7 @@ public final class GTAAGTNHMachines {
                     .bonus("Output x4; with 1000 mB water and 1000 mB lava in the hatches, x1024")
                     .info("The water and lava are not used up")
                     .portedFrom("Twist Space Technology (GTNH addon)").build())
-            .appearanceBlock(() -> modBlock("gtna:red_steel_casing", com.gregtechceu.gtceu.common.data.GCYMBlocks.CASING_HIGH_TEMPERATURE_SMELTING::get))
+            .appearanceBlock(() -> GTAACasings.own("gtna:red_steel_casing"))
             .pattern(definition -> com.omnicrox.gtaa.api.GTAAStructures.pattern("tst", "silicon_rock_synthesizer")
                     .where('~', controller(blocks(definition.get())))
                     .where('A', blocks(GTAABlocks.BLACK_PLUTONIUM_ITEM_PIPE_CASING.get()))
@@ -339,20 +339,20 @@ public final class GTAAGTNHMachines {
                     .where('C', blocks(GTAABlocks.ADVANCED_IRIDIUM_PLATED_CASING.get()))
                     .where('D', blocks(GTAABlocks.ADVANCED_FILTER_CASING.get()))
                     .where('E', blocks(modBlock("gtca:cosmic_neutronium_frame", () -> modBlock("gtceu:neutronium_frame", GTBlocks.CASING_TUNGSTENSTEEL_ROBUST::get))))
-                    .where('F', blocks(modBlock("gtna:red_steel_casing", com.gregtechceu.gtceu.common.data.GCYMBlocks.CASING_HIGH_TEMPERATURE_SMELTING::get)))
+                    .where('F', blocks(GTAACasings.any("gtna:red_steel_casing")))
                     .where('G', blocks(modBlock("gtca:tantalloy61_casing", GTBlocks.CASING_TUNGSTENSTEEL_ROBUST::get)))
                     .where('H', blocks(GTAABlocks.BLAST_SMELTER_HEAT_CONTAINMENT_COIL.get()))
                     .where('I', blocks(modBlock("gtca:pressure_resistant_wall", GTBlocks.CASING_TUNGSTENSTEEL_ROBUST::get)))
-                    .where('J', blocks(modBlock("gtna:red_steel_casing", com.gregtechceu.gtceu.common.data.GCYMBlocks.CASING_HIGH_TEMPERATURE_SMELTING::get))
+                    .where('J', blocks(GTAACasings.any("gtna:red_steel_casing"))
                             .or(abilities(PartAbility.IMPORT_ITEMS).setPreviewCount(1))
                             .or(abilities(PartAbility.EXPORT_ITEMS).setMinGlobalLimited(1).setPreviewCount(1))
                             .or(abilities(PartAbility.INPUT_ENERGY, PartAbility.INPUT_LASER).setMinGlobalLimited(1).setPreviewCount(1)))
-                    .where('L', blocks(modBlock("gtna:red_steel_casing", com.gregtechceu.gtceu.common.data.GCYMBlocks.CASING_HIGH_TEMPERATURE_SMELTING::get)).or(abilities(PartAbility.IMPORT_FLUIDS).setPreviewCount(1)))
-                    .where('W', blocks(modBlock("gtna:red_steel_casing", com.gregtechceu.gtceu.common.data.GCYMBlocks.CASING_HIGH_TEMPERATURE_SMELTING::get)).or(abilities(PartAbility.IMPORT_FLUIDS).setPreviewCount(1)))
+                    .where('L', blocks(GTAACasings.any("gtna:red_steel_casing")).or(abilities(PartAbility.IMPORT_FLUIDS).setPreviewCount(1)))
+                    .where('W', blocks(GTAACasings.any("gtna:red_steel_casing")).or(abilities(PartAbility.IMPORT_FLUIDS).setPreviewCount(1)))
                     .where(' ', any())
                     .build())
             .modelProperty(GTMachineModelProperties.RECIPE_LOGIC_STATUS, RecipeLogic.Status.IDLE)
-            .model(createWorkableCasingMachineModel(new ResourceLocation("gtna", "block/casings/red_steel_casing"),
+            .model(createWorkableCasingMachineModel(GTAA.id("block/casing/red_steel_casing"),
                     GTAA.id("block/multiblock/industrial_rock_breaker")))
             .register();
 
@@ -460,9 +460,9 @@ public final class GTAAGTNHMachines {
         MultiblockMachineDefinition definition = (MultiblockMachineDefinition) md;
         return VARIANTS.computeIfAbsent("miracle_top_" + rings, k -> com.omnicrox.gtaa.api.GTAAStructures.pattern("tst", "miracle_top_" + rings)
                     .where('~', controller(blocks(definition.get())))
-                    .where('A', blocks(modBlock("gtna:molecular_casing", GTBlocks.FUSION_CASING_MK3::get)))
-                    .where('M', blocks(modBlock("gtna:molecular_casing", GTBlocks.FUSION_CASING_MK3::get)))
-                    .where('H', blocks(modBlock("gtna:molecular_casing", GTBlocks.FUSION_CASING_MK3::get)).or(abilities(PartAbility.IMPORT_ITEMS).setPreviewCount(1))
+                    .where('A', blocks(GTAACasings.any("gtna:molecular_casing")))
+                    .where('M', blocks(GTAACasings.any("gtna:molecular_casing")))
+                    .where('H', blocks(GTAACasings.any("gtna:molecular_casing")).or(abilities(PartAbility.IMPORT_ITEMS).setPreviewCount(1))
                             .or(abilities(PartAbility.EXPORT_ITEMS).setPreviewCount(1))
                             .or(abilities(PartAbility.IMPORT_FLUIDS).setPreviewCount(1))
                             .or(abilities(PartAbility.EXPORT_FLUIDS).setPreviewCount(1))
@@ -517,14 +517,14 @@ public final class GTAAGTNHMachines {
                     .info("§aSupports Multi-Amp and Laser Hatches!")
                     .portedFrom("GT-Not-Leisure (GTNH addon)")
                     .author(GTNL_NLXCJH).build())
-            .appearanceBlock(() -> modBlock("gtna:radiant_naquadah_alloy_casing", GTBlocks.CASING_TUNGSTENSTEEL_ROBUST::get))
+            .appearanceBlock(() -> GTAACasings.own("gtna:radiant_naquadah_alloy_casing"))
             .pattern(definition -> com.omnicrox.gtaa.api.GTAAStructures.pattern("gtnl", "alfheim")
                     .where('~', controller(blocks(definition.get())))
                     .where('A', blocks(GTAABlocks.SHIELDED_ACCELERATOR_CASING.get()))
                     .where('B', blocks(modBlock("gtna:pressure_containment_casing", GTBlocks.CASING_TUNGSTENSTEEL_ROBUST::get)))
                     .where('C', blocks(GTBlocks.FUSION_COIL.get()))
                     .where('D', blocks(GTAABlocks.ADVANCED_IRIDIUM_PLATED_CASING.get()))
-                    .where('E', blocks(modBlock("gtna:radiant_naquadah_alloy_casing", GTBlocks.CASING_TUNGSTENSTEEL_ROBUST::get))
+                    .where('E', blocks(GTAACasings.any("gtna:radiant_naquadah_alloy_casing"))
                             .setMinGlobalLimited(300)
                             .or(abilities(PartAbility.IMPORT_ITEMS).setMinGlobalLimited(1).setPreviewCount(1))
                             .or(abilities(PartAbility.EXPORT_ITEMS).setMinGlobalLimited(1).setPreviewCount(1))
@@ -538,7 +538,7 @@ public final class GTAAGTNHMachines {
                     .where(' ', any())
                     .build())
             .modelProperty(GTMachineModelProperties.RECIPE_LOGIC_STATUS, RecipeLogic.Status.IDLE)
-            .model(createWorkableCasingMachineModel(new ResourceLocation("gtna", "block/casings/radiant_naquadah_alloy_casing"),
+            .model(createWorkableCasingMachineModel(GTAA.id("block/casing/radiant_naquadah_alloy_casing"),
                     gt("block/multiblock/fusion_reactor")))
             .register();
 
@@ -588,7 +588,8 @@ public final class GTAAGTNHMachines {
             .multiblock("matter_fabricator", WorkableElectricMultiblockMachine::new)
             .langValue("Matter Fabricator")
             .rotationState(RotationState.NON_Y_AXIS)
-            .recipeType(GTAARecipeTypes.MATTER_FABRICATOR)
+            // second mode (V, 2026-12-10): Avaritia's Neutronium Compressor recipes, i.e. its singularities
+            .recipeTypes(GTAARecipeTypes.MATTER_FABRICATOR, GTAARecipeTypes.NEUTRONIUM_COMPRESSION)
             // the tooltip promised 8 parallels, 167% speed and 80% EU, but nothing applied them until 2026-11-29
             .recipeModifiers(ApexModifiers.parallel(m -> {
                         int max = 8;
@@ -605,6 +606,8 @@ public final class GTAAGTNHMachines {
                     .info("§b80% EU Usage")
                     .info("Turns §eany ingot or gem§7 into matter (a block counts as 9):")
                     .info(" circuit 1: 640 §eMatter Balls§7, circuit 2: 2000 mB of §dUU Matter Amplifier")
+                    .info(" circuit 3: 1000 Matter Balls into an §eAE2 Singularity")
+                    .info("Second mode: §dAvaritia singularities§7 (the Neutronium Compressor's recipes, UV power)")
                     .info("§aSupports Multi-Amp and Laser Hatches!")
                     .portedFrom("GT-Not-Leisure (GTNH addon)")
                     .author(GTNL_QYZG).build())
@@ -616,7 +619,7 @@ public final class GTAAGTNHMachines {
                     .where('C', blocks(GTBlocks.MACHINE_CASING_ZPM.get()))
                     .where('D', blocks(GTBlocks.SUPERCONDUCTING_COIL.get()))
                     .where('E', blocks(GTBlocks.FILTER_CASING.get()))
-                    .where('F', blocks(modBlock("gtna:radiant_naquadah_alloy_casing", GTBlocks.CASING_TUNGSTENSTEEL_ROBUST::get)))
+                    .where('F', blocks(GTAACasings.any("gtna:radiant_naquadah_alloy_casing")))
                     .where('G', blocks(GTBlocks.HIGH_POWER_CASING.get()).setMinGlobalLimited(100)
                             .or(abilities(PartAbility.IMPORT_ITEMS).setMinGlobalLimited(1).setPreviewCount(1))
                             .or(abilities(PartAbility.EXPORT_ITEMS).setPreviewCount(1))
@@ -659,7 +662,7 @@ public final class GTAAGTNHMachines {
                     .where('C', blocks(GTAABlocks.BLACK_PLUTONIUM_ITEM_PIPE_CASING.get()))
                     .where('D', blocks(GTBlocks.CASING_TUNGSTENSTEEL_PIPE.get()))
                     .where('E', heatingCoils())
-                    .where('F', blocks(modBlock("gtna:radiant_naquadah_alloy_casing", GTBlocks.CASING_TUNGSTENSTEEL_ROBUST::get)))
+                    .where('F', blocks(GTAACasings.any("gtna:radiant_naquadah_alloy_casing")))
                     .where('G', frames(com.omnicrox.gtaa.common.data.GTAAPortedChainMaterials.PRISMATIC_NAQUADAH))
                     .where('H', blocks(GTAABlocks.THERMAL_CONTAINMENT_CASING.get()))
                     .where('I', blocks(GTAABlocks.HEARTH_CASING.get())
@@ -703,7 +706,7 @@ public final class GTAAGTNHMachines {
                     .where('A', com.omnicrox.gtaa.common.glass.GTAAGlass.tiered())
                     .where('B', blocks(GTAABlocks.EUROPIUM_RADIATION_PROOF_CASING.get()).setMinGlobalLimited(1000)
                             .or(abilities(PartAbility.INPUT_ENERGY, PartAbility.INPUT_LASER).setMinGlobalLimited(1).setPreviewCount(1)))
-                    .where('C', blocks(modBlock("gtna:molecular_casing", GTBlocks.HIGH_POWER_CASING::get))
+                    .where('C', blocks(GTAACasings.any("gtna:molecular_casing"))
                             .or(abilities(PartAbility.IMPORT_ITEMS).setMinGlobalLimited(1).setPreviewCount(1))
                             .or(abilities(PartAbility.EXPORT_ITEMS).setMinGlobalLimited(1).setPreviewCount(1))
                             .or(abilities(PartAbility.IMPORT_FLUIDS).setPreviewCount(1))
@@ -802,7 +805,7 @@ public final class GTAAGTNHMachines {
                             .or(abilities(PartAbility.IMPORT_FLUIDS).setPreviewCount(1))
                             .or(abilities(PartAbility.EXPORT_FLUIDS).setPreviewCount(1))
                             .or(abilities(PartAbility.INPUT_ENERGY, PartAbility.INPUT_LASER).setMinGlobalLimited(1).setPreviewCount(1)))
-                    .where('F', blocks(modBlock("gtna:molecular_casing", GTBlocks.CASING_TUNGSTENSTEEL_ROBUST::get)))
+                    .where('F', blocks(GTAACasings.any("gtna:molecular_casing")))
                     .where('G', blocks(modBlock("gtna:containment_field_generator", GTBlocks.FUSION_COIL::get)))
                     .where('H', blocks(GTAABlocks.QUANTUM_GLASS.get()))
                     .where(' ', any())
@@ -861,14 +864,14 @@ public final class GTAAGTNHMachines {
                     .info("Field tiers: §eContainment§7 1, §eUltimate Containment§7 2, §eStabilisation§7 (Crude to the last) 3-11")
                     .info("Makes Quantum Anomalies and Nuclear Stars in bulk")
                     .portedFrom("Twist Space Technology (GTNH addon)").author(TST_NXER).build())
-            .appearanceBlock(() -> modBlock("gtna:dimensionally_transcendent_casing", GTBlocks.FUSION_CASING_MK3::get))
+            .appearanceBlock(() -> GTAACasings.own("gtna:dimensionally_transcendent_casing"))
             .pattern(definition -> com.omnicrox.gtaa.api.GTAAStructures.pattern("tst", "micro_spacetime_fabricatorio")
                     .where('~', controller(blocks(definition.get())))
-                    .where('A', blocks(modBlock("gtna:dimensionally_transcendent_casing", GTBlocks.FUSION_CASING_MK3::get)))
-                    .where('E', blocks(modBlock("gtna:dimensionally_transcendent_casing", GTBlocks.FUSION_CASING_MK3::get))
+                    .where('A', blocks(GTAACasings.any("gtna:dimensionally_transcendent_casing")))
+                    .where('E', blocks(GTAACasings.any("gtna:dimensionally_transcendent_casing"))
                             .or(abilities(PartAbility.IMPORT_ITEMS).setPreviewCount(1)))
-                    .where('B', blocks(modBlock("gtna:dimension_injection_casing", GTBlocks.FUSION_CASING_MK3::get), modBlock("gtna:infinite_spacetime_energy_boundary_casing", GTBlocks.FUSION_CASING_MK3::get)))
-                    .where('F', blocks(modBlock("gtna:dimension_injection_casing", GTBlocks.FUSION_CASING_MK3::get), modBlock("gtna:infinite_spacetime_energy_boundary_casing", GTBlocks.FUSION_CASING_MK3::get))
+                    .where('B', blocks(GTAACasings.with(modBlock("gtna:dimension_injection_casing", GTBlocks.FUSION_CASING_MK3::get), "gtna:infinite_spacetime_energy_boundary_casing")))
+                    .where('F', blocks(GTAACasings.with(modBlock("gtna:dimension_injection_casing", GTBlocks.FUSION_CASING_MK3::get), "gtna:infinite_spacetime_energy_boundary_casing"))
                             .or(abilities(PartAbility.IMPORT_ITEMS).setPreviewCount(1))
                             .or(abilities(PartAbility.EXPORT_ITEMS).setMinGlobalLimited(1).setPreviewCount(1))
                             .or(abilities(PartAbility.IMPORT_FLUIDS).setPreviewCount(1))
@@ -879,7 +882,7 @@ public final class GTAAGTNHMachines {
                     .where(' ', any())
                     .build())
             .modelProperty(GTMachineModelProperties.RECIPE_LOGIC_STATUS, RecipeLogic.Status.IDLE)
-            .model(createWorkableCasingMachineModel(new ResourceLocation("gtna", "block/casings/dimensionally_transcendent_casing"),
+            .model(createWorkableCasingMachineModel(GTAA.id("block/casing/dimensionally_transcendent_casing"),
                     gt("block/multiblock/fusion_reactor")))
             .register();
 
@@ -909,23 +912,23 @@ public final class GTAAGTNHMachines {
                     .info("§aSupports Multi-Amp and Laser Hatches!")
                     .portedFrom("123Technology (GTNH addon)")
                     .author("§aAdded by: 123Technology - Make ISA great again!").build())
-            .appearanceBlock(() -> modBlock("gtna:molecular_casing", GTBlocks.HIGH_POWER_CASING::get))
+            .appearanceBlock(() -> GTAACasings.own("gtna:molecular_casing"))
             .pattern(definition -> com.omnicrox.gtaa.api.GTAAStructures.pattern("ote", "divine_isa_forge")
                     .where('~', controller(blocks(definition.get())))
                     .where('A', com.omnicrox.gtaa.common.glass.GTAAGlass.tiered())
-                    .where('B', blocks(modBlock("gtna:infinite_spacetime_energy_boundary_casing", GTBlocks.FUSION_CASING_MK3::get)))
+                    .where('B', blocks(GTAACasings.any("gtna:infinite_spacetime_energy_boundary_casing")))
                     .where('C', blocks(modBlock("gtna:hollow_casing", GTBlocks.CASING_TUNGSTENSTEEL_ROBUST::get)))
                     .where('D', blocks(GTAABlocks.TELEPORTATION_CASING.get()))
-                    .where('E', blocks(modBlock("gtna:molecular_casing", GTBlocks.HIGH_POWER_CASING::get)).setMinGlobalLimited(3000)
+                    .where('E', blocks(GTAACasings.any("gtna:molecular_casing")).setMinGlobalLimited(3000)
                             .or(abilities(PartAbility.IMPORT_ITEMS).setMinGlobalLimited(1).setPreviewCount(1))
                             .or(abilities(PartAbility.EXPORT_ITEMS).setMinGlobalLimited(1).setPreviewCount(1))
                             .or(abilities(PartAbility.IMPORT_FLUIDS).setPreviewCount(1))
                             .or(abilities(PartAbility.EXPORT_FLUIDS).setPreviewCount(1))
                             .or(abilities(PartAbility.MUFFLER).setPreviewCount(1))
                             .or(abilities(PartAbility.INPUT_ENERGY, PartAbility.INPUT_LASER).setMinGlobalLimited(1).setPreviewCount(1)))
-                    .where('F', blocks(modBlock("gtna:spacetime_compression_field_generator_tier_8", GTBlocks.FUSION_COIL::get)))
-                    .where('G', blocks(modBlock("gtna:stabilisation_field_generator_tier_8", GTBlocks.FUSION_COIL::get)))
-                    .where('H', blocks(modBlock("gtna:time_acceleration_field_generator_tier_8", GTBlocks.FUSION_COIL::get)))
+                    .where('F', blocks(GTAACasings.fieldGenerator(0, 8)))
+                    .where('G', blocks(GTAACasings.fieldGenerator(1, 8)))
+                    .where('H', blocks(GTAACasings.fieldGenerator(2, 8)))
                     .where('I', blocks(modBlock("gtca:isa_mill_gearbox", () -> modBlock("gtca:isa_mill_casing", GTBlocks.CASING_TUNGSTENSTEEL_GEARBOX::get))))
                     .where('J', blocks(modBlock("gtna:dyson_receiver_casing", GTBlocks.HIGH_POWER_CASING::get)))
                     .where('K', blocks(modBlock("gtna:dyson_control_casing", GTBlocks.HIGH_POWER_CASING::get)))
@@ -935,7 +938,7 @@ public final class GTAAGTNHMachines {
                     .where(' ', any())
                     .build())
             .modelProperty(GTMachineModelProperties.RECIPE_LOGIC_STATUS, RecipeLogic.Status.IDLE)
-            .model(createWorkableCasingMachineModel(new ResourceLocation("gtna", "block/casings/molecular_casing"),
+            .model(createWorkableCasingMachineModel(GTAA.id("block/casing/molecular_casing"),
                     gt("block/multiblock/fusion_reactor")))
             .register();
 
@@ -1012,7 +1015,7 @@ public final class GTAAGTNHMachines {
                             .or(abilities(PartAbility.IMPORT_FLUIDS).setPreviewCount(1))
                             .or(abilities(PartAbility.INPUT_ENERGY, PartAbility.INPUT_LASER).setMinGlobalLimited(1).setPreviewCount(1)))
                     .where('C', blocks(GTAABlocks.COMPRESSION_PIPE_CASING.get()))
-                    .where('D', blocks(modBlock("gtna:radiant_naquadah_alloy_casing", GTBlocks.CASING_TUNGSTENSTEEL_ROBUST::get)))
+                    .where('D', blocks(GTAACasings.any("gtna:radiant_naquadah_alloy_casing")))
                     .where('E', blocks(modBlock("gtca:heat_resistant_trinium_plated_casing", com.gregtechceu.gtceu.common.data.GCYMBlocks.CASING_HIGH_TEMPERATURE_SMELTING::get)))
                     .where('F', blocks(GTAABlocks.INCOLOY_DS_FLUID_CONTAINMENT_BLOCK.get()))
                     .where('G', blocks(GTAABlocks.SHIELDED_ACCELERATOR_GLASS.get()))
@@ -1046,19 +1049,19 @@ public final class GTAAGTNHMachines {
                     .info("Maintaining continuous operation will also increase energy output (up to x2).")
                     .info("Energy will be output directly to the wireless EU network.")
                     .portedFrom("GT-Not-Leisure (GTNH addon)").author(GTNL_SRP).build())
-            .appearanceBlock(() -> modBlock("gtna:dimensionally_transcendent_casing", GTBlocks.FUSION_CASING_MK3::get))
+            .appearanceBlock(() -> GTAACasings.own("gtna:dimensionally_transcendent_casing"))
             .pattern(definition -> com.omnicrox.gtaa.api.GTAAStructures.pattern("gtnl", "annihilation_generator")
                     .where('~', controller(blocks(definition.get())))
                     .where('A', com.omnicrox.gtaa.common.machine.multiblock.gtnl.RealAnnihilationGeneratorMachine.timeFields())
                     .where('B', blocks(GTAABlocks.SHIELDED_ACCELERATOR_CASING.get()))
                     .where('C', blocks(GTAABlocks.COMPACT_FUSION_COIL_MK5.get()))
-                    .where('D', blocks(modBlock("gtna:dimensionally_transcendent_casing", GTBlocks.FUSION_CASING_MK3::get))
+                    .where('D', blocks(GTAACasings.any("gtna:dimensionally_transcendent_casing"))
                             .or(abilities(PartAbility.IMPORT_FLUIDS).setPreviewCount(1))
                             .or(abilities(PartAbility.IMPORT_ITEMS).setPreviewCount(1))
                             .or(abilities(PartAbility.EXPORT_ITEMS).setPreviewCount(1)))
                     .where('E', com.omnicrox.gtaa.common.machine.multiblock.gtnl.RealAnnihilationGeneratorMachine.spaceFields())
                     .where('F', blocks(GTAABlocks.EXTREME_DENSITY_CASING.get()))
-                    .where('G', blocks(modBlock("gtna:radiant_naquadah_alloy_casing", GTBlocks.CASING_TUNGSTENSTEEL_ROBUST::get)))
+                    .where('G', blocks(GTAACasings.any("gtna:radiant_naquadah_alloy_casing")))
                     .where('H', com.omnicrox.gtaa.common.machine.multiblock.gtnl.RealAnnihilationGeneratorMachine.stabFields())
                     .where('I', blocks(modBlock("gtna:dyson_receiver_casing", GTBlocks.HIGH_POWER_CASING::get)))
                     .where('J', blocks(modBlock("gtna:dyson_control_casing", GTBlocks.HIGH_POWER_CASING::get)))
@@ -1067,7 +1070,7 @@ public final class GTAAGTNHMachines {
                     .where(' ', any())
                     .build())
             .modelProperty(GTMachineModelProperties.RECIPE_LOGIC_STATUS, RecipeLogic.Status.IDLE)
-            .model(createWorkableCasingMachineModel(new ResourceLocation("gtna", "block/casings/dimensionally_transcendent_casing"),
+            .model(createWorkableCasingMachineModel(GTAA.id("block/casing/dimensionally_transcendent_casing"),
                     gt("block/multiblock/fusion_reactor")))
             .register();
 
@@ -1143,8 +1146,16 @@ public final class GTAAGTNHMachines {
             "orbcapacityrune2", "accelerationrune2", "chargingrune2" };
 
     /** any glass block (Twist: any glass, without a glass tier) */
-    private static TraceabilityPredicate anyGlass() {
-        return new TraceabilityPredicate(s -> s.getBlockState().is(net.minecraftforge.common.Tags.Blocks.GLASS),
+    public static TraceabilityPredicate anyGlass() {
+        // GregTech's tempered / fusion / laminated glass are not in forge:glass, so they are named here too
+        return new TraceabilityPredicate(s -> {
+                    var st = s.getBlockState();
+                    Block b = st.getBlock();
+                    return st.is(net.minecraftforge.common.Tags.Blocks.GLASS)
+                            || b == GTBlocks.CASING_TEMPERED_GLASS.get() || b == GTBlocks.FUSION_GLASS.get()
+                            || b == GTBlocks.CASING_LAMINATED_GLASS.get()
+                            || com.omnicrox.gtaa.common.glass.GTAAGlass.tierOf(b) >= 0;
+                },
                 () -> new com.lowdragmc.lowdraglib.utils.BlockInfo[] {
                         com.lowdragmc.lowdraglib.utils.BlockInfo.fromBlockState(GTBlocks.CASING_TEMPERED_GLASS.get().defaultBlockState()),
                         com.lowdragmc.lowdraglib.utils.BlockInfo.fromBlockState(GTBlocks.FUSION_GLASS.get().defaultBlockState()) });
@@ -1272,7 +1283,7 @@ public final class GTAAGTNHMachines {
                     .where('Q', com.omnicrox.gtaa.common.glass.GTAAGlass.tiered())
                     .where('R', blocks(GTAABlocks.BLOODY_ICHORIUM_BLOCK.get()))
                     .where('S', blocks(GTAABlocks.BLOODY_THAUMIUM_BLOCK.get()))
-                    .where('U', blocks(modBlock("gtna:radiant_naquadah_alloy_casing", GTBlocks.CASING_TUNGSTENSTEEL_ROBUST::get)))
+                    .where('U', blocks(GTAACasings.any("gtna:radiant_naquadah_alloy_casing")))
                     .where('V', lmmHatches(support, true))
                     .where('W', lmmHatches(solar, true))
                     .where('X', lmmHatches(neutronium, true))
@@ -1324,11 +1335,11 @@ public final class GTAAGTNHMachines {
                     .info("The storage is locked while the hub is not running")
                     .info("Broken, the controller keeps its contents")
                     .portedFrom("GT-Not-Leisure (GTNH addon)").author(GTNL_NLXCJH).build())
-            .appearanceBlock(() -> modBlock("gtna:molecular_casing", GTBlocks.FUSION_CASING_MK3::get))
+            .appearanceBlock(() -> GTAACasings.own("gtna:molecular_casing"))
             .pattern(definition -> com.omnicrox.gtaa.api.GTAAStructures.pattern("gtnl", "singularity_data_hub")
                     .where('~', controller(blocks(definition.get())))
                     .where('A', blocks(GTAABlocks.HYPER_CORE.get()))
-                    .where('B', blocks(modBlock("gtna:molecular_casing", GTBlocks.FUSION_CASING_MK3::get)).setMinGlobalLimited(100)
+                    .where('B', blocks(GTAACasings.any("gtna:molecular_casing")).setMinGlobalLimited(100)
                             .or(abilities(PartAbility.IMPORT_ITEMS).setPreviewCount(1))
                             .or(abilities(PartAbility.IMPORT_FLUIDS).setPreviewCount(1))
                             .or(abilities(PartAbility.INPUT_ENERGY, PartAbility.INPUT_LASER).setPreviewCount(1)))
@@ -1336,26 +1347,26 @@ public final class GTAAGTNHMachines {
                     .where('D', blocks(GTAABlocks.ADVANCED_CRYOGENIC_CASING.get()))
                     .where('E', blocks(GTAABlocks.ACTIVE_NEUTRONIUM_CASING.get()))
                     .where('F', blocks(modBlock("gtna:hollow_casing", GTBlocks.CASING_TUNGSTENSTEEL_ROBUST::get)))
-                    .where('G', blocks(modBlock("gtna:molecular_casing", GTBlocks.FUSION_CASING_MK3::get)))
+                    .where('G', blocks(GTAACasings.any("gtna:molecular_casing")))
                     .where('H', blocks(modBlock("gtna:containment_field_generator", GTBlocks.FUSION_COIL::get)))
                     .where('I', blocks(GTAABlocks.QUANTUM_GLASS.get()))
                     .where(' ', any())
                     .build())
             .modelProperty(GTMachineModelProperties.RECIPE_LOGIC_STATUS, RecipeLogic.Status.IDLE)
-            .model(createWorkableCasingMachineModel(new ResourceLocation("gtna", "block/casings/molecular_casing"),
+            .model(createWorkableCasingMachineModel(GTAA.id("block/casing/molecular_casing"),
                     gt("block/multiblock/data_bank")))
             .register();
 
     // ---------------- Strange Matter Aggregator (Twist Space Technology, adapted) ----------------
     private static TraceabilityPredicate tstBoundary() {
-        return blocks(modBlock("gtna:infinite_spacetime_energy_boundary_casing", GTBlocks.FUSION_CASING_MK3::get));
+        return blocks(GTAACasings.any("gtna:infinite_spacetime_energy_boundary_casing"));
     }
 
     public static com.gregtechceu.gtceu.api.pattern.BlockPattern strangeMatterAggregatorPattern(
             com.gregtechceu.gtceu.api.machine.MachineDefinition md, int rings) {
         MultiblockMachineDefinition definition = (MultiblockMachineDefinition) md;
         return VARIANTS.computeIfAbsent("strange_matter_aggregator_" + rings, k -> {
-            Block boundary = modBlock("gtna:infinite_spacetime_energy_boundary_casing", GTBlocks.FUSION_CASING_MK3::get);
+            Block[] boundary = GTAACasings.any("gtna:infinite_spacetime_energy_boundary_casing");
             return com.omnicrox.gtaa.api.GTAAStructures.pattern("tst", "strange_matter_aggregator_" + rings)
                     .where('~', controller(blocks(definition.get())))
                     .where('A', blocks(modBlock("gtna:reinforced_temporal_structure_casing", GTBlocks.FUSION_CASING_MK3::get)))
@@ -1369,10 +1380,14 @@ public final class GTAAGTNHMachines {
                             .or(abilities(PartAbility.EXPORT_FLUIDS).setMinGlobalLimited(1).setPreviewCount(1))
                             .or(abilities(PartAbility.EXPORT_ITEMS).setPreviewCount(1))
                             .or(abilities(PartAbility.INPUT_ENERGY, PartAbility.INPUT_LASER).setPreviewCount(1)))
-                    .where('I', blocks(boundary).or(abilities(PartAbility.IMPORT_FLUIDS).setPreviewCount(1)))
+                    // I and K sit on either side of the controller: both take buses or hatches, so the structure
+                    // forms whichever way round it is built
+                    .where('I', blocks(boundary).or(abilities(PartAbility.IMPORT_FLUIDS).setPreviewCount(1))
+                            .or(abilities(PartAbility.IMPORT_ITEMS)))
                     .where('J', blocks(boundary).or(abilities(PartAbility.IMPORT_ITEMS).setPreviewCount(1))
                             .or(abilities(PartAbility.IMPORT_FLUIDS).setPreviewCount(1)))
-                    .where('K', blocks(boundary).or(abilities(PartAbility.IMPORT_ITEMS).setPreviewCount(1)))
+                    .where('K', blocks(boundary).or(abilities(PartAbility.IMPORT_ITEMS).setPreviewCount(1))
+                            .or(abilities(PartAbility.IMPORT_FLUIDS)))
                     .where('R', com.omnicrox.gtaa.common.machine.multiblock.tst.StrangeMatterAggregatorMachine.ringPredicate())
                     .where(' ', any())
                     .build();
@@ -1393,18 +1408,18 @@ public final class GTAAGTNHMachines {
                     .info(" Constrained Star Matter (better ones: more rods per Nuclear Star, less plasma, byproducts)")
                     .info("Also eats §eStellar Alloy Frames§7 (1 per L), §eTesseracts§7 and §eNuclear Stars§7;")
                     .info(" an §eExquisite Strange Crystal§7 doubles the byproducts")
-                    .info("§63-8 rings§7 behind the main section, at least one of each kind, ring blocks = the Forge")
-                    .info(" of the Gods field generators (Spacetime Compression = Oscillator, Stabilisation =")
+                    .info("§63-8 rings§7 behind the main section, at least one of each kind, ring blocks = the")
+                    .info(" Field Generators (Spacetime Compression = Oscillator, Stabilisation =")
                     .info(" Constraintor, Time Acceleration = Merger; generator tier 0-2/3-5/6-8 = ring tier 1/2/3)")
                     .info("No energy hatch: the run's power comes from the wireless network")
                     .warning("Adapted: Twist's machine makes fuel rods for its Dyson Sphere line")
                     .portedFrom("Twist Space Technology (GTNH addon)").author(TST_NXER).build())
-            .appearanceBlock(() -> modBlock("gtna:infinite_spacetime_energy_boundary_casing", GTBlocks.FUSION_CASING_MK3::get))
+            .appearanceBlock(() -> GTAACasings.own("gtna:infinite_spacetime_energy_boundary_casing"))
             .pattern(definition -> strangeMatterAggregatorPattern(definition, 3))
             .shapeInfos(definition -> variantShapes(strangeMatterAggregatorPattern(definition, 3),
                     strangeMatterAggregatorPattern(definition, 5), strangeMatterAggregatorPattern(definition, 8)))
             .modelProperty(GTMachineModelProperties.RECIPE_LOGIC_STATUS, RecipeLogic.Status.IDLE)
-            .model(createWorkableCasingMachineModel(new ResourceLocation("gtna", "block/eye_of_harmony/boundary"),
+            .model(createWorkableCasingMachineModel(GTAA.id("block/casing/infinite_spacetime_energy_boundary_casing"),
                     gt("block/multiblock/fusion_reactor")))
             .register();
 
@@ -1413,16 +1428,19 @@ public final class GTAAGTNHMachines {
             .multiblock("mass_fabricator_genesis", com.omnicrox.gtaa.common.machine.multiblock.tst.MassFabricatorGenesisMachine::new)
             .langValue("Mass Fabricator Genesis")
             .rotationState(RotationState.NON_Y_AXIS)
-            .recipeType(GTAARecipeTypes.MASS_FABRICATOR_GENESIS)
+            // also the Matter Fabricator's two modes, 4x faster and with 64 parallels on top of the hatches (V, 2026-12-10)
+            .recipeTypes(GTAARecipeTypes.MASS_FABRICATOR_GENESIS, GTAARecipeTypes.MATTER_FABRICATOR, GTAARecipeTypes.NEUTRONIUM_COMPRESSION)
             .recipeModifiers(com.omnicrox.gtaa.common.machine.multiblock.tst.MassFabricatorGenesisMachine::recipeModifier)
             .tooltips(com.omnicrox.apexlib.tooltip.ApexTooltips.of("Mass Fabricator")
                     .flavor("Even though the future seems far away, it is actually beginning right now.")
                     .flavor("Energy - Mass : Interface.")
                     .info("Makes §dUU-Matter§7 out of energy")
+                    .info("Also runs the §eMatter Fabricator§7's recipes and §dAvaritia singularities§7:")
+                    .info(" §a4x faster§7, §664 parallels§7 plus the hatches'")
                     .info("Parallels come from §bParallel Hatches§7: use as many as you like, they add up")
                     .info("§aPerfect overclocks")
                     .portedFrom("Twist Space Technology (GTNH addon)").author(TST_NXER).build())
-            .appearanceBlock(() -> modBlock("gtna:infinite_spacetime_energy_boundary_casing", GTBlocks.FUSION_CASING_MK3::get))
+            .appearanceBlock(() -> GTAACasings.own("gtna:infinite_spacetime_energy_boundary_casing"))
             .pattern(definition -> com.omnicrox.gtaa.api.GTAAStructures.pattern("tst", "mass_fabricator_genesis")
                     .where('~', controller(blocks(definition.get())))
                     .where('A', tstBoundary())
@@ -1440,7 +1458,7 @@ public final class GTAAGTNHMachines {
                     .where(' ', any())
                     .build())
             .modelProperty(GTMachineModelProperties.RECIPE_LOGIC_STATUS, RecipeLogic.Status.IDLE)
-            .model(createWorkableCasingMachineModel(new ResourceLocation("gtna", "block/eye_of_harmony/boundary"),
+            .model(createWorkableCasingMachineModel(GTAA.id("block/casing/infinite_spacetime_energy_boundary_casing"),
                     gt("block/multiblock/fusion_reactor")))
             .register();
 
@@ -1605,9 +1623,9 @@ public final class GTAAGTNHMachines {
                     .where('D', blocks(GTAABlocks.PUR_QUARK_PIPE.get()))
                     .where('E', blocks(modBlock("gtna:hollow_casing", GTBlocks.CASING_TUNGSTENSTEEL_ROBUST::get)))
                     .where('F', blocks(GTAABlocks.RADIATION_ABSORBENT_CASING.get()))
-                    .where('G', blocks(modBlock("gtna:molecular_casing", GTBlocks.FUSION_CASING_MK3::get)))
+                    .where('G', blocks(GTAACasings.any("gtna:molecular_casing")))
                     .where('H', blocks(modBlock("gtna:neutronium_stable_casing", GTBlocks.FUSION_CASING_MK3::get)))
-                    .where('I', blocks(modBlock("gtna:dimensionally_transcendent_casing", GTBlocks.FUSION_CASING_MK3::get)))
+                    .where('I', blocks(GTAACasings.any("gtna:dimensionally_transcendent_casing")))
                     .where('J', blocks(modBlock("gtca:cosmic_neutronium_frame", () -> modBlock("gtceu:neutronium_frame", GTBlocks.CASING_TUNGSTENSTEEL_ROBUST::get))))
                     .where('K', blocks(GTAABlocks.GTNL_FUSION_GLASS.get()))
                     .where('L', blocks(modBlock("gtna:dimensional_bridge_casing", GTBlocks.FUSION_CASING_MK3::get)))

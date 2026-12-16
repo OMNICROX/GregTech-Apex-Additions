@@ -56,7 +56,7 @@ From the controller's tooltip:
 | <ItemLink id="gtca:pressure_resistant_wall" /> | 258 |
 | <ItemLink id="gtceu:tungstensteel_pipe_casing" /> | 172 |
 | <ItemLink id="gtca:cosmic_neutronium_frame" /> | 129 |
-| <ItemLink id="gtna:red_steel_casing" /> | 97 |
+| <ItemLink id="gtapexadditions:red_steel_casing" /> | 97 |
 | **Blast Smelter Heat Containment Coil** | 54 |
 | **Advanced Iridium Plated Machine Casing** | 25 |
 | **Advanced Filter Casing** | 24 |

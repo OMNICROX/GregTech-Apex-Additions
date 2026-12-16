@@ -8,7 +8,6 @@ const APEX_BLANKS = {
   'kubejs:end_data_model': { dims: ['minecraft:the_end'], label: 'the End' },
   'kubejs:twilight_data_model': { dims: ['twilightforest:twilight_forest'], label: 'the Twilight Forest' },
   'kubejs:undergarden_data_model': { dims: ['undergarden:undergarden'], label: 'the Undergarden' },
-  'kubejs:horizon_data_model': { dims: ['eoh:aecora', 'eoh:astralis'], label: 'the Echoes of Horizons dimensions' },
   'kubejs:boss_data_model': { boss: true, label: 'bosses' },
   'kubejs:master_data_model': { any: true, label: 'any mob' }
 }
@@ -19,12 +18,7 @@ const APEX_BOSSES = [
   'bosses_of_mass_destruction:lich', 'bosses_of_mass_destruction:void_blossom', 'bosses_of_mass_destruction:gauntlet', 'bosses_of_mass_destruction:obsidilith',
   'iceandfire:fire_dragon', 'iceandfire:ice_dragon', 'iceandfire:lightning_dragon', 'iceandfire:hydra', 'iceandfire:dread_lich',
   'iceandfire:sea_serpent', 'iceandfire:cyclops', 'iceandfire:gorgon', 'iceandfire:myrmex_queen',
-  'alexsmobs:void_worm', 'undergarden:forgotten_guardian',
-  'threateningly_mobs:the_earthloong', 'threateningly_mobs:terra_dragon_re', 'threateningly_mobs:the_inferno', 'threateningly_mobs:the_regalhart',
-  'threateningly_mobs:tide_specter', 'threateningly_mobs:lich_re', 'threateningly_mobs:hydra', 'threateningly_mobs:sandworm',
-  'threateningly_mobs:ice_brood_mother', 'threateningly_mobs:solscarab_maximus', 'threateningly_mobs:executioner',
-  'threateningly_mobs:dungeon_guardian', 'threateningly_mobs:moon_priest', 'threateningly_mobs:titan_rabbit_re', 'threateningly_mobs:flower_of_dragon',
-  'eoh:axol_chief', 'eoh:junkpig_cyclops', 'eoh:triton_sentinel', 'eoh:withered_dracopouik', 'eoh:axol_whale'
+  'alexsmobs:void_worm', 'undergarden:forgotten_guardian'
 ]
 
 ItemEvents.entityInteracted(event => {
@@ -63,11 +57,11 @@ ServerEvents.recipes(event => {
   event.shaped('kubejs:end_data_model', ['EPE', 'SOS', 'EPE'], { E: 'minecraft:ender_pearl', P: 'minecraft:popped_chorus_fruit', S: 'minecraft:shulker_shell', O: ow }).id('apex:hnn/end_data_model')
   if (has('twilightforest:naga_scale')) event.shaped('kubejs:twilight_data_model', ['NIN', 'TOT', 'NIN'], { N: 'twilightforest:naga_scale', I: 'twilightforest:ironwood_ingot', T: 'twilightforest:steeleaf_ingot', O: ow }).id('apex:hnn/twilight_data_model')
   if (has('undergarden:cloggrum_ingot')) event.shaped('kubejs:undergarden_data_model', ['CRC', 'FOF', 'CRC'], { C: 'undergarden:cloggrum_ingot', R: 'undergarden:regalium_crystal', F: 'undergarden:froststeel_ingot', O: ow }).id('apex:hnn/undergarden_data_model')
-  if (has('eoh:pearl')) event.shaped('kubejs:horizon_data_model', ['PLP', 'SOS', 'PLP'], { P: 'eoh:pearl', L: 'eoh:luriell_crystal_shard', S: 'eoh:solvanite_crystal_shard', O: ow }).id('apex:hnn/horizon_data_model')
   event.shaped('kubejs:boss_data_model', ['DND', 'BOB', 'DTD'], { D: 'minecraft:diamond_block', N: 'minecraft:nether_star', B: 'minecraft:dragon_breath', T: 'minecraft:totem_of_undying', O: ow }).id('apex:hnn/boss_data_model')
   event.shaped('kubejs:master_data_model', ['ONE', 'TSU', 'HBD'], {
     O: ow, N: 'kubejs:nether_data_model', E: 'kubejs:end_data_model', T: 'kubejs:twilight_data_model', U: 'kubejs:undergarden_data_model',
-    H: 'kubejs:horizon_data_model', B: 'kubejs:boss_data_model', S: 'minecraft:nether_star', D: 'minecraft:diamond_block'
+    // Echoes of Horizons was removed, so its blank is gone from the Master recipe (the item stays registered but hidden)
+    H: 'minecraft:dragon_breath', B: 'kubejs:boss_data_model', S: 'minecraft:nether_star', D: 'minecraft:diamond_block'
   }).id('apex:hnn/master_data_model')
 
   // shards -> fragments -> boss items (9 x 9 = 81 shards)

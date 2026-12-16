@@ -85,7 +85,7 @@ public final class GTAABottledChaosMachines {
                     .where('B', blocks(GTBlocks.SUPERCONDUCTING_COIL.get()))
                     .where('C', blocks(GTAABlocks.CONTAINMENT_FIELD_MACHINE_CASING.get()))
                     .where('D', blocks(GTAABlocks.ADVANCED_IRIDIUM_PLATED_CASING.get()))
-                    .where('E', blocks(modBlock("gtna:radiant_naquadah_alloy_casing", GTBlocks.CASING_TUNGSTENSTEEL_ROBUST.get())))
+                    .where('E', blocks(GTAACasings.any("gtna:radiant_naquadah_alloy_casing")))
                     .where('F', blocks(GTAABlocks.ADVANCED_FILTER_CASING.get()))
                     .where('G', BottledChaosMachine.capacityRegion())
                     .where('H', blocks(GTBlocks.HIGH_POWER_CASING.get()))
@@ -124,7 +124,7 @@ public final class GTAABottledChaosMachines {
             .register();
 
     private static TraceabilityPredicate radiant() {
-        return blocks(modBlock("gtna:radiant_naquadah_alloy_casing", GTBlocks.CASING_TUNGSTENSTEEL_ROBUST.get()));
+        return blocks(GTAACasings.any("gtna:radiant_naquadah_alloy_casing"));
     }
 
     /** Recipe Chain Validation Prototype (Twist Space Technology's BottledChaosPrototypeStructure) */
@@ -141,7 +141,7 @@ public final class GTAABottledChaosMachines {
                     Component.literal("§7Capacity segment: empty (1) or 48 §eCapacity Blocks I§7 (4) or §eII§7 (16)"),
                     Component.literal("§7Modules, packaging and credentials work as on Bottled Chaos (see its GUI tabs)"),
                     Component.literal("§8Ported from Twist Space Technology"))
-            .appearanceBlock(() -> modBlock("gtna:radiant_naquadah_alloy_casing", GTBlocks.CASING_TUNGSTENSTEEL_ROBUST.get()))
+            .appearanceBlock(() -> GTAACasings.own("gtna:radiant_naquadah_alloy_casing"))
             .pattern(definition -> GTAAStructures.pattern("bottled_chaos", "prototype")
                     .where('~', controller(blocks(definition.get())))
                     .where('A', BottledChaosMachine.anyGlass())

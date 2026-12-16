@@ -58,7 +58,7 @@ From the controller's tooltip:
 |---|---|
 | **Naquadria-Reinforced Water Plant Casing** | 960 |
 | <ItemLink id="gtceu:neutronium_frame" /> | 480 |
-| <ItemLink id="gtna:molecular_casing" /> | 242 |
+| <ItemLink id="gtapexadditions:molecular_casing" /> | 242 |
 | <ItemLink id="gtna:containment_field_generator" /> | 192 |
 | <ItemLink id="gtceu:cupronickel_coil_block" /> | 188 |
 | **Reinforced Fusion Glass** | 144 |

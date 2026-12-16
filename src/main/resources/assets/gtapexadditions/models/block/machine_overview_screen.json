@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "gtapexadditions:block/status/machine_overview_screen_side",
+    "north": "gtapexadditions:block/status/machine_overview_screen_front",
+    "south": "gtapexadditions:block/status/machine_overview_screen_back",
+    "east": "gtapexadditions:block/status/machine_overview_screen_side",
+    "west": "gtapexadditions:block/status/machine_overview_screen_side",
+    "up": "gtapexadditions:block/status/machine_overview_screen_side",
+    "down": "gtapexadditions:block/status/machine_overview_screen_side"
+  }
+}

@@ -16,6 +16,11 @@ To see one in 3D, press **U** on its controller in JEI (see [Seeing multiblocks]
 | [Mystical Cultivation Array](mystical_cultivation_array.md) | LV | Farming |
 | [Extreme Entity Crusher](extreme_entity_crusher.md) | MV | Farming |
 | [Industrial Rock Breaker](industrial_rock_breaker.md) | MV | Processing |
+| [Industrial Maceration Stack](maceration_stack.md) | EV | Processing |
+| [Amazon Warehousing Depot](industrial_packager.md) | IV | Processing |
+| [Industrial Wire Factory](industrial_wire_factory.md) | IV | Processing |
+| [Zhuhai - Fishing Port](fishing_port.md) | IV | Farming |
+| [Architecture Fabricator](architecture_fabricator.md) | IV | Automation |
 | [Library of Ruina](library_of_ruina.md) | IV | Farming |
 | [Bloody Hell](bloody_hell.md) | IV | Magic |
 | [Alfheim Teleportation Array](alfheim_teleportation_array.md) | IV | Magic |

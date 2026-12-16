@@ -42,7 +42,7 @@ public final class GTAAHeroFabricator {
                     "gtceu:fusion_coil", "gtceu:trinium_coil_block" },
             { "gtapexadditions:advanced_iridium_plated_casing", "gtceu:fusion_casing_mk3", "gtna:three_proof_computer_casing",
                     "gtna:plasma_field_glass", "gtapexadditions:hyper_core", "gtceu:tritanium_coil_block" },
-            { "gtna:neutronium_stable_casing", "gtapexadditions:magtech_casing", "gtna:dimensionally_transcendent_casing",
+            { "gtna:neutronium_stable_casing", "gtapexadditions:magtech_casing", "gtapexadditions:dimensionally_transcendent_casing|gtna:dimensionally_transcendent_casing",
                     "gtapexadditions:force_field_glass", "gtna:spacetime_assembly_line_unit", "gtapexadditions:infinity_cooled_casing" },
     };
     /** stand-ins when an add-on block is missing (dev without GTNA) */
@@ -54,13 +54,18 @@ public final class GTAAHeroFabricator {
                 GTBlocks.FUSION_GLASS, GTBlocks.FUSION_COIL, GTBlocks.CASING_TUNGSTENSTEEL_ROBUST };
     }
 
-    private static Block block(String id, int slot) {
-        Block b = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(id));
-        return b == null || b == Blocks.AIR ? FALLBACK[slot].get() : b;
+    /** the blocks a slot accepts: "a|b" lists alternatives (GTAA's own casing first); missing ones are skipped */
+    private static Block[] block(String ids, int slot) {
+        java.util.List<Block> found = new java.util.ArrayList<>();
+        for (String id : ids.split("\\|")) {
+            Block b = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(id));
+            if (b != null && b != Blocks.AIR) found.add(b);
+        }
+        return found.isEmpty() ? new Block[] { FALLBACK[slot].get() } : found.toArray(Block[]::new);
     }
 
     public static Block mainCasing(int tier) {
-        return block(BLOCKS[tier][0], 0);
+        return block(BLOCKS[tier][0], 0)[0];
     }
 
     private static final Map<Integer, BlockPattern> PATTERNS = new ConcurrentHashMap<>();

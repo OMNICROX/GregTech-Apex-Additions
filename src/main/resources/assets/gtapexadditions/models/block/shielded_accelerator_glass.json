@@ -1,12 +1,7 @@
 {
-  "loader": "athena:athena",
-  "athena:loader": "athena:ctm",
-  "ctm_textures": {
-    "particle": "gtapexadditions:block/beamline/shielded_accelerator_glass",
-    "empty": "gtapexadditions:block/beamline/shielded_accelerator_glass_ctm_empty",
-    "center": "gtapexadditions:block/beamline/shielded_accelerator_glass_ctm_center",
-    "vertical": "gtapexadditions:block/beamline/shielded_accelerator_glass_ctm_vertical",
-    "horizontal": "gtapexadditions:block/beamline/shielded_accelerator_glass_ctm_horizontal"
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "gtapexadditions:block/beamline/shielded_accelerator_glass"
   },
   "render_type": "minecraft:translucent"
 }

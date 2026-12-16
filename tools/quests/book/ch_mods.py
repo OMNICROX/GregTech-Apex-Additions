@@ -9,10 +9,13 @@ try: LINES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file_
 except FileNotFoundError: LINES = {}
 
 
-def page(key, title, icon, order, subtitle, start_title, start_task, start_desc, start_deps, quests):
+def page(key, title, icon, order, subtitle, start_title, start_task, start_desc, start_deps, quests, start_extra=None):
     C = Chapter(key, title, icon, 'side', order, subtitle, None, None, xp_base=25)
     C.derive = False
-    C.q('start', start_title, [start_task], start_desc, start_deps, kind='hub')
+    start_tasks = [start_task] if isinstance(start_task, str) else list(start_task)
+    ITEMS.update(t.split('*')[0] for t in start_tasks)
+    for it in (start_extra or {}).get('items', []): ITEMS.add(it.split('*')[0])
+    C.q('start', start_title, start_tasks, start_desc, start_deps, kind='hub', **(start_extra or {}))
     for row in quests:
         k, title2, tasks, text, deps = row[:5]
         kind = row[5] if len(row) > 5 else 'quest'
@@ -21,7 +24,9 @@ def page(key, title, icon, order, subtitle, start_title, start_task, start_desc,
         first = tasks[0].split('*')[0]
         ITEMS.update(t.split('*')[0] for t in tasks)
         if first in LINES: desc.append(LINES[first])
-        C.q(k, title2, tasks, desc, deps or ['start'], kind=kind, guide=row[6] if len(row) > 6 else None)
+        extra = row[7] if len(row) > 7 else {}   # rewards: {'bag': 'lv', 'items': ['mod:item*4']}
+        for it in extra.get('items', []): ITEMS.add(it.split('*')[0])
+        C.q(k, title2, tasks, desc, deps or ['start'], kind=kind, guide=row[6] if len(row) > 6 else None, **extra)
     PAGES.append(C)
     return C
 
@@ -93,38 +98,58 @@ page('avaritia', '&dInfinite Greed', A + 'extreme_crafting_table', 41, 'Avaritia
 ])
 
 I = 'ironchest:'; SS = 'sophisticatedstorage:'; SB = 'sophisticatedbackpacks:'
-page('storage', '&6Storing Everything', SS + 'controller', 42, 'Chests, backpacks and how to find things in them',
-     '&6&lStoring Everything', 'minecraft:chest', [
-         'Before an ME network there are a lot of chests. These make them bigger, smarter and easier to search.',
+page('storage', '&6Storing Everything', SS + 'controller', 42, 'Chests, barrels, backpacks and how to find things in them',
+     '&6&lStoring Everything', 'minecraft:chest*4', [
+         'Long before an ME network you will have a lot of chests, and a lot of time spent looking through them. This page is three mods that make that easier.',
+         '&eIron Chests&r: bigger chests, upgraded where they stand. &eSophisticated Storage&r: chests and barrels that take upgrades and join into one searchable network. &eSophisticated Backpacks&r: a chest on your back that picks things up, feeds you and refills your hotbar.',
+         '>Nothing here is needed for GregTech. Take what saves you time.',
      ], ['stone/begin'], [
-    ('copper', 'Copper Chest', I + 'copper_chest', 'Iron Chests: bigger single chests. Copper is the first step up from wood.', None, 'main'),
-    ('iron', 'Iron Chest', I + 'iron_chest', 'Bigger again.', ['copper']),
-    ('gold', 'Gold Chest', I + 'gold_chest', 'Nine rows.', ['iron']),
-    ('diamond', 'Diamond Chest', I + 'diamond_chest', 'The biggest of the plain ones.', ['gold']),
-    ('crystal', 'Crystal and Obsidian', [I + 'crystal_chest', I + 'obsidian_chest'], 'A crystal chest shows what is inside; an obsidian chest survives explosions.', ['diamond'], 'opt'),
-    ('upgrade', 'Chest Upgrades', I + 'wood_to_copper_chest_upgrade', 'Upgrade a chest where it stands, contents and all.', ['copper'], 'opt'),
-    ('backpack', 'Backpack', SB + 'backpack', 'Sophisticated Backpacks: a chest on your back, with upgrade slots.', None, 'main'),
-    ('bp_iron', 'Iron Backpack', SB + 'iron_backpack', 'More rows and more upgrade slots with each tier.', ['backpack']),
-    ('bp_gold', 'Gold Backpack', SB + 'gold_backpack', 'Bigger.', ['bp_iron']),
+    # ---- Iron Chests
+    ('copper', 'Copper Chest', I + 'copper_chest', ['Iron Chests: the same chest, more rows. Copper ingots around a chest.', 'Each tier after this one is crafted around the chest before it, so nothing you build here is wasted.'], None, 'main', None, {'items': ['minecraft:chest*2']}),
+    ('iron', 'Iron Chest', I + 'iron_chest', 'A copper chest wrapped in iron: room for six stacks of ore runs.', ['copper']),
+    ('gold', 'Gold Chest', I + 'gold_chest', 'Gold ingots around an iron chest. Nine rows.', ['iron']),
+    ('diamond', 'Diamond Chest', I + 'diamond_chest', 'The biggest of the plain chests.', ['gold']),
+    ('crystal', 'Crystal and Obsidian Chests', [I + 'crystal_chest', I + 'obsidian_chest'], ['Two sideways steps from diamond. A crystal chest shows the items it holds through its glass; an obsidian chest does not break in an explosion.', 'Both need MV.'], ['diamond', 'mv/start'], 'opt'),
+    ('upgrade', 'Chest Upgrades', [I + 'wood_to_copper_chest_upgrade', I + 'copper_to_iron_chest_upgrade'], ['Right-click a placed chest with an upgrade and it becomes the next tier, contents and all.', 'Much easier than emptying a full chest by hand.'], ['copper'], 'opt'),
+    # ---- Sophisticated Storage
+    ('ss_chest', 'Chests That Take Upgrades', [SS + 'chest', SS + 'barrel'], ['Sophisticated Storage: a wooden chest and barrel that hold what a vanilla chest holds, plus upgrade slots on the side of the window.', 'Upgrades are what make them worth it: more per slot, sorting by itself, crafting from what is inside. They also go up in tier like Iron Chests, contents and all.'], None, 'main', None, {'items': [SS + 'upgrade_base*2']}),
+    ('ss_base', 'Upgrade Base', SS + 'upgrade_base*4', 'The blank every Sophisticated Storage upgrade is made from.', ['ss_chest']),
+    ('ss_tier', 'Tier Upgrades', [SS + 'basic_to_iron_tier_upgrade'], ['Turns a chest, barrel or shulker box into a bigger one where it stands. Copper and iron at LV, gold at MV, diamond at HV, netherite at EV.', 'Each tier adds rows and upgrade slots.'], ['ss_chest']),
+    ('ss_limited', 'Limited Barrels', [SS + 'limited_barrel_1', SS + 'limited_barrel_4'], ['A barrel with one, two, three or four big slots, and the item in each shown on its front. A wall of them is a wall of drawers: you see what is where without opening anything.'], ['ss_chest'], 'quest'),
+    ('ss_stack', 'Stack Upgrades', SS + 'stack_upgrade_tier_1', ['Multiplies how much every slot holds. Tier 1 is LV and each tier after it is one voltage higher, up to Omega at IV.', 'One limited barrel with a few stack upgrades holds a whole ore line.'], ['ss_base', 'lv/start']),
+    ('ss_compact', 'Compacting Upgrade', SS + 'compacting_upgrade', 'Turns nuggets into ingots and ingots into blocks as they arrive, so the storage holds nine times as much.', ['ss_base'], 'opt'),
+    ('ss_void', 'Void Upgrade', SS + 'void_upgrade', 'Deletes what you tell it to: put it in the cobblestone barrel and it never fills up.', ['ss_base'], 'opt'),
+    ('ss_hopper', 'Hopper Upgrade', SS + 'hopper_upgrade', 'The storage pulls items from the block above and pushes them to the block below by itself, filtered.', ['ss_base'], 'opt'),
+    ('ss_crafting', 'Crafting Upgrade', SS + 'crafting_upgrade', 'A crafting grid inside the chest that takes from what the chest holds.', ['ss_base'], 'opt'),
+    ('ss_smelting', 'Smelting Upgrades', [SS + 'smelting_upgrade', SS + 'auto_smelting_upgrade'], 'A furnace inside the chest. The auto version smelts what arrives and keeps the result.', ['ss_base'], 'opt'),
+    ('ss_tape', 'Packing Tape', SS + 'packing_tape', ['Tape a full chest shut and break it: it drops as one item with everything still inside.', 'The easy way to move a storage room.'], ['ss_chest'], 'opt'),
+    ('ss_shulker', 'Shulker Boxes', SS + 'shulker_box', 'A Sophisticated shulker box: it keeps its contents when broken, takes upgrades and goes up in tier like the chests.', ['ss_chest', 'worlds/end'], 'opt'),
+    ('controller', 'Storage Controller', SS + 'controller', ['Every Sophisticated chest and barrel touching the controller, or touching one that does, becomes part of one network. Open the controller and you see all of it at once, searchable, and items you put in go where that item already is.', 'This is the pre-ME way to find things: a wall of barrels with a controller in the middle.'], ['ss_chest'], 'main', None, {'bag': 'lv'}),
+    ('link', 'Storage Link', SS + 'storage_link', 'Connects storage that is not touching the network, from a few blocks away.', ['controller'], 'opt'),
+    ('ss_io', 'Storage Input and Output', [SS + 'storage_input', SS + 'storage_output'], ['A pipe or conduit connected to an input puts items into the whole network; an output takes them out.', 'Feed your ore processing into one input instead of a dozen chests.'], ['controller']),
+    ('ss_connector', 'Storage Connectors', SS + 'oak_storage_connector*4', 'Plain blocks that carry the network across a gap, made from any wood.', ['controller'], 'opt'),
+    # ---- Sophisticated Backpacks
+    ('backpack', 'Backpack', SB + 'backpack', ['Sophisticated Backpacks: a chest you wear. Press B to open it without taking it off, or place it on the ground.', 'Like the storage above, upgrades are the point. Every backpack tier adds rows and upgrade slots.'], None, 'main', None, {'items': [SB + 'upgrade_base*2']}),
+    ('bp_base', 'Upgrade Base', SB + 'upgrade_base*4', 'The blank every backpack upgrade is made from.', ['backpack']),
+    ('bp_copper', 'Copper and Iron Backpacks', [SB + 'copper_backpack', SB + 'iron_backpack'], 'The first two tiers: more rows and more upgrade slots each time, made from the backpack before.', ['backpack']),
+    ('bp_gold', 'Gold Backpack', SB + 'gold_backpack', 'Bigger.', ['bp_copper']),
     ('bp_diamond', 'Diamond Backpack', SB + 'diamond_backpack', 'Bigger still.', ['bp_gold']),
-    ('bp_pickup', 'Pickup and Magnet', [SB + 'pickup_upgrade', SB + 'magnet_upgrade'], 'Picked-up items go straight into the backpack; the magnet pulls them in from a distance.', ['backpack'], 'opt'),
-    ('bp_feeding', 'Feeding Upgrade', SB + 'feeding_upgrade', 'Eats for you from the food in the backpack.', ['backpack'], 'opt'),
-    ('bp_stack', 'Stack Upgrade', SB + 'stack_upgrade_tier_1', 'Multiplies how much every slot holds.', ['bp_iron'], 'opt'),
-    ('bp_crafting', 'Crafting Upgrade', SB + 'crafting_upgrade', 'A crafting grid inside the backpack.', ['backpack'], 'opt'),
-    ('bp_refill', 'Refill and Restock', [SB + 'refill_upgrade', SB + 'restock_upgrade'], 'Refill keeps your hotbar stocked from the backpack; restock fills the backpack from a chest you click.', ['backpack'], 'opt'),
-    ('bp_void', 'Void Upgrade', SB + 'void_upgrade', 'Deletes what you tell it to, so cobblestone never fills the bag.', ['backpack'], 'opt'),
-    ('bp_everlasting', 'Everlasting Upgrade', SB + 'everlasting_upgrade', 'The backpack cannot be destroyed and does not despawn.', ['bp_diamond'], 'opt'),
-    ('bp_inception', 'Inception Upgrade', SB + 'inception_upgrade', 'Backpacks inside backpacks.', ['bp_diamond'], 'opt'),
-    ('controller', 'Storage Controller', SS + 'controller', 'Sophisticated Storage: every chest and barrel touching the controller becomes one inventory for pipes and hoppers.', None, 'main'),
-    ('link', 'Storage Link', SS + 'storage_link', 'Connects storage that is not next to the controller.', ['controller'], 'opt'),
-    ('ss_tier', 'Tier Upgrades', SS + 'basic_to_iron_tier_upgrade', 'Upgrade a chest, barrel or shulker box in place.', ['controller'], 'opt'),
-    ('ss_stack', 'Stack Upgrade', SS + 'stack_upgrade_tier_1', 'Multiplies the stack size of every slot in that storage.', ['controller'], 'opt'),
-    ('ss_compact', 'Compacting Upgrade', SS + 'compacting_upgrade', 'Turns nuggets into ingots and ingots into blocks as they arrive.', ['controller'], 'opt'),
-    ('ss_hopper', 'Hopper Upgrade', SS + 'hopper_upgrade', 'The storage pulls from above and pushes below by itself.', ['controller'], 'opt'),
-])
+    ('bp_netherite', 'Netherite Backpack', SB + 'netherite_backpack', 'The biggest backpack.', ['bp_diamond'], 'opt'),
+    ('bp_pickup', 'Pickup and Magnet', [SB + 'pickup_upgrade', SB + 'magnet_upgrade'], ['Pickup puts what you walk over straight into the backpack, past a full inventory. Magnet pulls items from a few blocks away first.', 'Set a filter so only ore and drops go in.'], ['bp_base'], 'quest'),
+    ('bp_feeding', 'Feeding Upgrade', SB + 'feeding_upgrade', 'Eats for you from the food in the backpack when you are hungry. Keep a stack of bread in it and stop thinking about food.', ['bp_base'], 'quest'),
+    ('bp_refill', 'Refill and Restock', [SB + 'refill_upgrade', SB + 'restock_upgrade'], ['Refill keeps chosen hotbar slots topped up from the backpack: torches, blocks, food.', 'Restock fills the backpack from a chest when you open that chest.'], ['bp_base'], 'opt'),
+    ('bp_crafting', 'Crafting Upgrade', SB + 'crafting_upgrade', 'A crafting grid inside the backpack.', ['bp_base'], 'opt'),
+    ('bp_void', 'Void Upgrade', SB + 'void_upgrade', 'Deletes what you tell it to, so cobblestone and dirt never fill the bag on a mining trip.', ['bp_base'], 'opt'),
+    ('bp_compacting', 'Compacting Upgrade', SB + 'compacting_upgrade', 'Packs nuggets into ingots and ingots into blocks as they come in.', ['bp_base'], 'opt'),
+    ('bp_stack', 'Stack Upgrades', [SB + 'stack_upgrade_tier_1'], 'Multiplies how much every slot holds. Tier 1 at LV, one voltage up for each tier after.', ['bp_base', 'lv/start'], 'opt'),
+    ('bp_tool', 'Tool Swapper', SB + 'tool_swapper_upgrade', 'Swaps the tool in your hand for the right one from the backpack when you start breaking a block.', ['bp_base'], 'opt'),
+    ('bp_tank', 'Tank Upgrade', SB + 'tank_upgrade', 'A fluid tank in the backpack, filled and emptied with buckets or cells.', ['bp_base'], 'opt'),
+    ('bp_everlasting', 'Everlasting Upgrade', SB + 'everlasting_upgrade', 'The backpack cannot be destroyed and never despawns: dropped in lava, it waits for you. EV.', ['bp_diamond', 'ev/start'], 'opt'),
+    ('bp_inception', 'Inception Upgrade', SB + 'inception_upgrade', 'Backpacks inside backpacks, with the inner ones\' upgrades working too. EV.', ['bp_diamond', 'ev/start'], 'opt'),
+], start_extra={'pick': 'pick_stone'})
 
 W = 'waystones:'
-page('travel', '&bGetting Around', W + 'waystone', 43, 'Waystones, anchors, wands and other ways to save your legs',
+page('travel', '&bGetting Around', W + 'waystone', 43, 'Waystones, anchors and other ways to save your legs',
      '&b&lGetting Around', W + 'warp_stone', [
          'The pack is big and its worlds are far apart. Waystones are found in villages and can be crafted.',
      ], ['stone/begin'], [
@@ -137,63 +162,229 @@ page('travel', '&bGetting Around', W + 'waystone', 43, 'Waystones, anchors, wand
     ('elevator', 'Elevator', 'elevatorid:elevator_white*2', 'Two blocks above each other: jump to go up, sneak to go down.', None, 'opt'),
     ('megatorch', 'Mega Torch', 'torchmaster:megatorch', 'Stops hostile mobs from spawning in a wide area around it.', None, 'main'),
     ('dreadlamp', 'Dread Lamp', 'torchmaster:dreadlamp', 'The same, for passive mobs.', ['megatorch'], 'opt'),
-    ('wand', 'Construction Wand', 'constructionwand:iron_wand', 'Extends the wall you click on with the block it is made of, a row at a time.', None, 'opt'),
-    ('wand_core', 'Angel and Destruction Cores', ['constructionwand:core_angel', 'constructionwand:core_destruction'], 'An angel core lets the wand place blocks in mid-air; a destruction core takes them away.', ['wand'], 'opt'),
-    ('gadget', 'Building Gadget', 'buildinggadgets2:gadget_building', 'Places walls, floors, stairs and grids of a block in one click.', None, 'opt'),
-    ('exchange', 'Exchanging Gadget', 'buildinggadgets2:gadget_exchanging', 'Swaps the blocks of a wall for others without taking it down.', ['gadget'], 'opt'),
-    ('copy', 'Copy-Paste Gadget', 'buildinggadgets2:gadget_copy_paste', 'Copies a build and pastes it somewhere else.', ['gadget'], 'opt'),
     ('collector', 'Item Collector', 'itemcollectors:basic_collector', 'Pulls dropped items around it into the inventory it sits on.', None, 'opt'),
 ])
 
-X = 'extrautilitiesreborn:'
-page('exu', '&eExtra Utilities', X + 'angel_block', 44, 'Small machines and odd blocks that solve one problem each',
-     '&e&lExtra Utilities', X + 'angel_block', [
-         'A block you can place in mid-air: the start of every sky base. Extra Utilities is a drawer of things like that.',
+GA, BB, CH, CW, BG, SUP = 'gtnh_arch:', 'betterblockz:', 'chipped:', 'constructionwand:', 'buildinggadgets2:', 'supplementaries:'
+page('building', '&6Master Builder', GA + 'sawbench', 43, 'Shapes, decorative blocks, variant workbenches and building tools',
+     '&6&lMaster Builder', 'check', [
+         'Nothing on this page is needed to progress. All of it is here to make a base worth looking at: shapes cut from any block, '
+         'thousands of decorative blocks, workbenches full of variants and tools that place a whole wall at once.',
      ], ['stone/begin'], [
-    ('feather', 'Golden Feather', X + 'golden_feather', 'The ingredient of the angel things.', None),
-    ('wing', 'Chicken Wing Ring', X + 'chicken_wing_ring', 'Slows your fall.', ['feather'], 'opt'),
-    ('drum', 'Iron Drum', X + 'iron_drum', 'A tank you can pick up with its contents.', None, 'opt'),
-    ('bedrock_drum', 'Bedrock Drum', X + 'bedrock_drum', 'A much bigger one.', ['drum'], 'opt'),
-    ('trash', 'Trash Cans', [X + 'fluid_trash_can', X + 'energy_trash_can'], 'Voids whatever is piped into it. Every overflow line wants one.', None, 'opt'),
-    ('compressed', 'Compressed Cobblestone', X + 'compressed_cobblestone*8', 'Nine cobblestone in one block, and it compresses again, eight times over.', None, 'opt'),
-    ('clock', 'Redstone Clock', X + 'redstone_clock', 'A pulse every second.', None, 'opt'),
-    ('spikes', 'Spikes', X + 'iron_spikes*8', 'Damage mobs that stand on them. Diamond spikes kill as a player would, so mobs drop everything.', None, 'opt'),
-    ('diamond_spikes', 'Diamond Spikes', X + 'diamond_spikes*4', 'Player kills without a player.', ['spikes'], 'opt'),
-    ('user', 'Mechanical User', X + 'mechanical_user', 'Right-clicks for you, with whatever you give it.', None, 'main'),
-    ('miner', 'Mechanical Miner', X + 'mechanical_miner', 'Breaks the block in front of it.', ['user'], 'opt'),
-    ('enchanted', 'Enchanted Ingot', X + 'enchanted_ingot*4', 'A magic metal: the material of the better machines here. Gold and lapis in an alloy smelter.', None),
-    ('evil', 'Evil Infused Iron', X + 'evil_infused_iron_ingot*4', 'A darker metal, for the darker tools: iron and a Drop of Evil in an alloy smelter.', ['evil_drop'], 'opt'),
-    ('demon', 'Demon Ingot', X + 'demon_ingot*4', 'The metal of the demonic tools: gold bathed in lava.', ['evil_drop'], 'opt'),
-    ('bedrockium', 'Bedrockium', X + 'bedrockium_ingot', 'Compressed cobblestone taken to its end.', ['compressed'], 'opt'),
-    ('ender_core', 'Ender Core', X + 'ender_core', 'The part the ender machines are built around.', None, 'main'),
-    ('quarry', 'Ender Quarry', [X + 'ender_quarry', X + 'ender_marker*4'], 'Mines a marked area and leaves the ground whole: it replaces what it takes with dirt.', ['ender_core'], 'main'),
-    ('quarry_up', 'Quarry Upgrades', [X + 'ender_quarry_upgrade_base', X + 'ender_quarry_speed_upgrade_i'], 'Speed, and the world hole upgrade that leaves no dirt behind.', ['quarry'], 'opt'),
-    ('pump', 'Ender-Thermic Pump', X + 'ender_thermic_pump', 'Pumps lava from the Nether and replaces it with stone, so nothing flows and nothing lags.', ['ender_core'], 'opt'),
-    ('bag', 'Golden Bag of Holding', X + 'golden_bag_of_holding', 'A double chest in your inventory.', None, 'opt'),
-    ('glass', 'Odd Glass', [X + 'dark_glass', X + 'ethereal_glass'], 'Dark glass blocks light; ethereal glass lets players through and stops mobs.', None, 'opt'),
-    ('evil_drop', 'Drop of Evil', X + 'drop_of_evil*4', 'Wither skeletons leave these behind. This pack also mixes one from soul sand, coal dust, blaze powder and lava.', ['enchanted'], 'main'),
-    ('sigil', 'Division Sigil', X + 'devision_sigil', ['Found in loot chests, and the Wither drops one. This pack also crafts one from four obsidian, four gold ingots and an Eye of Ender, or assembles four from a nether star at EV.', 'Each Unstable Ingot uses one up.'], ['enchanted'], 'main'),
-    ('unstable', 'Unstable Ingot', X + 'unstable_ingot', 'A sigil, an iron ingot and a diamond in a crafting grid.', ['sigil'], 'main'),
-    ('healing_axe', 'Healing Axe', X + 'healing_axe', ['An unstable ingot and obsidian in an IV assembler.', 'It feeds you while you hold it, and heals what it hits instead of hurting it: you never need to eat again.'], ['unstable', 'iv/start'], 'main'),
+    # ---- shapes
+    ('sawbench', '&6Sawbench', GA + 'sawbench', [
+        '&eGTNH ArchitectureCraft Shapes&r. Put a stack of any block in the sawbench, pick a shape and take it out: roofs, slopes, '
+        'curves, arches, windows, pillars and more, in the material you put in.'], None, 'main'),
+    ('arch_tools', 'Hammer and Chisel', [GA + 'hammer', GA + 'chisel'],
+     'The hammer turns a shape you have placed. Sneak and use the chisel on a Face Panel to take it off again.', ['sawbench'], 'quest'),
+    ('glow_brush', 'Glow Brush', GA + 'glowbrush',
+     'Brush a shape to turn the glow of its light pieces on or off, like the strips of a shape cut from a lamp block.', ['sawbench'], 'opt'),
+    ('face_panel', 'Face Panels', GA + 'cladding*16',
+     'On the sawbench\'s Other page: 16 panels from one block. Use a panel on a side of a flat shape to cover that side in another '
+     'material. A panel cut from a light block makes that side glow.', ['sawbench'], 'opt'),
+    # ---- decorative blocks
+    ('bbz_core', '&bBlockZ Core', BB + 'blockz_core*4',
+     '&eBetterBlockz&r: stone, cobblestone and smooth stone make a core, and a core with a vanilla block makes a BlockZ base: '
+     'iron, copper, quartz, clay, lapis, ice and many more.', None, 'main'),
+    ('bbz_cutter', 'Stonecutter Families', ['minecraft:stonecutter', BB + 'synthalloy_blockz_0*16'],
+     'Every BlockZ base goes in a stonecutter and comes out as its whole family: tiles, panels, pillars and trims. Synth Alloy is a '
+     'core, iron and quartz.', ['bbz_core'], 'quest'),
+    ('bbz_aurora', 'BlockZ Aurora', BB + 'aurora_blockz*8',
+     'A core, glass and white dye. Aurora is the start of the clean white families: Agon, Zoea and tinted glass.', ['bbz_core'], 'opt'),
+    ('cyberlight', 'Cyber Lights', BB + 'cyberlight_blockz_0*8',
+     'Light blocks in every colour, and a rainbow one. Shapes cut from them on the sawbench glow on their light pieces.',
+     ['bbz_core'], 'quest'),
+    ('chipped', '&aChipped Workbenches', [CH + 'mason_table', CH + 'carpenters_table'],
+     '&eChipped&r: put a block in and pick from dozens of looks for it. The mason table does stone, the carpenter\'s table wood.',
+     None, 'main'),
+    ('chipped_all', 'Every Workbench', [CH + 'botanist_workbench', CH + 'glassblower', CH + 'loom_table', CH + 'alchemy_bench',
+                                        CH + 'tinkering_table'],
+     'The botanist workbench for plants, the glassblower for glass, the loom table for wool and carpets; the alchemy bench and '
+     'tinkering table cover the rest.', ['chipped'], 'opt'),
+    ('quark', 'Quark Blocks', ['quark:oak_vertical_slab*4', 'quark:framed_glass*8'],
+     '&eQuark&r adds vertical slabs for nearly every block, framed glass, shingles and new kinds of stone.', None, 'opt'),
+    ('supp_decor', 'Signs, Planters and Flags', [SUP + 'sign_post_oak', SUP + 'planter', SUP + 'flag_white'],
+     '&eSupplementaries&r: sign posts that point the way, planters, flags, sconces and timber frames.', None, 'opt'),
+    ('suppsq', 'Plaques and Item Shelves', ['suppsquared:iron_plaque', SUP + 'item_shelf'],
+     '&eSupplementaries Squared&r adds plaques to write on, item shelves in more woods, and wattle and daub.', ['supp_decor'], 'opt'),
+    ('bwg_woods', 'New Woods', ['biomeswevegone:aspen_planks*16', 'biomeswevegone:redwood_planks*16'],
+     '&eOh The Biomes We\'ve Gone&r grows trees vanilla does not have, aspen, redwood, maple, mahogany and more, each with a full '
+     'set of wood blocks.', None, 'opt'),
+    ('gt_decor', 'GregTech Lamps and Concrete', ['gtceu:white_lamp*4', 'gtceu:light_concrete*16'],
+     'GregTech has lamps in 16 colours, with and without a border, and concrete and marble in bricks, tiles and polished forms.',
+     None, 'opt'),
+    ('catwalks', 'Catwalks', ['ags_catwalks:catwalk_floor_metal*8', 'ags_catwalks:railing_lane_metal*8'],
+     'Metal floors, stairs and railings for walkways around big machines.', None, 'opt'),
+    ('secret_rooms', 'Secret Rooms', ['secretroomsmod:camouflage_paste', 'secretroomsmod:one_way_glass'],
+     'Blocks that look like other blocks: camouflage paste hides doors and switches in a wall, one-way glass looks like stone from '
+     'outside. True vision goggles show what is fake.', None, 'opt'),
+    # ---- tools that place for you (the same assembler tiers as on the tier pages)
+    ('wand', '&eConstruction Wand', CW + 'stone_wand',
+     'Use it on a wall and it adds a row of the same block from your inventory. Better wands place more at once.', None, 'main'),
+    ('wand_better', 'Diamond and Infinity Wands', CW + 'diamond_wand',
+     'LV, in the assembler. The infinity wand, made with a nether star, never breaks.', ['wand', 'lv/start'], 'opt'),
+    ('wand_cores', 'Wand Cores', [CW + 'core_angel', CW + 'core_destruction', CW + 'core_exchange'],
+     'MV. A core changes what a wand does: angel places blocks in mid-air, destruction takes a wall away, exchange swaps blocks.',
+     ['wand_better', 'mv/start'], 'opt'),
+    ('gadget', 'Building and Exchanging Gadgets', [BG + 'gadget_building', BG + 'gadget_exchanging'],
+     'HV. The building gadget places walls, floors and stairs of a block in one click; the exchanging gadget swaps the blocks of '
+     'a wall for others.', ['wand', 'hv/start'], 'quest'),
+    ('destruction', 'Destruction Gadget', BG + 'gadget_destruction', 'HV. Clears a box of blocks in front of you.', ['gadget'], 'opt'),
+    ('copy', 'Copy-Paste and Templates', [BG + 'gadget_copy_paste', BG + 'template_manager'],
+     'EV. Copy a build and paste it somewhere else; the template manager keeps copies as templates to reuse and share.',
+     ['gadget', 'ev/start'], 'quest'),
+    ('forgematica', 'Schematics', 'check',
+     '&eForgematica&r (Litematica for Forge) shows a schematic as a see-through hologram to build from, block by block. Press &eM&r '
+     'for its menu.', None, 'tip'),
+    ('carry', 'Carry It', 'check',
+     '&eCarry On&r: sneak and use an empty hand on a chest or an animal to pick it up, contents and all.', None, 'tip'),
 ])
 
-page('logistics', '&9Moving Things', 'pipez:item_pipe', 45, 'Pipes, factory managers and computers',
-     '&9&lMoving Things', 'pipez:item_pipe*8', [
-         'GregTech pipes carry one thing each and care about pressure and heat. These do not.',
+X = 'extrautilitiesreborn:'; F = 'ironfurnaces:'; CY = 'cyclic:'
+page('exu', '&eUtilities', X + 'angel_block', 44, 'Extra Utilities, Cyclic and Iron Furnaces: small machines and odd blocks',
+     '&e&lUtilities', X + 'enchanted_ingot*4', [
+         'Extra Utilities Reborn is a drawer of small things: a block you can place in mid-air, spikes that kill like a player, drums that carry a lake, and a few tools made of a metal that does not want to exist.',
+         'In this pack its generators, quarry and block breakers are gone (GregTech does that work), and its metals are made in GregTech machines as well as the mod\'s own ways.',
+         'Further down: &eCyclic&r (its machines, cables, charms and farm blocks; its generators are gone, GregTech powers it) and &eIron Furnaces&r.',
+         'Start with its bright metal: the Enchanted Ingot, gold soaked in lapis. The mod makes it in its own Enchanter; here an MV alloy smelter makes it from a gold ingot and four lapis dust.',
+     ], ['mv/start'], [
+    # ---- the angel line
+    ('feather', 'Golden Feather', X + 'golden_feather', ['A feather dipped in gold in an HV assembler. Every flying thing on this page starts with it.'], ['hv/start'], 'quest'),
+    ('angel', 'Angel Block', X + 'angel_block*4', ['Place it anywhere, even in thin air. Break it and it goes straight back into your inventory.', 'The first block of every sky base, every bridge over the void and every scaffold you would rather not build. EV.'], ['feather', 'ev/start'], 'main', None, {'bag': 'ev'}),
+    ('wing', 'Chicken Wing Ring', X + 'chicken_wing_ring', 'A golden feather, an enchanted ingot and a redstone crystal: you move faster while you carry it. HV.', ['feather'], 'quest'),
+    ('wing2', 'Advanced Chicken Wing Ring', X + 'advanced_chicken_wing_ring', ['The ring again, with gold and evil infused iron. Faster still, and you take no fall damage.', 'It is also the heart of the Angel Ring, which lets you fly.'], ['wing', 'evil'], 'main'),
+    # ---- metals
+    ('evil_drop', 'Drop of Evil', X + 'drop_of_evil*4', ['One wither skeleton in ten drops one. In bulk, mix soul sand, coal dust, blaze powder and lava in an HV mixer.'], ['worlds/nether'], 'quest'),
+    ('evil', 'Evil Infused Iron', X + 'evil_infused_iron_ingot*4', ['The dark metal of this page. The mod\'s Enchanter wants eight iron and a nether star for one; an MV alloy smelter takes an iron ingot and a drop of evil.'], ['evil_drop'], 'quest'),
+    ('demon', 'Demon Ingot', X + 'demon_ingot*4', 'Gold bathed in lava in an HV chemical bath.', ['evil_drop'], 'opt'),
+    # ---- the unstable ingot
+    ('sigil', 'Division Sigil', X + 'devision_sigil', ['The Wither and the Ender Dragon drop one, and loot chests hold them. Obsidian, gold and an eye of ender craft another; four at a time come from a nether star in an EV assembler.', 'Each Unstable Ingot uses one up.'], None, 'main'),
+    ('unstable', 'Unstable Ingot', X + 'unstable_ingot', ['A sigil, an iron ingot and a diamond in a crafting grid.', 'It is the material of the tools below. In the original mod it explodes if you take too long; here it keeps.'], ['sigil'], 'main', None, {'bag': 'mv'}),
+    ('unstable_nugget', 'Unstable Nuggets', X + 'unstable_nugget*4', 'A cheaper way in: gold nugget, sigil and diamond in an MV assembler.', ['sigil'], 'opt'),
+    ('erosion', 'Erosion Shovel and Destruction Pickaxe', [X + 'erosion_shovel', X + 'destruction_pickaxe'], ['Two unstable tools for clearing ground, one for soil and sand, one for stone.', 'IV assembler, an unstable ingot and obsidian each.'], ['unstable', 'iv/start'], 'opt'),
+    ('etheric', 'Etheric Sword', X + 'etheric_sword', 'A sword that hits through armour. IV.', ['unstable', 'iv/start'], 'opt'),
+    ('healing_axe', 'Healing Axe', X + 'healing_axe', ['An unstable ingot and obsidian in an IV assembler.', 'It feeds you while you hold it, and heals what it hits instead of hurting it: you never need to eat again.'], ['unstable', 'iv/start'], 'main'),
+    ('reversing', 'Reversing Hoe', X + 'reversing_hoe', 'An unstable hoe that turns blocks back into what they were before. MV assembler.', ['unstable'], 'opt'),
+    ('shears', 'Precision Shears', X + 'precision_shears', 'Shears for taking blocks whole. An unstable ingot and an angel block in an IV assembler.', ['unstable', 'angel', 'iv/start'], 'opt'),
+    ('kikoku', 'Kikoku', X + 'kikoku', 'A sword built from an etheric sword, diamond spikes, netherite and four nether stars. The strongest blade Extra Utilities has.', ['etheric', 'diamond_spikes'], 'opt'),
+    # ---- spikes and mobs
+    ('spikes', 'Spikes', X + 'iron_spikes*8', ['Swords set in a block: mobs that walk on them take damage. Wood, stone, iron, gold and diamond, each harsher than the last.', 'The floor of a mob farm.'], None, 'quest'),
+    ('diamond_spikes', 'Diamond Spikes', X + 'diamond_spikes*4', 'They kill as a player would, so mobs drop everything they would drop for you, experience included. EV.', ['spikes', 'ev/start'], 'opt'),
+    # ---- fluids and trash
+    ('drum', 'Drums', [X + 'stone_drum', X + 'iron_drum'], ['A tank that keeps its fluid when you pick it up. Fill it at a lake, carry it home.', 'A stone drum holds 16 buckets, an iron one 256 and a reinforced one 4,096. EV assembler.'], ['ev/start'], 'quest'),
+    ('reinforced_drum', 'Reinforced Drum', X + 'reinforced_drum', 'An iron drum, a diamond and a pressure plate: 4,096 buckets in one block you can carry.', ['drum'], 'opt'),
+    ('trash', 'Trash Cans', [X + 'trash_can', X + 'fluid_trash_can', X + 'energy_trash_can'], ['Voids whatever is piped or pushed into it: items, fluids or energy.', 'Every overflow line wants one at the end: a full output that has nowhere to go stops the machine behind it. HV.'], ['hv/start'], 'quest', None, {'bag': 'hv'}),
+    # ---- small helpers
+    ('clock', 'Redstone Clock', X + 'redstone_clock', 'A redstone clock in one block. MV.', None, 'opt'),
+    ('sorting', 'Sorting Machine', X + 'sorting_machine', 'Sorts the items it is given by their tags. MV assembler: cobblestone, a chest and a redstone crystal.', None, 'opt'),
+    ('chandelier', 'Chandelier', X + 'chandelier', 'Gold, a diamond and three torches: a light for a big hall.', None, 'opt'),
+    ('enchanter', 'Enchanter', X + 'enchanter', ['The mod\'s own machine for its metals: enchanted ingots, evil infused iron, magical wood. Its tooltip on each item says what it takes.', 'It needs a Machine Block (HV) and is made in an EV assembler.'], ['ev/start'], 'opt'),
+    # ---- glass
+    ('glass', 'Odd Glass', [X + 'dark_glass', X + 'ethereal_glass'], ['Dark glass lets no light through. Ethereal glass is solid to mobs and lets players walk through it.', 'Eight glass round black dye or moon stone.'], None, 'quest'),
+    ('ineffable', 'Ineffable Glass', X + 'ineffable_glass*4', 'Four ethereal glass make four of these: more of the ethereal kind, for builders.', ['glass'], 'opt'),
+    ('bag', 'Golden Bag of Holding', X + 'golden_bag_of_holding', 'A double chest in your inventory. EV.', ['ev/start'], 'opt'),
+    # ---- Iron Furnaces (copper, iron and gold by hand; the rest gated)
+    ('furnace', 'Iron Furnaces', [F + 'copper_furnace', F + 'iron_furnace'], ['&eIron Furnaces&r: faster furnaces, each tier crafted around the one before. Copper, iron and gold are crafted by hand, so they help from the Steam Age on.', 'A furnace still beats a GregTech machine for food and the odd smelt.'], ['steam/boiler'], 'main', None, {'items': ['minecraft:coal*16']}),
+    ('furnace2', 'Gold and Diamond Furnaces', [F + 'gold_furnace', F + 'diamond_furnace'], 'Faster again. Diamond and emerald need an LV assembler.', ['furnace'], 'opt'),
+    ('furnace_aug', 'Augments', [F + 'augment_speed', F + 'augment_blasting'], ['An augment goes in a furnace\'s side slot: speed, fuel efficiency, blasting, smoking or factory (several items at once).', 'The generator augment is not in this pack.'], ['furnace'], 'opt'),
+    ('furnace3', 'Crystal, Obsidian and Netherite', [F + 'crystal_furnace', F + 'netherite_furnace'], 'The MV furnaces.', ['furnace2', 'mv/start'], 'opt'),
+    ('rainbow', 'Rainbow Furnace', F + 'million_furnace', 'HV: a netherite furnace in a ring of coloured glass becomes the rainbow core, and the core and its plating the fastest furnace of all.', ['furnace3', 'hv/start'], 'opt'),
+    # ---- Cyclic (MV; machines HV; generators removed)
+    ('cyclic', 'Cyclic Cables', [CY + 'item_pipe*8', CY + 'fluid_pipe*8', CY + 'cable_wrench'], ['&eCyclic&r is a box of everyday machines. Its cables are MV: item, fluid and energy.', 'Right-click a cable with the wrench to make it pull (extraction, with a filter screen); sneak-click to block it.'], None, 'main', None, {'bag': 'mv'}),
+    ('cy_energy', 'Energy Cable and Battery', [CY + 'energy_pipe*8', CY + 'battery'], 'Cyclic machines run on Forge Energy. Its generators are not in this pack: feed them from GregTech power.', ['cyclic'], 'quest'),
+    ('cy_bag', 'Storage Bag', CY + 'storage_bag', 'A bag you open in your hand. It can pick items up, refill your hotbar and deposit into chests.', ['cyclic'], 'opt'),
+    ('cy_gloves', 'Climbing Gloves and Flippers', [CY + 'glove_climb', CY + 'flippers'], 'Climb any wall as if it were a ladder; swim faster. Both fit an accessory slot.', ['cyclic'], 'opt'),
+    ('cy_farm', 'Sprinkler and Rich Soil', [CY + 'sprinkler', CY + 'soil'], ['A sprinkler with water inside makes nearby crops grow faster. Rich soil keeps farmland around it wet without any water.', 'Terra preta under farmland does the sprinkler\'s job without the particles.'], ['cyclic'], 'opt'),
+    ('cy_tank', 'Tank and Cask', [CY + 'tank', CY + 'cask'], 'The tank holds 64 buckets of one fluid, the cask less. Buckets, cells and pipes all work on them.', ['cyclic'], 'opt'),
+    ('cy_machines', 'Melter and Solidifier', [CY + 'melter', CY + 'solidifier'], 'Cyclic\'s own recipe machines: one melts items into fluids, the other sets fluids into items. A few of its items are only made here.', ['cy_energy'], 'opt'),
+    ('cy_crafter', 'Crafting Machine', CY + 'crafter', ['HV. Set a 3x3 recipe and it crafts as many as its inputs allow, with pipes or conduits feeding it.', 'For crafting-table recipes you want made without AE2.'], ['cy_energy', 'hv/start'], 'main', None, {'bag': 'hv'}),
+    ('cy_farmers', 'Harvester and Forester', [CY + 'harvester', CY + 'forester'], 'HV. The harvester breaks and replants ripe crops in front of it; the forester plants saplings and fells the trees.', ['cy_crafter'], 'opt'),
+    ('cy_user', 'Item User and Block Placer', [CY + 'user', CY + 'placer'], 'HV. One right-clicks the block in front of it with any item you give it; the other places blocks from its inventory.', ['cy_crafter'], 'opt'),
+    ('cy_collector', 'Item and Fluid Collectors', [CY + 'collector', CY + 'collector_fluid'], 'HV. Pick up dropped items around them, or draw fluid from the area in front.', ['cy_crafter'], 'opt'),
+    ('cy_anvil', 'Powered Anvil and Disenchanter', [CY + 'anvil', CY + 'disenchanter'], 'HV. The powered anvil repairs gear with energy. The disenchanter moves enchantments onto books, one at a time.', ['cy_crafter'], 'opt'),
+    ('cy_xp', 'Experience Pylon', CY + 'experience_pylon', 'HV. Collects experience orbs around it, and from players who crouch on it, as fluid.', ['cy_crafter'], 'opt'),
+    ('cy_wireless', 'Wireless Redstone', [CY + 'wireless_transmitter', CY + 'wireless_receiver'], 'HV. A redstone signal from one point to another, no wire between.', ['cy_crafter'], 'opt'),
+    ('cy_charms', 'Charms', [CY + 'charm_void', CY + 'charm_fire'], ['HV. Charms work from your inventory or an accessory slot: the void charm saves you from falling out of the world, the fire charm guards against fire and lava, and others stop fall damage, drowning, poison or wither.'], ['cyclic', 'hv/start'], 'quest'),
+    ('cy_talisman', 'Charm Talisman', CY + 'charm_ultimate', 'EV. Four charms in one: poison, wither, fire, lava and void protection.', ['cy_charms', 'ev/start'], 'opt'),
+    ('cy_heart', 'Heart Container', CY + 'heart', ['An extra heart for good. In this pack an empty heart container is filled in a GregTech machine (HV).'], ['cyclic', 'hv/start'], 'quest'),
+    ('cy_net', 'Monster Ball', CY + 'magic_net', 'Throw it at a creature to catch it; right-click a block to let it out again.', ['cyclic'], 'opt'),
+], start_extra={'items': ['gtceu:lapis_dust*16']})
+
+E = 'enderio:'; AP = 'advancedperipherals:'; CC = 'computercraft:'
+page('logistics', '&9Moving Things', E + 'item_conduit', 45, 'Ender IO conduits, factory managers and computers',
+     '&9&lMoving Things', E + 'conduit_binder_composite*8', [
+         'GregTech pipes carry one thing each, and care about pressure, heat and what flows through them. For moving things around a base there is a lighter way: &eEnder IO&r conduits. Different kinds share one block, so an item line, a fluid line and a redstone line can run side by side through a single wall.',
+         'Every conduit starts with conduit binder. Craft the composite from gravel, sand and clay, then smelt it.',
+         '>Further on: &eSuper Factory Manager&r, which runs a whole factory from one block and a short program, and &eCC: Tweaked&r computers.',
      ], ['steam/boiler'], [
-    ('fluid_pipe', 'Fluid and Energy Pipes', ['pipez:fluid_pipe*8', 'pipez:energy_pipe*8'], 'Pipez: a pipe pulls from a side you set with the wrench and delivers to everything else it touches.', None),
-    ('universal', 'Universal Pipe', 'pipez:universal_pipe*8', 'Items, fluids, gas and energy in one pipe.', ['fluid_pipe'], 'opt'),
-    ('pipe_wrench', 'Pipe Wrench', 'pipez:wrench', 'Sneak-click a pipe end to make it extract.', None),
-    ('upgrades', 'Pipe Upgrades', ['pipez:basic_upgrade', 'pipez:improved_upgrade'], 'Speed, and from the improved upgrade on, filters and redstone control.', ['pipe_wrench'], 'opt'),
-    ('manager', 'Factory Manager', ['sfm:manager', 'sfm:cable*8', 'sfm:disk'], ['Super Factory Manager: one block, a few cables and a program on a disk that moves items, fluids and energy between everything the cables touch.', 'The program is text: INPUT FROM a, OUTPUT TO b, EVERY 20 TICKS.'], None, 'main'),
-    ('labelgun', 'Label Gun', 'sfm:labelgun', 'Names the inventories your program talks about.', ['manager']),
-    ('network_tool', 'Network Tool', 'sfm:network_tool', 'Shows what a manager is connected to.', ['manager'], 'opt'),
-    ('computer', 'Computer', 'computercraft:computer_normal', 'CC: Tweaked: a computer you program in Lua. With a modem it reads and moves the contents of anything next to it.', None, 'main'),
-    ('turtle', 'Turtle', 'computercraft:turtle_normal', 'A computer that moves, digs and places.', ['computer'], 'opt'),
-    ('modem', 'Wired Modem', 'computercraft:wired_modem*2', 'Connects computers to each other and to inventories.', ['computer'], 'opt'),
-    ('monitor', 'Monitor', 'computercraft:monitor_normal*4', 'A screen, as large as you build it.', ['computer'], 'opt'),
-    ('adv_computer', 'Advanced Computer', 'computercraft:computer_advanced', 'Colour and mouse clicks.', ['computer'], 'opt'),
-])
+    # ---- Ender IO: the first conduits (Steam Age)
+    ('binder', 'Conduit Binder', E + 'conduit_binder*16', ['Smelt the composite in any furnace. Every conduit is three binder above, three below, and the conduit\'s own material in the middle row.', 'Make a stack: you will use a lot of it.'], None, 'quest', None, {'items': [E + 'conduit_binder_composite*16']}),
+    ('grains', 'Grains of Infinity', E + 'grains_of_infinity*4', ['Set fire to bedrock in the Overworld. When the fire goes out it leaves a pinch of grains of infinity half the time.', 'A flint and steel at the bottom of the world and a little patience.'], None, 'quest', None, {'items': ['minecraft:flint_and_steel']}),
+    ('primitive', 'Primitive Alloy Smelter', E + 'primitive_alloy_smelter', ['Three furnaces, deepslate and grains of infinity. It burns fuel like a furnace and makes Ender IO\'s alloys with no power at all, one at a time.', 'The powered Alloy Smelter comes at MV. Until then this one makes every alloy on this page.'], ['grains'], 'main', None, {'bag': 'steam'}),
+    ('pulsating', 'Pulsating Alloy', E + 'pulsating_alloy_ingot*2', 'An iron ingot and an ender pearl in the alloy smelter. Break the ingots into nuggets: the item conduit takes nuggets, not ingots.', ['primitive'], 'quest', None, {'items': ['minecraft:ender_pearl*4']}),
+    ('item_conduit', 'Item Conduits', E + 'item_conduit*16', [
+        'Six binder and three pulsating alloy nuggets make eight. Conduits join up as you place them, and every side that touches a block gets its own settings.',
+        'Right-click a connection to set it: extract pulls items out of that block, insert puts them in. Give a line its own channel colour and two lines can share the same conduits without mixing.',
+        '>An extracting side moves a few items at a time. The speed upgrades below make it faster.',
+     ], ['binder', 'pulsating'], 'main', None, {'bag': 'steam'}),
+    ('filters', 'Item Filters', [E + 'basic_item_filter', E + 'advanced_item_filter'], ['A filter goes in a connection\'s filter slot and decides which items pass. The basic one is paper around a hopper.', 'The advanced one (LV assembler) holds more items and has more ways to match.'], ['item_conduit'], 'opt'),
+    ('upgrades', 'Extraction Speed Upgrades', [E + 'extraction_speed_upgrade_1', E + 'extraction_speed_upgrade_2'], 'Each tier moves more items per operation from an extracting side. Tier 1 is LV, Tier 2 MV, Tier 3 HV and Tier 4 EV, all in the assembler.', ['item_conduit', 'lv/start'], 'opt'),
+    ('probe', 'Conduit Probe', E + 'conduit_probe', 'Two modes: probe shows what a conduit is doing, copy/paste copies one connection\'s settings onto others. Set up one furnace line, then paste it onto the rest.', ['item_conduit'], 'opt'),
+    ('clear_glass', 'Clear Glass', E + 'clear_glass*8', 'Plain glass run through the alloy smelter. It is the middle row of the fluid conduit, and a clean glass for building.', ['primitive'], 'quest'),
+    ('fluid_conduit', 'Fluid Conduits', E + 'fluid_conduit*16', ['Binder and clear glass. A plain fluid conduit locks to the first fluid it carries (its menu can reset it), so give each fluid its own line.', 'For a boiler or an early steam line it is lighter than bronze pipe. For big flows GregTech pipes still win.'], ['binder', 'clear_glass'], 'main', None, {'bag': 'steam'}),
+    ('pressurized', 'Pressurized Fluid Conduit', E + 'pressurized_fluid_conduit*8', 'Several times the flow of the plain conduit. MV assembler.', ['fluid_conduit', 'mv/start'], 'opt'),
+    ('ender_fluid', 'Ender Fluid Conduit', E + 'ender_fluid_conduit*8', 'The fastest fluid conduit, and the one that keeps different fluids apart on their own channels. HV assembler.', ['pressurized', 'hv/start'], 'opt'),
+    # ---- silicon and the LV conduits
+    ('silicon', 'Silicon', 'gtceu:silicon_dust*8', ['Copper alloy and redstone alloy both need silicon. Ender IO grinds it from sand in its SAG Mill, an MV machine here, but in this pack GregTech\'s silicon dust counts too.', 'At LV it comes as a byproduct: centrifuge purified asbestos or fuller\'s earth dust.'], ['primitive', 'lv/start'], 'quest'),
+    ('alloys', 'Copper Alloy and Redstone Alloy', [E + 'copper_alloy_ingot*4', E + 'redstone_alloy_ingot*4'], 'Copper with silicon, and redstone with silicon, in the alloy smelter. Copper alloy goes on into conductive alloy and the Yeta Wrench; redstone alloy makes redstone conduits.', ['silicon'], 'quest'),
+    ('wrench', 'Yeta Wrench', E + 'yeta_wrench', 'Copper alloy and a stone compound gear. It turns Ender IO machines, and takes conduits and machines down when you sneak.', ['alloys'], 'quest'),
+    ('redstone_conduit', 'Redstone Conduits', E + 'redstone_conduit*16', ['Binder and redstone alloy. A signal that goes in at one end comes out wherever the conduit runs, on sixteen colour channels, in the same block as your items.', 'One lever for a whole row of machines.'], ['alloys', 'binder'], 'quest'),
+    ('conductive', 'Conductive Alloy', E + 'conductive_alloy_ingot*4', 'Copper alloy, iron and redstone in the alloy smelter.', ['alloys'], 'quest'),
+    ('energy_conduit', 'Energy Conduits', E + 'energy_conduit*16', ['Binder and conductive alloy, in an LV assembler. It carries Forge Energy: power for Ender IO machines and other mods\' blocks.', 'GregTech machines still want GregTech cables.'], ['conductive', 'lv/start'], 'quest', None, {'bag': 'lv'}),
+    ('me_conduit', 'ME Conduit', E + 'me_conduit*3', 'Binder and AE2 covered cable: an ME network line that fits inside a conduit block with everything else.', ['item_conduit', 'ae2/start'], 'opt'),
+    # ---- Ender IO machines (MV)
+    ('capacitor', 'Basic Capacitor', E + 'basic_capacitor*2', ['Every Ender IO machine has a capacitor slot. A better capacitor makes the machine faster and lets it hold more energy.', 'The basic one is LV, the Double Layer MV, the Octadic HV.'], ['lv/start'], 'quest'),
+    ('chassis', 'Void Chassis', E + 'void_chassis', 'The frame every Ender IO machine is built on. MV assembler.', ['primitive', 'mv/start'], 'quest'),
+    ('alloy_smelter', 'Alloy Smelter', E + 'alloy_smelter', ['The powered alloy smelter: much faster than the primitive one, and it never needs fuel.', 'Feed it with an energy conduit, or straight from GregTech power.'], ['chassis', 'capacitor'], 'main', None, {'bag': 'mv'}),
+    ('sag_mill', 'SAG Mill', E + 'sag_mill', 'Ender IO\'s grinder. It makes silicon from sand and clay, and gives more with grinding balls in its slot.', ['chassis', 'capacitor'], 'opt'),
+    ('capacitors2', 'Better Capacitors', [E + 'double_layer_capacitor', E + 'octadic_capacitor'], 'Swap the capacitor in a machine for one of these and it runs faster. Double Layer at MV, Octadic at HV.', ['capacitor', 'hv/start'], 'opt'),
+    ('capacitor_bank', 'Capacitor Bank', E + 'basic_capacitor_bank', 'Stores Forge Energy. Banks placed next to each other join into one big bank.', ['capacitor'], 'opt'),
+    ('vacuum', 'Vacuum Chest', E + 'vacuum_chest', 'Pulls dropped items around it into itself. A filter decides which.', ['chassis'], 'opt'),
+    # ---- Super Factory Manager (LV)
+    ('manager', 'Factory Manager', ['sfm:manager', 'sfm:cable*16', 'sfm:disk'], [
+        '&eSuper Factory Manager&r: one block, cables to everything it should reach, and a program on a disk. The program moves items, fluids and energy between any inventories the cables touch, on a timer you choose.',
+        'The program is a few lines of text, typed in the manager:',
+        '&7EVERY 20 TICKS DO',
+        '&7  INPUT FROM furnaces',
+        '&7  OUTPUT TO chest',
+        '&7END',
+        '>"furnaces" and "chest" are labels you put on blocks with the Label Gun.',
+     ], ['start', 'lv/start'], 'main', None, {'bag': 'lv'}),
+    ('labelgun', 'Label Gun', 'sfm:labelgun', 'Type a label in the gun, then click blocks to tag them. Every block with one label counts as one group, so twenty furnaces are "furnaces" and one line of the program feeds them all.', ['manager']),
+    ('network_tool', 'Network Tool', 'sfm:network_tool', 'Shows what a manager\'s cables reach, and the labels on what they touch.', ['manager'], 'opt'),
+    ('fancy', 'Fancy and Tough Cable', ['sfm:fancy_cable*8', 'sfm:tough_cable*8'], 'Fancy cable is the same cable drawn with its connections. Tough cable is cable set in obsidian, in an MV assembler.', ['manager'], 'opt'),
+    # ---- CC: Tweaked
+    ('computer', 'Computer', CC + 'computer_normal', [
+        '&eCC: Tweaked&r: a computer you program in Lua. Type "help" to start, "edit name" to write a program and "name" to run it.',
+        'With modems it reaches the inventories around it and moves their contents: a sorting system, a stock screen, an alarm when a tank runs low.',
+     ], None, 'main', None, {'items': ['minecraft:redstone*16']}),
+    ('disk', 'Disk Drive', [CC + 'disk_drive', CC + 'disk'], 'Floppy disks carry programs from one computer to another. A program named "startup" on a disk runs when the computer boots.', ['computer']),
+    ('modem', 'Wired Modems', [CC + 'wired_modem_full*2', CC + 'cable*16'], ['Put a full-block modem against an inventory, run networking cable back to the computer and right-click the modem to connect it.', 'The inventory then shows up as a peripheral: the computer can list it and move items in and out.'], ['computer']),
+    ('monitor', 'Monitor', CC + 'monitor_normal*4', 'Monitors placed together become one big screen. Advanced monitors show colour and take clicks.', ['computer'], 'opt'),
+    ('adv_computer', 'Advanced Computer', CC + 'computer_advanced', 'Colour, and mouse clicks on its screen.', ['computer'], 'opt'),
+    ('turtle', 'Turtle', CC + 'turtle_normal', 'A computer that moves, digs, places and fights. Craft it with a tool to give it that tool: a diamond pickaxe makes a mining turtle.', ['computer'], 'opt'),
+    ('wireless', 'Wireless Modems', [CC + 'wireless_modem_normal', CC + 'wireless_modem_advanced'], 'Computers talk to each other through the air. The ordinary one has a range; the Ender Modem reaches everywhere, across dimensions.', ['computer'], 'opt'),
+    ('pocket', 'Pocket Computer', CC + 'pocket_computer_normal', 'A computer in your inventory. With a wireless modem it talks to the computers at home.', ['wireless'], 'opt'),
+    # ---- Advanced Peripherals and Tom's Peripherals
+    ('casing', 'Peripheral Casing', AP + 'peripheral_casing', '&eAdvanced Peripherals&r: iron, bars and a block of redstone. Every block of that mod is built on it, and each one gives a computer something new to read or do.', ['computer']),
+    ('inv_manager', 'Inventory Manager', AP + 'inventory_manager', 'Reads and changes a player\'s inventory. Put a Memory Card bound to you inside it.', ['casing'], 'opt'),
+    ('me_bridge', 'ME Bridge', AP + 'me_bridge', 'Lets a computer read your ME network: list items, export them and start crafting jobs.', ['casing', 'ae2/start'], 'opt'),
+    ('detectors', 'Energy and Player Detectors', [AP + 'energy_detector', AP + 'player_detector'], 'One measures the energy flowing through it; the other tells a computer who is nearby.', ['casing'], 'opt'),
+    ('chat_box', 'Chat Box', AP + 'chat_box', 'Sends chat messages from a program and reads what players type.', ['casing'], 'opt'),
+    ('geo_scanner', 'Geo Scanner', AP + 'geo_scanner', 'Lists the blocks around it, ores included.', ['casing'], 'opt'),
+    ('gpu', 'GPU and Monitors', ['toms_peripherals:gpu', 'toms_peripherals:monitor*4'], '&eTom\'s Peripherals&r: a graphics card that draws pictures and text at full resolution on its own monitors.', ['computer'], 'opt'),
+    ('keyboard', 'Keyboard', 'toms_peripherals:keyboard', 'Type into a connected computer while you look at its screen.', ['gpu'], 'opt'),
+], start_extra={'pick': 'pick_steam'})
 
 
 B = 'gtapexadditions:'
@@ -271,3 +462,16 @@ page('bottledchaos', '&dBottled Chaos', B + 'bottled_chaos', 47, 'Whole producti
     ('chaos', '&d&lBottled Chaos', B + 'bottled_chaos', ['The full machine: up to 15 groups, 48 module slots and four capacity regions.', 'Its core (an Energy Sustainment Matrix and a Stabilisation Field Generator of one tier, UHV to OpV) sets the recipe tier; the shaft glass must match it.'], ['prototype', 'uhv/start'], 'hub', BCG),
     ('core2', 'Better Cores', [B + 'energy_sustainment_matrix_uev', B + 'bc_stabilisation_field_generator_uev'], 'Each core tier raises the machine one voltage tier. The OpV core runs every recipe.', ['chaos', 'uev/start'], 'main', BCG),
 ])
+
+
+# ---- Avaritia Integration on the Avaritia page (2026-12-10, V: add-ons missing from the quests)
+_AV = next(p for p in PAGES if p.key == 'avaritia')
+_AV.q('armok', '&4Blood Orb of Armok', ['avaritia_integration:blood_orb_of_armok'], [
+    '&eAvaritia Integration&r ties Avaritia to the other mods. Its blood orb takes two Archmage\'s Blood Orbs, infinity and catalysts in the Extreme Crafting Table, and holds more Life Essence than any other.',
+], ['avaritia/infinity', 'blood/orb5'], kind='opt')
+_AV.q('asgard', 'Asgard Dandelion', ['avaritia_integration:asgard_dandelion'], [
+    'A Botania flower made of infinity in the Extreme Crafting Table: the last word in mana.',
+], ['avaritia/infinity', 'magic/start'], kind='opt')
+_AV.q('infinity_cell', 'Infinity ME Storage Cell', ['avaritia_integration:infinity_me_storage_cell'], [
+    'Its component comes from the Extreme Crafting Table; the cell itself is the component in AE2\'s item and fluid housings.',
+], ['avaritia/infinity', 'ae2/start'], kind='opt')

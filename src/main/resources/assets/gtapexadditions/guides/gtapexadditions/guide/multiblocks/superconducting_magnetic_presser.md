@@ -58,7 +58,7 @@ From the controller's tooltip:
 | Block | Count |
 |---|---|
 | **Advanced Iridium Plated Machine Casing** | 1261 |
-| <ItemLink id="gtna:radiant_naquadah_alloy_casing" /> | 376 |
+| <ItemLink id="gtapexadditions:radiant_naquadah_alloy_casing" /> | 376 |
 | **Shielded Accelerator Casing** | 175 |
 | <ItemLink id="gtapexadditions:borosilicate_glass" /> | 140 |
 | <ItemLink id="gtna:neutronium_stable_casing" /> | 115 |
@@ -66,7 +66,7 @@ From the controller's tooltip:
 | <ItemLink id="gtna:dimension_injection_casing" /> | 96 |
 | <ItemLink id="gtceu:superconducting_coil" /> | 96 |
 | <ItemLink id="gtceu:neutronium_frame" /> | 74 |
-| <ItemLink id="gtna:molecular_casing" /> | 44 |
+| <ItemLink id="gtapexadditions:molecular_casing" /> | 44 |
 | **Active Neutronium Casing** | 44 |
 | **Electrode Casing** | 28 |
 | <ItemLink id="gtna:containment_field_generator" /> | 26 |

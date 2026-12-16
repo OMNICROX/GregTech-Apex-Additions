@@ -104,10 +104,12 @@ public class ExothermicHearthMachine extends CoilWorkableElectricMultiblockMachi
 
     public static ModifierFunction recipeModifier(@NotNull MetaMachine machine, @NotNull GTRecipe recipe) {
         if (!(machine instanceof ExothermicHearthMachine h)) return ModifierFunction.NULL;
-        int parallels = ParallelLogic.getParallelAmount(machine, recipe, h.maxParallel());
+        int cap = com.omnicrox.gtaa.common.machine.multiblock.PowerCap.of(machine, recipe, h.maxParallel(), 1);
+        if (cap <= 0) return ModifierFunction.NULL;
+        int parallels = ParallelLogic.getParallelAmount(machine, recipe, cap);
         if (parallels <= 0) return ModifierFunction.NULL;
         ModifierFunction par = parallels == 1 ? ModifierFunction.IDENTITY : ModifierFunction.builder()
-                .modifyAllContents(ContentModifier.multiplier(parallels)).parallels(parallels).build();
+                .modifyAllContents(ContentModifier.multiplier(parallels)).eutMultiplier(parallels).parallels(parallels).build();
         GTRecipe scaled = par.apply(recipe);
         if (scaled == null) return ModifierFunction.NULL;
         return par.andThen(GTRecipeModifiers.ebfOverclock(machine, scaled));

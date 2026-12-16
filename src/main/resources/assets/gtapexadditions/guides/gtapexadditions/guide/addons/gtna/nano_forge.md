@@ -46,7 +46,7 @@ item_ids:
 
 | Block | Count |
 |---|---|
-| <ItemLink id="gtna:radiant_naquadah_alloy_casing" /> | 522 |
+| <ItemLink id="gtapexadditions:radiant_naquadah_alloy_casing" /> | 522 |
 | <ItemLink id="gtna:stellar_alloy_frame" /> | 170 |
 
 Hatches in the preview (examples: any tier that fits the spot works; the hatch button in the 3D view shows where they can go): <ItemLink id="gtmthings:ulv_huge_item_export_bus" /> x1, <ItemLink id="gtceu:ulv_input_hatch" /> x1, <ItemLink id="gtceu:ulv_input_bus" /> x1, <ItemLink id="gtceu:cleaning_maintenance_hatch" /> x1, <ItemLink id="gtceu:ulv_energy_input_hatch" /> x1
@@ -55,7 +55,7 @@ Hatches in the preview (examples: any tier that fits the spot works; the hatch b
 
 | Block | Count |
 |---|---|
-| <ItemLink id="gtna:radiant_naquadah_alloy_casing" /> | 228 |
+| <ItemLink id="gtapexadditions:radiant_naquadah_alloy_casing" /> | 228 |
 | <ItemLink id="gtna:stellar_alloy_frame" /> | 84 |
 | <ItemLink id="gtceu:assembly_line_unit" /> | 16 |
 

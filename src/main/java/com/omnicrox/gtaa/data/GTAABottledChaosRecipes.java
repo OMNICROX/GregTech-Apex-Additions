@@ -119,11 +119,15 @@ public final class GTAABottledChaosRecipes {
             ASSEMBLER_RECIPES.recipeBuilder(id("energy_sustainment_matrix_" + i))
                     .inputItems(frameGt, frame).inputItems(plateDense, frame, 2 + 2 * i)
                     .inputItems(of(FIELD[t], 2)).inputItems(of(EMITTER[t], 2)).inputItems(CIRCUITS[t], 4)
+                    // own circuit numbers: without them GTCEu's lookup took these for the Time Acceleration / Stabilisation
+                    // Field Generators (same frame, plates, field generators, emitters or sensors; circuits 1-3) and dropped those
+                    .circuitMeta(10)
                     .outputItems(GTAABlocks.ENERGY_SUSTAINMENT_MATRIX[i].asStack())
                     .duration(800).EUt(VA[t]).save(provider);
             ASSEMBLER_RECIPES.recipeBuilder(id("stabilisation_field_generator_" + i))
                     .inputItems(frameGt, frame).inputItems(plateDense, frame, 2 + 2 * i)
                     .inputItems(of(FIELD[t], 4)).inputItems(of(SENSOR[t], 2)).inputItems(CIRCUITS[t], 2)
+                    .circuitMeta(11)
                     .outputItems(GTAABlocks.BC_STABILISATION_FIELD_GENERATOR[i].asStack())
                     .duration(800).EUt(VA[t]).save(provider);
         }

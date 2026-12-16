@@ -47,7 +47,9 @@ public class GTAAAddon implements IGTAddon {
     }
 
     @Override
-    public void addRecipes(Consumer<FinishedRecipe> provider) {
+    public void addRecipes(Consumer<FinishedRecipe> unfiltered) {
+        // recipes that make a multiblock turned off in config/gtapexadditions-machines.toml are dropped
+        Consumer<FinishedRecipe> provider = com.omnicrox.gtaa.config.MachineToggles.filter(unfiltered);
         GTAARecipes.init(provider);
         com.omnicrox.gtaa.data.GTAAArmorRecipes.add(provider);
     }

@@ -25,6 +25,7 @@ import java.util.Optional;
  * Like BlockRenderer6343 it reads the mouse buttons itself every frame, because NEI Rewrite never passes mouse input
  * to JEI categories; scrolling comes in through {@link PreviewInput}.
  */
+@net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid = com.omnicrox.gtaa.GTAA.MOD_ID, value = net.minecraftforge.api.distmarker.Dist.CLIENT)
 public final class PreviewPanel {
 
     public static final int W = 170, H = 216;
@@ -204,7 +205,62 @@ public final class PreviewPanel {
         else if (p.pages() > 1 && in(mx, my, btnX(3), btnY(3), BTN_W, BTN_H))
             tip = List.of(Component.literal("Shape " + (p.page + 1) + " of " + p.pages() + " (sizes / variants of this multi)"),
                     Component.literal("< previous, > next").withStyle(ChatFormatting.GRAY));
-        if (tip != null && !tip.isEmpty()) g.renderTooltip(font, tip, Optional.empty(), imx, imy);
+        // drawn after the whole screen (ScreenEvent.Render.Post below): NEI 1.4.0 draws recipe pages in a way that
+        // hides a tooltip drawn from inside the page, and after the screen it is on top in JEI and NEI alike
+        pendingTip = tip != null && !tip.isEmpty() ? tip : null;
+        // NEI Rewrite cancels every other tooltip (RenderTooltipEvent.Pre) while its recipe window is open, so inside its
+        // window the tooltip goes through NEI's own request, which NEI draws last in the frame
+        if (pendingTip != null && neiTooltip(pendingTip)) pendingTip = null;
+        pendingX = (int) Math.floor(gx);
+        pendingY = (int) Math.floor(gy);
+        pendingFrame = FRAME[0];
+    }
+
+    private static List<Component> pendingTip;
+    private static java.lang.reflect.Method neiPlain;
+    private static boolean neiLooked;
+
+    /** NEI Rewrite's ItemTooltip.requestPlain(List): true when NEI took the tooltip (its recipe window is open). */
+    private static boolean neiTooltip(List<Component> lines) {
+        if (!neiLooked) {
+            neiLooked = true;
+            try {
+                neiPlain = Class.forName("codechicken.nei.client.ItemTooltip").getDeclaredMethod("requestPlain", List.class);
+                neiPlain.setAccessible(true);
+            } catch (Throwable t) {
+                neiPlain = null;
+            }
+        }
+        if (neiPlain == null) return false;
+        try {
+            Class<?> pr = Class.forName("codechicken.nei.client.ClientHooks");
+            if (!(Boolean) pr.getMethod("suppressVanillaTooltip").invoke(null)) return false;
+            neiPlain.invoke(null, new ArrayList<>(lines));
+            return true;
+        } catch (Throwable t) {
+            neiPlain = null;
+            return false;
+        }
+    }
+    private static int pendingX, pendingY;
+    private static long pendingFrame = -1;
+    /** counts finished screen frames, so a tooltip from a page that is no longer drawn is never shown */
+    private static final long[] FRAME = {0};
+
+    // LOWEST: NEI Rewrite 1.4.0 draws its recipe window in its own ScreenEvent.Render.Post listener, so at normal
+    // priority this could run first and the window painted over the tooltip. The depth buffer is cleared first because
+    // NEI draws its window high up in z (as its own Gfx.layer does before the window).
+    @net.minecraftforge.eventbus.api.SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST)
+    public static void afterScreen(net.minecraftforge.client.event.ScreenEvent.Render.Post e) {
+        List<Component> tip = pendingTip;
+        boolean fresh = pendingFrame == FRAME[0];
+        FRAME[0]++;
+        pendingTip = null;
+        if (tip == null || !fresh) return;
+        GuiGraphics g = e.getGuiGraphics();
+        g.flush();
+        com.mojang.blaze3d.systems.RenderSystem.clear(256, Minecraft.ON_OSX);   // GL_DEPTH_BUFFER_BIT
+        g.renderTooltip(Minecraft.getInstance().font, tip, Optional.empty(), pendingX, pendingY);
     }
 
     private static List<Component> help() {

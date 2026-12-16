@@ -82,7 +82,7 @@ From the controller's tooltip:
 | <ItemLink id="gtceu:extreme_engine_intake_casing" /> | 80 |
 | <ItemLink id="gtceu:assembly_line_unit" /> | 78 |
 | <ItemLink id="gtceu:white_lamp" /> | 65 |
-| <ItemLink id="gtna:molecular_casing" /> | 64 |
+| <ItemLink id="gtapexadditions:molecular_casing" /> | 64 |
 | <ItemLink id="gtna:component_assembly_line_casing_lv" /> | 63 |
 | ...and 2 more | |
 

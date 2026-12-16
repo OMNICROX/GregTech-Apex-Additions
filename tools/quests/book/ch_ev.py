@@ -42,7 +42,7 @@ q('emitter', 'Emitters and Sensors', ['gtceu:ev_emitter', 'gtceu:ev_sensor'], [
 ], ['platinum'])
 q('wither', 'The Wither', ['minecraft:nether_star'], [
     'EV field generators are built around a &eNether Star&r, and IV and LuV ones around stars bathed in radon. You will need many.',
-    '> The Extreme Entity Crusher does not farm bosses. Build a Wither killer, or fight.',
+    '> The Extreme Entity Crusher farms bosses too, but only from the boss\'s own data model (a Boss Blank used on the Wither), and a Wither eats a lot of power.',
 ], ['start'])
 q('field_gen', '&eEV Field Generator', ['gtceu:ev_field_generator'], [
     'A Nether Star, double titanium plates, EV circuits and quadruple uranium triplatinum wire.',
@@ -212,3 +212,9 @@ q('nanomuscle', 'NanoMuscle Suit', ['gtceu:nanomuscle_chestplate'], [
 q('copy_gadget', 'Copy-Paste Gadget', ['buildinggadgets2:gadget_copy_paste', 'buildinggadgets2:template_manager'], [
     '&5EV.&r Copy a build you made and paste it elsewhere; save it as a template to share. A second copy of a processing line in seconds.',
 ], ['start', 'hv/gadgets'], kind='opt', guide='items/building-gadgets.md')
+
+
+# ================================================================ AE2 in the EV tree (2026-12-10: the ME buses and hatches are built on EV ones)
+q('ae2_me_hatches', '&6ME Buses and Hatches', ['gtceu:me_input_bus', 'gtceu:me_output_bus', 'gtceu:me_input_hatch', 'gtceu:me_output_hatch'], [
+    '&5EV&r: GregTech\'s own ME parts. A multiblock with an ME input bus pulls what it needs straight from storage; ME output buses and hatches put the products back. No more pipes between your network and your multis.',
+], ['start', 'hv/ae2_me_hatches'], kind='opt', guide='gregtech/multiblock-basics.md')

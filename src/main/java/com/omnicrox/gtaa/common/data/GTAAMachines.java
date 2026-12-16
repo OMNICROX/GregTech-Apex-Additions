@@ -767,7 +767,7 @@ public class GTAAMachines {
 
     private static final String NBOX = "com.gregtechceu.gtceu.common.data.";
 
-    private static TraceabilityPredicate reactorHatches(Block casing) {
+    private static TraceabilityPredicate reactorHatches(Block... casing) {
         return blocks(casing)
                 .or(abilities(PartAbility.IMPORT_FLUIDS).setMinGlobalLimited(1).setPreviewCount(1))
                 .or(abilities(PartAbility.EXPORT_FLUIDS).setPreviewCount(1))
@@ -789,8 +789,8 @@ public class GTAAMachines {
                 .where('C', blocks(gtna("containment_field_generator", GTBlocks.FUSION_COIL.get())))
                 .where('D', blocks(GTAABlocks.GTNL_NEUTRON_PIPE_BLOCK.get()))
                 .where('E', blocks(GTAABlocks.SE_BASE_CASING.get()))
-                .where('F', blocks(gtna("molecular_casing", GTBlocks.FUSION_CASING_MK2.get())))
-                .where('G', reactorHatches(gtna("radiant_naquadah_alloy_casing", GTAABlocks.NAQUADAH_REACTOR_CASING.get())))
+                .where('F', blocks(GTAACasings.any("gtna:molecular_casing")))
+                .where('G', reactorHatches(GTAACasings.any("gtna:radiant_naquadah_alloy_casing")))
                 .where('H', blocks(GTAABlocks.GTNL_FUSION_GLASS.get()))
                 .where('I', frames(GTMaterials.Neutronium))
                 .where(' ', any())
@@ -807,7 +807,7 @@ public class GTAAMachines {
                 .where('B', blocks(gtna("plasma_forge_bridge_casing", GTBlocks.FUSION_CASING_MK3.get())))
                 .where('C', blocks(gtna("dyson_receiver_casing", GTBlocks.HIGH_POWER_CASING.get())))
                 .where('D', blocks(uv == null || uv == Blocks.AIR ? GTBlocks.HIGH_POWER_CASING.get() : uv))
-                .where('E', blocks(gtna("dimensionally_transcendent_casing", GTBlocks.FUSION_CASING_MK3.get())))
+                .where('E', blocks(GTAACasings.any("gtna:dimensionally_transcendent_casing")))
                 .where('F', reactorHatches(GTAABlocks.MAGNETIC_FLUX_CASING.get()))
                 .where('G', frames(GTMaterials.Naquadria))
                 .where('H', blocks(GTAABlocks.HYPER_CORE.get()))
@@ -834,11 +834,11 @@ public class GTAAMachines {
                         Component.literal("\u00a77Power the hatches can't take is lost"),
                         Component.literal("\u00a78After GT Not Leisure (GTNH addon), tuned for Apex"))
                 .appearanceBlock(() -> spec.tier() >= 2 ? GTAABlocks.MAGNETIC_FLUX_CASING.get()
-                        : gtna("radiant_naquadah_alloy_casing", GTAABlocks.NAQUADAH_REACTOR_CASING.get()))
+                        : GTAACasings.own("gtna:radiant_naquadah_alloy_casing"))
                 .pattern(definition -> spec.tier() >= 2 ? advancedHyperShape(definition) : hyperShape(definition))
                 .modelProperty(GTMachineModelProperties.RECIPE_LOGIC_STATUS, RecipeLogic.Status.IDLE)
                 .model(createWorkableCasingMachineModel(spec.tier() >= 2 ? GTAA.id("block/casing/magnetic_flux_casing")
-                                : new net.minecraft.resources.ResourceLocation("gtna", "block/casings/radiant_naquadah_alloy_casing"),
+                                : GTAA.id("block/casing/radiant_naquadah_alloy_casing"),
                         new net.minecraft.resources.ResourceLocation("gtceu", "block/multiblock/fusion_reactor")))
                 .register();
     }
@@ -1283,7 +1283,7 @@ public class GTAAMachines {
                     Component.literal("\u00a77Extra power runs more mobs at once, up to \u00a76256"),
                     Component.literal("\u00a7cHostile mobs can be infernal\u00a77 (1 in 20, like in the world) and drop infernal loot"),
                     Component.literal("\u00a77Sigils make every mob infernal: \u00a7eRare\u00a77 normal odds, \u00a76Ultra\u00a77 / \u00a7cInfernal\u00a77 better rank odds"),
-                    Component.literal("\u00a7cBosses can't be crushed"),
+                    Component.literal("\u00a7cBosses\u00a77 only from their own \u00a7eData Model\u00a77 (not a spawn egg), up to \u00a7616\u00a77 at once"),
                     Component.literal("\u00a78Idea from GT New Horizons (KubaTech)"))
             .appearanceBlock(GTBlocks.CASING_STEEL_SOLID)
             .pattern(definition -> com.omnicrox.gtaa.api.GTAAStructures.pattern("gt5u", "extreme_entity_crusher")
@@ -1443,5 +1443,6 @@ public class GTAAMachines {
         GTAADysonMachines.init();
         GTAAGTNLWirelessMachines.init();
         GTAAHeroFabricator.init();
+        GTAAGTPPMachines.init();
     }
 }

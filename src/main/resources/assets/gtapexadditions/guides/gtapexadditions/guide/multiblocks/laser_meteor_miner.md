@@ -77,7 +77,7 @@ Hatches in the preview (examples: any tier that fits the spot works; the hatch b
 | Block | Count |
 |---|---|
 | **Mining Black Plutonium Casing** | 593 |
-| <ItemLink id="gtna:radiant_naquadah_alloy_casing" /> | 215 |
+| <ItemLink id="gtapexadditions:radiant_naquadah_alloy_casing" /> | 215 |
 | **Neutronium Load-Bearing Casing** | 154 |
 | **Iridium-Reinforced Neutronium Casing** | 102 |
 | <ItemLink id="gtceu:neutronium_frame" /> | 44 |

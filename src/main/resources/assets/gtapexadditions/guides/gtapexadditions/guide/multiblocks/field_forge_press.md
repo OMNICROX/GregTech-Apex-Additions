@@ -55,9 +55,9 @@ From the controller's tooltip:
 
 | Block | Count |
 |---|---|
-| <ItemLink id="gtna:molecular_casing" /> | 1869 |
+| <ItemLink id="gtapexadditions:molecular_casing" /> | 1869 |
 | **High Pressure Resistant Casing** | 480 |
-| <ItemLink id="gtna:radiant_naquadah_alloy_casing" /> | 301 |
+| <ItemLink id="gtapexadditions:radiant_naquadah_alloy_casing" /> | 301 |
 | **Inconel Reinforced Casing** | 293 |
 | **Advanced Iridium Plated Machine Casing** | 230 |
 | <ItemLink id="gtna:pressure_containment_casing" /> | 201 |

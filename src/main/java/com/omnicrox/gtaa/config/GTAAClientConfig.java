@@ -9,9 +9,12 @@ public final class GTAAClientConfig {
     public static final ForgeConfigSpec.BooleanValue PREVIEW_ENABLED, PREVIEW_HIDE_GREGTECH, PREVIEW_INVERT_X, PREVIEW_INVERT_Y;
     public static final ForgeConfigSpec.DoubleValue PREVIEW_ROTATE_SPEED, PREVIEW_ZOOM_SPEED;
     public static final ForgeConfigSpec.IntValue PREVIEW_CACHE;
-    public static final ForgeConfigSpec.BooleanValue TOOLTIP_DETAILS_ALWAYS;
+    public static final ForgeConfigSpec.BooleanValue TOOLTIP_DETAILS_ALWAYS, TOOLTIP_HIGHLIGHT;
     public static final ForgeConfigSpec.BooleanValue WARM_UP_NEI;
     public static final ForgeConfigSpec.BooleanValue TIME_BOTTLE_NUMBERS;
+    public static final ForgeConfigSpec.BooleanValue GTNH_STEAM_AGE;
+    public static final ForgeConfigSpec.BooleanValue ALERTS, ALERT_SOUND, RECIPE_PANEL, SHORT_NUMBERS, SCREEN_SHORTCUTS;
+    public static final ForgeConfigSpec.IntValue OVERVIEW_TEXT_DISTANCE, OVERVIEW_DRAW_DISTANCE;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -28,6 +31,8 @@ public final class GTAAClientConfig {
         b.comment("Item tooltips").push("tooltips");
         TOOLTIP_DETAILS_ALWAYS = b.comment("Always show a structure block's description, 'Used in' list and source.",
                 "Off: only its tier shows, the rest while the 'Block details' key (default Left Ctrl) is held.").define("alwaysShowBlockDetails", false);
+        TOOLTIP_HIGHLIGHT = b.comment("Colour the numbers (aqua) and voltage tiers (their GregTech colour) in GTAA's grey description text,",
+                "like GT: New Horizons' tooltips. Off: plain grey.").define("highlightNumbers", true);
         b.pop();
         b.comment("Recipe viewer").push("recipeViewer");
         WARM_UP_NEI = b.comment("Build NEI's item list and recipe index while the world loads, instead of on the first",
@@ -37,6 +42,26 @@ public final class GTAAClientConfig {
         b.comment("Time in a Bottle").push("timeBottles");
         TIME_BOTTLE_NUMBERS = b.comment("Show the speed as a number (x8, x16) on an accelerated block instead of the turning circle.")
                 .define("enableNumberMultiplierTexture", false);
+        b.pop();
+        b.comment("Item looks").push("looks");
+        GTNH_STEAM_AGE = b.comment("Give GregTech's steam-age casings and hulls (bronze plated bricks, solid steel casing, gearboxes, pipe",
+                        "casings, fireboxes, bronze/steel hulls) GT: New Horizons' textures, and call Wrought Iron Cast Iron as GTNH does.",
+                        "Off: GregTech CEu's own look and names. Takes effect after a restart.")
+                .define("gtnhSteamAge", true);
+        b.pop();
+        b.comment("Machine status: screens, alerts and the Multiblock Configurator's overview").push("machineStatus");
+        ALERTS = b.comment("Pop up a notice when a multiblock of your team stops for something you have to fix",
+                "(out of power, output full, voltage too low, structure broken). Once a minute at most per machine.").define("alerts", true);
+        ALERT_SOUND = b.comment("Play a short sound with those notices").define("alertSound", true);
+        RECIPE_PANEL = b.comment("Show the running recipe (inputs, progress, outputs, time left) at the bottom of the",
+                "GT New Horizons-style machine screens").define("recipePanel", true);
+        SHORT_NUMBERS = b.comment("Write big numbers short (1.2M EU/t) on status screens. Off: every digit.").define("shortNumbers", true);
+        SCREEN_SHORTCUTS = b.comment("Keyboard shortcuts in the GT New Horizons-style machine screens: P power, B batch, V voiding,",
+                "M mode, L recipe lock, S stats, H parts").define("screenShortcuts", true);
+        OVERVIEW_TEXT_DISTANCE = b.comment("Overview Screens draw text and icons up to this many blocks away; further away only",
+                "the panel and the coloured state lights").defineInRange("overviewScreenTextDistance", 24, 4, 128);
+        OVERVIEW_DRAW_DISTANCE = b.comment("Overview Screens draw their content up to this many blocks away; further away only the",
+                "glowing panel").defineInRange("overviewScreenDrawDistance", 64, 8, 256);
         b.pop();
         SPEC = b.build();
     }

@@ -648,7 +648,7 @@ public final class GTAACompatRecipes {
         ASSEMBLY_LINE_RECIPES.recipeBuilder("gtapexadditions:draconic_fusion_crafting")
                 .inputItems(S1)
                 .inputItems(S2, 8)
-                .inputItems(GTBlocks.FUSION_COIL.asStack(16))
+                .inputItems(GTBlocks.SUPERCONDUCTING_COIL.asStack(16))   // LuV (a fusion coil is a ZPM recipe)
                 .inputItems(GTItems.FIELD_GENERATOR_LuV, 4)
                 .inputItems(GTItems.ROBOT_ARM_LuV, 8)
                 .inputItems(CustomTags.LuV_CIRCUITS, 8)
@@ -729,6 +729,46 @@ public final class GTAACompatRecipes {
                 .outputItems(com.omnicrox.gtaa.common.data.GTAAGTNHMachines.MATTER_FABRICATOR.asStack())
                 .duration(1600).EUt(VA[ZPM])
                 .save(provider);
+        // real recipes for what MatterFabricationLogic does, so recipe viewers list them, plus the AE2 Singularity
+        // (V, 2026-12-10: in GTNH it makes the singularities for AE2). 1000 matter balls = AE2's own condenser cost.
+        var mf = com.omnicrox.gtaa.common.data.GTAARecipeTypes.MATTER_FABRICATOR;
+        String[][] kinds = { { "ingots", "1" }, { "gems", "1" }, { "storage_blocks", "9" } };
+        for (String[] k : kinds) {
+            int units = Integer.parseInt(k[1]);
+            mf.recipeBuilder("gtapexadditions:matter_fabricator/matter_balls_from_" + k[0])
+                    .inputItems(net.minecraft.tags.ItemTags.create(new net.minecraft.resources.ResourceLocation("forge", k[0])), 1)
+                    .circuitMeta(1)
+                    .outputItems(new net.minecraft.world.item.ItemStack(S1, com.omnicrox.gtaa.common.recipe.MatterFabricationLogic.BALLS * units))
+                    .duration(com.omnicrox.gtaa.common.recipe.MatterFabricationLogic.DURATION).EUt(VA[MV])
+                    .save(needing(provider, "ae2", Map.of(S1, "ae2:matter_ball")));
+            mf.recipeBuilder("gtapexadditions:matter_fabricator/uu_amplifier_from_" + k[0])
+                    .inputItems(net.minecraft.tags.ItemTags.create(new net.minecraft.resources.ResourceLocation("forge", k[0])), 1)
+                    .circuitMeta(2)
+                    .outputFluids(GTMaterials.UUMatter.getFluid(com.omnicrox.gtaa.common.recipe.MatterFabricationLogic.AMPLIFIER_MB * units))
+                    .duration(com.omnicrox.gtaa.common.recipe.MatterFabricationLogic.DURATION).EUt(VA[MV])
+                    .save(needingText(provider, "gtca", Map.of("gtceu:uu_matter", "gtca:uu_matter_amplifier")));
+        }
+        mf.recipeBuilder("gtapexadditions:matter_fabricator/ae2_singularity")
+                .inputItems(S1, 1000).circuitMeta(3)
+                .outputItems(S2, 1)
+                .duration(400).EUt(VA[LuV])
+                .save(needing(provider, "ae2", Map.of(S1, "ae2:matter_ball", S2, "ae2:singularity")));
+    }
+
+    /** Like needing(), but swaps any quoted id (fluids too) and needs one mod. */
+    static Consumer<FinishedRecipe> needingText(Consumer<FinishedRecipe> provider, String modid, Map<String, String> swap) {
+        return fr -> {
+            String text = fr.serializeRecipe().toString();
+            for (var e : swap.entrySet()) text = text.replace("\"" + e.getKey() + "\"", "\"" + e.getValue() + "\"");
+            JsonObject json = JsonParser.parseString(text).getAsJsonObject();
+            JsonArray conditions = new JsonArray();
+            JsonObject loaded = new JsonObject();
+            loaded.addProperty("type", "forge:mod_loaded");
+            loaded.addProperty("modid", modid);
+            conditions.add(loaded);
+            json.add("conditions", conditions);
+            provider.accept(GTAAComponentAssembly.wrap(fr.getId(), json));
+        };
     }
 
     /** GT5-Unofficial's Nuclear Star: 16 Gravi Stars in molten Infinity (UEV), or 64 Nether Stars in Infinity plasma (UIV) */
@@ -838,32 +878,31 @@ public final class GTAACompatRecipes {
                 .inputItems(com.gregtechceu.gtceu.common.data.GTMachines.CHEMICAL_BATH[UV].asStack(4))
                 .inputItems(GTItems.FIELD_GENERATOR_UHV, 4)
                 .inputItems(CustomTags.UHV_CIRCUITS, 8)
-                .inputItems(S1, 16)
+                .inputItems(com.omnicrox.gtaa.common.data.GTAABlocks.MOLECULAR_CASING.asStack(16))
                 .inputItems(S2, 4)
                 .inputItems(frameGt, GTMaterials.NaquadahAlloy, 16)
                 .inputFluids(GTMaterials.SolderingAlloy.getFluid(L * 32))
                 .outputItems(com.omnicrox.gtaa.common.data.GTAAGTNHMachines.CRYSTALLINE_INFINITIER.asStack())
                 .duration(1600).EUt(VA[UHV])
-                .save(needing(provider, "gtna", Map.of(S1, "gtna:molecular_casing", S2, "gtna:containment_field_generator")));
+                .save(needing(provider, "gtna", Map.of(S2, "gtna:containment_field_generator")));
     }
 
-    /** Twist Space Technology's Micro SpaceTime Fabricatorio and its bulk recipes */
+    /** Twist Space Technology's Micro SpaceTime Fabricatorio (GTAA's own Field Generators) and its bulk recipes */
     private static void microSpacetime(Consumer<FinishedRecipe> provider) {
         var mm = com.gregtechceu.gtceu.api.GTCEuAPI.materialManager;
         var infinity = mm.getMaterial("gtna:infinity");
         String[] mods = { "gtca", "gtna" };
         ASSEMBLY_LINE_RECIPES.recipeBuilder("gtapexadditions:micro_spacetime_fabricatorio")
-                .inputItems(S1, 64)
+                .inputItems(com.omnicrox.gtaa.common.data.GTAABlocks.DIMENSIONALLY_TRANSCENDENT_CASING.asStack(64))
                 .inputItems(GTBlocks.FUSION_CASING_MK3.asStack(32))
                 .inputItems(GTItems.FIELD_GENERATOR_UEV, 16)
                 .inputItems(CustomTags.UIV_CIRCUITS, 8)
-                .inputItems(S2, 4)
+                .inputItems(com.omnicrox.gtaa.common.data.GTAABlocks.FIELD_GENERATORS[1][0].asStack(4))
                 .inputItems(com.omnicrox.gtaa.common.data.GTAAItems.NUCLEAR_STAR.asStack(4))
                 .inputFluids(GTMaterials.SolderingAlloy.getFluid(L * 128))
                 .outputItems(com.omnicrox.gtaa.common.data.GTAAGTNHMachines.MICRO_SPACETIME_FABRICATORIO.asStack())
                 .duration(4800).EUt(VA[UIV])
-                .save(needing(provider, mods, Map.of(S1, "gtna:dimensionally_transcendent_casing",
-                        S2, "gtna:stabilisation_field_generator_tier_0")));
+                .save(provider);
         // hydrogen plasma comes from GTNA; dev runs without it must not crash
         if (GTMaterials.Hydrogen.getFluid(com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys.PLASMA) != null)
         com.omnicrox.gtaa.common.data.GTAARecipeTypes.MICRO_SPACETIME.recipeBuilder("gtapexadditions:mstf/quantum_anomaly")
@@ -884,9 +923,9 @@ public final class GTAACompatRecipes {
     private static void divineIsaForge(Consumer<FinishedRecipe> provider) {
         ASSEMBLY_LINE_RECIPES.recipeBuilder("gtapexadditions:divine_isa_forge")
                 .inputItems(S1, 16)
-                .inputItems(S2, 4)
-                .inputItems(S3, 4)
-                .inputItems(S4, 4)
+                .inputItems(com.omnicrox.gtaa.common.data.GTAABlocks.FIELD_GENERATORS[0][8].asStack(4))
+                .inputItems(com.omnicrox.gtaa.common.data.GTAABlocks.FIELD_GENERATORS[1][8].asStack(4))
+                .inputItems(com.omnicrox.gtaa.common.data.GTAABlocks.FIELD_GENERATORS[2][8].asStack(4))
                 .inputItems(GTItems.FIELD_GENERATOR_UXV, 16)
                 .inputItems(GTItems.ROBOT_ARM_UXV, 16)
                 .inputItems(CustomTags.OpV_CIRCUITS, 8)
@@ -894,18 +933,16 @@ public final class GTAACompatRecipes {
                 .inputFluids(GTMaterials.SolderingAlloy.getFluid(L * 256))
                 .outputItems(com.omnicrox.gtaa.common.data.GTAAGTNHMachines.DIVINE_ISA_FORGE.asStack())
                 .duration(6000).EUt(VA[UXV])
-                .save(needing(provider, new String[] { "gtna" }, Map.of(S1, "gtna:isa_mill",
-                        S2, "gtna:spacetime_compression_field_generator_tier_8", S3, "gtna:stabilisation_field_generator_tier_8",
-                        S4, "gtna:time_acceleration_field_generator_tier_8")));
+                .save(needing(provider, new String[] { "gtna" }, Map.of(S1, "gtna:isa_mill")));
     }
 
     /** GT-Not-Leisure's Real Annihilation Generator (UXV) */
     private static void realAnnihilationGenerator(Consumer<FinishedRecipe> provider) {
         ASSEMBLY_LINE_RECIPES.recipeBuilder("gtapexadditions:real_annihilation_generator")
                 .inputItems(com.omnicrox.gtaa.common.data.GTAAMachines.ANTIMATTER_GENERATOR.asStack(4))
-                .inputItems(S1, 4)
-                .inputItems(S2, 4)
-                .inputItems(S3, 4)
+                .inputItems(com.omnicrox.gtaa.common.data.GTAABlocks.FIELD_GENERATORS[2][0].asStack(4))
+                .inputItems(com.omnicrox.gtaa.common.data.GTAABlocks.FIELD_GENERATORS[0][0].asStack(4))
+                .inputItems(com.omnicrox.gtaa.common.data.GTAABlocks.FIELD_GENERATORS[1][0].asStack(4))
                 .inputItems(GTAABlocks.COMPACT_FUSION_COIL_MK5.asStack(64))
                 .inputItems(GTItems.FIELD_GENERATOR_UXV, 16)
                 .inputItems(CustomTags.OpV_CIRCUITS, 8)
@@ -913,8 +950,7 @@ public final class GTAACompatRecipes {
                 .inputFluids(GTMaterials.SolderingAlloy.getFluid(L * 256))
                 .outputItems(com.omnicrox.gtaa.common.data.GTAAGTNHMachines.REAL_ANNIHILATION_GENERATOR.asStack())
                 .duration(6000).EUt(VA[UXV])
-                .save(needing(provider, "gtna", Map.of(S1, "gtna:time_acceleration_field_generator_tier_0",
-                        S2, "gtna:spacetime_compression_field_generator_tier_0", S3, "gtna:stabilisation_field_generator_tier_0")));
+                .save(provider);
     }
 
     /** GT-Not-Leisure's Library of Ruina: the controller, and what each Twilight Forest boss trophy brings back */

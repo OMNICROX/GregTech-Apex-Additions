@@ -85,7 +85,7 @@ From the controller's tooltip:
 | <ItemLink id="gtna:time_acceleration_field_generator_tier_0" /> | 168 |
 | <ItemLink id="gtna:spacetime_compression_field_generator_tier_0" /> | 138 |
 | <ItemLink id="gtna:stabilisation_field_generator_tier_0" /> | 48 |
-| <ItemLink id="gtna:infinite_spacetime_energy_boundary_casing" /> | 31 |
+| <ItemLink id="gtapexadditions:infinite_spacetime_energy_boundary_casing" /> | 31 |
 
 Hatches in the preview (examples: any tier that fits the spot works; the hatch button in the 3D view shows where they can go): <ItemLink id="gtceu:me_input_hatch" /> x2, <ItemLink id="gtceu:me_output_hatch" /> x1, <ItemLink id="gtceu:me_output_bus" /> x1, <ItemLink id="gtceu:me_input_bus" /> x1
 

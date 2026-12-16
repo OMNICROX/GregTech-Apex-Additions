@@ -2,8 +2,8 @@
 // Apex Ascension 1.2 - AE2 tier gating
 // Moves AE2-family crafting-table recipes into the GregTech Assembler at a set voltage tier.
 // The machine's voltage is the gate: an LV Assembler can't run MV recipes.
-//   LV  : network basics, 1k storage, buses, terminals. NO autocrafting.
-//   MV  : 4k/16k, autocrafting (crafting CPU, pattern provider, molecular assembler, interface), P2P
+//   LV  : network basics, 1k storage, import/export buses, terminals. NO autocrafting.
+//   MV  : 4k/16k, autocrafting (crafting CPU, pattern provider, molecular assembler, interface), P2P, storage bus, dense cable
 //   HV  : everything not listed (the default)
 //   EV  : quantum link/ring, spatial, big crafting accelerators, assembler matrix
 //   IV+ : AdvancedAE quantum computer + quantum armor, very large cells
@@ -59,7 +59,7 @@ const APEX_AE = {
       'ae2:cell_component_1k', 'ae2:item_cell_housing', 'ae2:fluid_cell_housing',
       'ae2:energy_acceptor', 'ae2:cable_energy_acceptor', 'ae2:energy_cell', 'ae2:cell_workbench',
       'ae2:charger', 'ae2:growth_accelerator', 'ae2:crank', 'ae2:vibration_chamber',
-      'ae2:import_bus', 'ae2:export_bus', 'ae2:storage_bus', 'ae2:level_emitter', 'ae2:energy_level_emitter',
+      'ae2:import_bus', 'ae2:export_bus', 'ae2:level_emitter', 'ae2:energy_level_emitter',
       'ae2:toggle_bus', 'ae2:inverted_toggle_bus', 'ae2:annihilation_plane', 'ae2:formation_plane',
       'ae2:fluix_glass_cable', 'ae2:fluix_covered_cable', 'ae2:fluix_smart_cable', 'ae2:quartz_fiber',
       'ae2:cable_anchor', 'ae2:quartz_glass', 'ae2:quartz_vibrant_glass', 'ae2:quartz_fixture',
@@ -80,6 +80,7 @@ const APEX_AE = {
       'ae2:interface', 'ae2:cable_interface', 'ae2:me_p2p_tunnel',
       'ae2:crafting_card', 'ae2:advanced_card', 'ae2:speed_card', 'ae2:energy_card',
       'ae2:equal_distribution_card', 'ae2:dense_energy_cell',
+      'ae2:storage_bus', 'ae2:fluix_covered_dense_cable', 'ae2:fluix_smart_dense_cable',   // storage bus is made with an interface; dense cable comes with the MV controller quest
       'merequester:requester', 'merequester:requester_terminal', 'pccard:card_programmed_circuit',
       'extendedterminal:advanced_terminal', 'extendedae_plus:4x_crafting_accelerator'
     ],

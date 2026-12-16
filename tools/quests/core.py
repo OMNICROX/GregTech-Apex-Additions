@@ -3,6 +3,7 @@ import hashlib, json, re, os
 
 S = '/tmp/claude-0/-home-claude/e2e2a1ea-2802-5c5f-8206-9605d72f9e6a/scratchpad/'
 NAMES = dict(json.load(open(S + 'apex_quest_items.json'))['items'])
+NAMES.update(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extra_items.json')))['items'])   # mods added after the last dump (Ender IO)
 TIERS = json.load(open(S + 'tiers.json'))['tier']
 TN = ['ULV', 'LV', 'MV', 'HV', 'EV', 'IV', 'LuV', 'ZPM', 'UV', 'UHV', 'UEV', 'UIV', 'UXV', 'OpV', 'MAX']
 TP = ['ulv', 'lv', 'mv', 'hv', 'ev', 'iv', 'luv', 'zpm', 'uv', 'uhv', 'uev', 'uiv', 'uxv', 'opv', 'max']
@@ -46,6 +47,7 @@ def snbt_str(s):
 
 def to_snbt(v, ind=0):
     p = '\t' * ind
+    if type(v).__name__ == 'Raw': return v.t   # a value kept exactly as the game wrote it (book/ingame.py)
     if isinstance(v, bool): return 'true' if v else 'false'
     if isinstance(v, Long): return f'{v.v}L'
     if isinstance(v, Dbl): return f'{v.v}d'

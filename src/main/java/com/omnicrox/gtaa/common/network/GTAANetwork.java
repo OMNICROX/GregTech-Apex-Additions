@@ -21,7 +21,7 @@ public final class GTAANetwork {
 
     private GTAANetwork() {}
 
-    private static final String VERSION = "2";
+    private static final String VERSION = "3";
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(GTAA.id("main"),
             () -> VERSION, v -> true, v -> true); // optional on both sides (old clients fall back to chat)
 
@@ -32,6 +32,8 @@ public final class GTAANetwork {
                 InfernalPacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CHANNEL.registerMessage(3, PersonalSpacePacket.class, PersonalSpacePacket::write, PersonalSpacePacket::read,
                 PersonalSpacePacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        com.omnicrox.gtaa.common.status.StatusPackets.register(CHANNEL, 4);
+        com.omnicrox.gtaa.common.status.screen.OverviewScreenPackets.register(CHANNEL, 9);
     }
 
     /** opens the Personal Space setup screen (floors and times to pick from) */
@@ -87,10 +89,19 @@ public final class GTAANetwork {
         }
     }
 
-    public record UpgraderScreenPacket(String machine, String machineItem, String source, List<Row> rows, String footer) {
+    /**
+     * extra: the newer parts of the screen as NBT: "status" (MachineStatus), "parts" (GtnhPartsList.tag), "scan"
+     * (structure problems), "machine" (lock / circuit / clipboard), "formed".
+     */
+    public record UpgraderScreenPacket(String machine, String machineItem, String source, List<Row> rows, String footer,
+                                       net.minecraft.nbt.CompoundTag extra) {
 
         public UpgraderScreenPacket(String machine, List<Row> rows, String footer) {
-            this(machine, "", "", rows, footer);
+            this(machine, "", "", rows, footer, new net.minecraft.nbt.CompoundTag());
+        }
+
+        public UpgraderScreenPacket(String machine, String machineItem, String source, List<Row> rows, String footer) {
+            this(machine, machineItem, source, rows, footer, new net.minecraft.nbt.CompoundTag());
         }
 
         void write(FriendlyByteBuf buf) {
@@ -120,6 +131,7 @@ public final class GTAANetwork {
                     buf.writeVarInt(c.need + 1);
                 }
             }
+            buf.writeNbt(extra);
         }
 
         static UpgraderScreenPacket read(FriendlyByteBuf buf) {
@@ -144,7 +156,9 @@ public final class GTAANetwork {
                             buf.readUtf(), buf.readVarInt() - 1, buf.readVarInt() - 1));
                 rows.add(new Row(kind, title, current, item, choices, info, verdict, verdictText));
             }
-            return new UpgraderScreenPacket(machine, machineItem, source, rows, footer);
+            net.minecraft.nbt.CompoundTag extra = buf.readNbt();
+            return new UpgraderScreenPacket(machine, machineItem, source, rows, footer,
+                    extra == null ? new net.minecraft.nbt.CompoundTag() : extra);
         }
 
         void handle(Supplier<NetworkEvent.Context> ctx) {

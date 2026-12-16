@@ -24,7 +24,7 @@ from fw import KIND
 
 GX = 0.125  # clear space between two columns: quests stand almost shoulder to shoulder, as on the hand-made Stone page
 GY = 0.125  # clear space between two rows
-LINK = 0.75 # the least room between two big quests on a line, so the link between them shows
+LINK = 0.4  # the least room between two big quests on a line, so the link between them shows
 OVER, CLIP, CROSS = 300.0, 2.5, 3.0   # a link through a quest / clipping a quest's edge / crossing another link
 BAND = 7    # grid rows between two rows of big quests (unused ones take no room)
 BUDGET = 6.0   # seconds of search per chapter and seed

@@ -15,6 +15,7 @@ public class GTAARecipeTypes {
     public static final String MODULE_TIER = "module_tier";
 
     public static GTRecipeType SPACE_ASSEMBLER;
+    public static GTRecipeType FISHING_POND, ARCHITECTURE_FABRICATOR;
     public static GTRecipeType SPACE_MINING;
     public static GTRecipeType SPACE_PUMPING;
     public static GTRecipeType DSP_LAUNCH;
@@ -76,6 +77,16 @@ public class GTAARecipeTypes {
     }
 
     public static void init() {
+        // GT5U fishPondRecipes (Zhuhai - Fishing Port): circuit 14 fish / 15 junk / 16 treasure
+        FISHING_POND = register("fishing_pond", "multiblock", "Fishing Pond")
+                .setMaxIOSize(1, 25, 0, 0).setEUIO(IO.IN)
+                .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW, ProgressTexture.FillDirection.LEFT_TO_RIGHT);
+        // GTAA's Architecture Fabricator: RE:Architecture Craft shapes and Chipped variants (built by the machine)
+        ARCHITECTURE_FABRICATOR = register("architecture_fabricator", "multiblock", "Architecture Fabrication")
+                .setMaxIOSize(1, 1, 0, 0)
+                .setEUIO(IO.IN)
+                .setProgressBar(GuiTextures.PROGRESS_BAR_SLICE, ProgressTexture.FillDirection.LEFT_TO_RIGHT)
+                .setSound(com.gregtechceu.gtceu.common.data.GTSoundEntries.CUT);
         SOURCE_CHAMBER = register("source_chamber", "multiblock", "Source Chamber")
                 .setMaxIOSize(1, 1, 1, 0)
                 .setEUIO(IO.IN)

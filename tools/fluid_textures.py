@@ -200,8 +200,16 @@ for line in open(LIST):
         FLUIDS.append((name, int(col, 16), style_for(name, kind)))
         have.add(name)
 
+# fluids GT: New Horizons has its own texture for: copied unchanged from GT5-Unofficial (LGPL-3.0, see CREDITS.md),
+# never generated here (V: "we use the gtnh textures for everything")
+GTNH = {'antimatter': 'antimatter', 'boundless_cosmic_solder': 'boundlesscosmicsolder',
+        'inactive_cosmic_solder': 'inactivecosmicsolder', 'protomatter': 'protomatter', 'space_time': 'molten.spacetime',
+        'spatial_fluid': 'spatialfluid', 'temporal_fluid': 'temporalfluid', 'prismatic_acid': 'fluid.prismaticacid'}
+
 os.makedirs(OUT, exist_ok=True)
 for i, (name, color, style) in enumerate(FLUIDS):
+    if name in GTNH:
+        continue
     make(name, color, style, 1000 + i * 17)
 # the fluids GTAAFluidTextures switches to their own texture
 open(os.path.join(OUT, '..', '..', '..', 'fluid_textures.txt'), 'w').write('\n'.join(sorted(have)) + '\n')

@@ -55,6 +55,10 @@ public abstract class PatternCasingFirstMixin {
     private static SimplePredicate copyOf(SimplePredicate sp) {
         SimplePredicate copy = new SimplePredicate(sp.predicate, sp.candidates);
         copy.toolTips = sp.toolTips;
+        // minCount 0, not -1: SimplePredicate.testGlobal returns true WITHOUT testing the block when min and max are
+        // both -1, so an unlimited copy in the limited list accepted any block in casing-or-hatch spots. With 0 the
+        // block is tested; preview and auto-builder only look at min > 0 / max != -1, so they behave as before.
+        copy.minCount = 0;
         return copy;
     }
 

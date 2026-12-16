@@ -16,7 +16,8 @@ item_ids:
 
 **Tier:** ZPM · **Kind:** Processing · **From:** GT-Not-Leisure
 
-Makes UU-matter and scrap-based matter in bulk.
+Turns metals and gems into AE2 matter balls or UU Matter Amplifier, matter balls into AE2 Singularities, and runs
+Avaritia's singularity recipes.
 
 ## Building it
 
@@ -29,7 +30,10 @@ list every block you need; the sliders under it pick a tier or show one layer at
 
 1. Any **ingot or gem** in (a block counts as 9): **circuit 1** gives 640 Matter Balls, **circuit 2** gives 2,000 mB of
    UU Matter Amplifier.
-2. 8 parallels (a Parallel Hatch raises it), 167% speed, 80% EU.
+2. **Circuit 3**: 1,000 Matter Balls become one **AE2 Singularity**.
+3. Switch the controller to its second mode, **Neutronium Compressor**, for Avaritia's singularities: the same items and
+   counts as Avaritia's own compressor, at UV power.
+4. 8 parallels (a Parallel Hatch raises it), 167% speed, 80% EU.
 
 ## Reference
 
@@ -58,7 +62,7 @@ From the controller's tooltip:
 | <ItemLink id="gtceu:superconducting_coil" /> | 52 |
 | <ItemLink id="gtceu:zpm_machine_casing" /> | 44 |
 | <ItemLink id="gtceu:naquadria_frame" /> | 32 |
-| <ItemLink id="gtna:radiant_naquadah_alloy_casing" /> | 24 |
+| <ItemLink id="gtapexadditions:radiant_naquadah_alloy_casing" /> | 24 |
 | <ItemLink id="gtceu:filter_casing" /> | 24 |
 | **Neutron Pipe Block** | 13 |
 | **Electrode Casing** | 12 |

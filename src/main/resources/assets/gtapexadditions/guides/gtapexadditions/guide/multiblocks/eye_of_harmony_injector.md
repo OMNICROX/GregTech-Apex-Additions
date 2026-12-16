@@ -59,9 +59,9 @@ From the controller's tooltip:
 
 | Block | Count |
 |---|---|
-| <ItemLink id="gtna:dimensionally_transcendent_casing" /> | 754 |
+| <ItemLink id="gtapexadditions:dimensionally_transcendent_casing" /> | 754 |
 | **Background Radiation Absorbent Casing** | 346 |
-| <ItemLink id="gtna:molecular_casing" /> | 294 |
+| <ItemLink id="gtapexadditions:molecular_casing" /> | 294 |
 | <ItemLink id="gtna:dimension_injection_casing" /> | 253 |
 | **Reinforced Fusion Glass** | 143 |
 | **Quark Exclusion Casing** | 139 |

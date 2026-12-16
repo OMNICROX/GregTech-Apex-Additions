@@ -50,7 +50,7 @@ item_ids:
 
 | Block | Count |
 |---|---|
-| <ItemLink id="gtna:dimensionally_transcendent_casing" /> | 2121 |
+| <ItemLink id="gtapexadditions:dimensionally_transcendent_casing" /> | 2121 |
 | <ItemLink id="gtceu:cupronickel_coil_block" /> | 2112 |
 | <ItemLink id="gtna:dimension_injection_casing" /> | 1268 |
 | <ItemLink id="gtna:plasma_forge_bridge_casing" /> | 120 |

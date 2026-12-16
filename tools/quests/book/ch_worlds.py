@@ -1,13 +1,14 @@
 """Worlds and Space: every dimension, how to get there and which ores only it has."""
 from fw import Chapter
 
-C = Chapter('worlds', '&2Worlds and Space', 'minecraft:ender_eye', 'side', 20, 'Each world has its own ore veins', None, None, xp_base=25)
+C = Chapter('worlds', '&2Worlds and Space', 'minecraft:ender_eye', 'side', 20, 'A passport: every world in the pack', None, None, xp_base=25)
 C.derive = False
 q = C.q
 
 q('start', '&2&lOther Worlds', ['check'], [
     'As in GT New Horizons, every world has its &eown ore veins&r. Some metals exist in one world only, so progress means travel.',
-    'This chapter follows the order you will need them. JEI\'s ore vein pages show each vein\'s world and height.',
+    'This chapter is your passport: one quest for every world in the pack, done the moment you arrive. Worlds with a lot to do have their own chapter too.',
+    'The ore vein pages in the recipe viewer show each vein\'s world and height.',
 ], ['stone/veins'], kind='hub', guide='dimensions/dimensions-index.md')
 
 # ---------------------------------------------------------------- early worlds
@@ -110,9 +111,6 @@ def also(key, *deps):
 
 
 # ---------------------------------------------------------------- the Nether
-q('netherite', 'Netherite', ['minecraft:netherite_ingot'], [
-    'Ancient debris, deep in the Nether.',
-], ['nether'], kind='opt')
 q('wither_skulls', 'Three Skulls', ['minecraft:wither_skeleton_skull*3'], [
     'Wither skeletons in a fortress. The Wither\'s star is a GregTech ingredient from EV on, so this is not the last time.',
 ], ['blaze'])
@@ -187,14 +185,8 @@ q('forgotten', 'Forgotten Metal', ['undergarden:forgotten_ingot'], [
 ], ['cloggrum'], kind='opt')
 
 # ---------------------------------------------------------------- the End
-q('elytra', 'Wings', ['minecraft:elytra'], [
-    'In the ship beside an End City. Until the jetpack, and often after, this is how you get around.',
-], ['end'])
-q('shulker', 'Shulker Boxes', ['minecraft:shulker_shell*2'], [
-    'A chest that keeps its contents in your pocket.',
-], ['end'], kind='opt')
 q('dragon_breath', 'Dragon\'s Breath', ['minecraft:dragon_breath*4'], [
-    'Bottle the purple cloud. A few recipes ask for it.',
+    'Bottle the purple cloud. The Boss and Master Blank Data Models need it, and so do a few other recipes.',
 ], ['end'], kind='opt')
 
 # ---------------------------------------------------------------- space
@@ -248,3 +240,79 @@ q('dragonforge', 'Dragonforge', ['iceandfire:dragonforge_fire_core'], [
 q('dragonsteel', 'Dragonsteel', ['iceandfire:dragonsteel_fire_ingot*4'], [
     'Iron and dragon blood in the forge.',
 ], ['dragonforge'])
+
+
+# ================================================================ the passport (V, 2026-12-10: "used for more world and space")
+# One quest per world, done on arrival: XP and the loot bag of the tier you would usually go there.
+def visit(key, title, dims, desc, deps, bag, kind='quest'):
+    q('v_' + key, title, ['dim:' + d for d in dims], desc, deps, kind=kind, bag=bag)
+
+
+for x in C.quests:   # the two vanilla worlds were already arrival quests
+    if x.key == 'worlds/nether': x.bag = 'steam'
+    if x.key == 'worlds/end': x.bag = 'hv'
+
+# ---------------------------------------------------------------- next door
+visit('aether', '&bArrive in the Aether', ['aether:the_aether'], [
+    'Floating islands, three dungeons and the best aluminium in the game. All of it is in &bThe Aether&r chapter.',
+], ['nether'], 'mv')
+visit('twilight', '&2Arrive in the Twilight Forest', ['twilightforest:twilight_forest'], [
+    'A forest of bosses, to be beaten in order. &2The Twilight Forest&r chapter has the way through.',
+], ['start'], 'hv')
+visit('undergarden', '&8Arrive in the Undergarden', ['undergarden:undergarden'], [
+    'Dark caverns with uranium, thorium and rare earths. &8The Undergarden&r chapter has the rest.',
+], ['start'], 'ev')
+visit('alfheim', '&aArrive in Alfheim', ['mythicbotany:alfheim'], [
+    '&eMythic Botany&r adds Alfheim itself: the elves\' world on the other side of Botania\'s Elven Gateway. More in &aFlower Power&r.',
+], ['start'], 'hv', kind='opt')
+
+# ---------------------------------------------------------------- space (rocket tiers as in Space Race)
+visit('moon', '&7Land on the Moon', ['ad_astra:moon'], [
+    'A Tier 1 rocket. Desh and the Moon\'s own ore veins. Rockets, suits and fuel are in &9Space Race&r.',
+], ['start'], 'hv', kind='main')
+visit('mars', '&cLand on Mars', ['ad_astra:mars'], ['A Tier 2 rocket, built from desh. Ostrum is here.'], ['v_moon'], 'ev')
+visit('venus', '&6Land on Venus', ['ad_astra:venus'], ['A Tier 3 rocket. Acid rain and calorite. Wear the netherite space suit.'], ['v_mars'], 'iv')
+visit('mercury', '&6Land on Mercury', ['ad_astra:mercury'], ['A Tier 3 rocket. The closest world to the sun.'], ['v_mars'], 'iv')
+visit('mars_moons', 'Phobos and Deimos', ['adastraextra:phobos', 'adastraextra:deimos'], [
+    'The two moons of Mars, from &eAd Astra Extra&r. A Tier 3 rocket. Land on both.',
+], ['v_mars'], 'iv', kind='opt')
+visit('glacio', '&bLand on Glacio', ['ad_astra:glacio'], ['A Tier 4 rocket, built from calorite. A frozen world around another star.'], ['v_venus'], 'luv')
+visit('jupiter', '&eJupiter', ['adastraextra:jupiter'], ['A Tier 5 rocket. Do not stand in the gas clouds.'], ['v_glacio'], 'zpm')
+visit('jupiter_moons', 'The Moons of Jupiter', ['adastraextra:metis', 'adastraextra:adrastea', 'adastraextra:amalthea', 'adastraextra:thebe'], [
+    'Metis, Adrastea, Amalthea and Thebe. Land on all four.',
+], ['v_jupiter'], 'zpm', kind='opt')
+visit('saturn', '&eSaturn', ['adastraextra:saturn'], ['A Tier 6 rocket.'], ['v_jupiter'], 'uv')
+visit('uranus', '&bUranus', ['adastraextra:uranus'], ['A Tier 7 rocket.'], ['v_saturn'], 'uhv')
+visit('neptune', '&9Neptune', ['adastraextra:neptune'], ['A Tier 7 rocket. The edge of the solar system.'], ['v_saturn'], 'uhv')
+
+# ---------------------------------------------------------------- through the Stargate
+q('v_gate', '&eThe Stargate Worlds', ['check'], [
+    '&eStargate Journey&r adds planets you can only reach by dialing a Stargate: deserts, oceans, forests and a ship far out in space.',
+    'The Stargates themselves are in &dEndgame Goals&r.',
+], ['start'], kind='hub', xp=0)
+for k, title, desc in [
+    ('abydos', 'Abydos', 'Desert, spires and an oasis.'),
+    ('chulak', 'Chulak', 'Plains and forest.'),
+    ('cavum_tenebrae', 'Cavum Tenebrae', 'A shattered crust, and very little light.'),
+    ('lantea', 'Lantea', 'Deep ocean as far as you can see.'),
+    ('athos', 'Athos', 'Forest, in another galaxy.'),
+    ('rima', 'Rima', 'Shattered plains split by deep cracks.'),
+    ('tollan', 'Tollan', 'Basalt deltas, wasteland and volcanic mountains.'),
+    ('unitas', 'Unitas', 'A desert world.'),
+    ('destiny', 'Destiny', 'Not a planet: an ancient ship.'),
+]:
+    visit(k, title, ['sgjourney:' + k], [desc], ['v_gate'], 'end', kind='opt')
+
+# ---------------------------------------------------------------- a world of your own and OreSpawn's worlds
+q('v_orespawn', '&cOreSpawn\'s Worlds', ['check'], [
+    '&eChaos Persists&r brings back OreSpawn\'s dimensions, each with its own creatures and structures.',
+], ['start'], kind='hub', xp=0)
+for k, title, desc in [
+    ('mining', 'The Mining Dimension', 'OreSpawn\'s world for miners.'),
+    ('utopia', 'Utopia', 'The Utopia Plains.'),
+    ('village', 'The Village Dimension', 'The Village Plains.'),
+    ('crystal', 'The Crystal Dimension', 'Crystal Peaks: crystal trees, kyanite and pink tourmaline.'),
+    ('danger', 'The Danger Dimension', 'Danger Flats, its dungeons and the Ender Castle.'),
+    ('chaos', 'The Chaos Dimension', 'The Chaos Islands.'),
+]:
+    visit('cp_' + k, title, ['chaospersists:' + k], [desc], ['v_orespawn'], 'mv', kind='opt')

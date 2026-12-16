@@ -16,7 +16,7 @@ item_ids:
 
 **Tier:** MV · **Kind:** Farming · **From:** KubaTech (GTNH)
 
-A mob farm. Put a spawn egg or a Hostile Neural Networks data model in an input bus (not used up) and a sword (for looting) if you like: every cycle rolls the mob's loot many times in parallel. Power scales with the mob's health; bosses are refused. A data model's tier adds bonus loot rolls. Hostile mobs can roll as infernal (sigils raise the odds).
+A mob farm. Put a spawn egg or a Hostile Neural Networks data model in an input bus (not used up) and a sword (for looting) if you like: every cycle rolls the mob's loot many times in parallel. Power scales with the mob's health. Bosses work only from their own data model (not a spawn egg), up to 16 at once, and are never infernal. A data model's tier adds bonus loot rolls. Hostile mobs can roll as infernal (sigils raise the odds).
 
 ## Building it
 
@@ -45,7 +45,7 @@ From the controller's tooltip:
 * Extra power runs more mobs at once, up to 256
 * Hostile mobs can be infernal (1 in 20, like in the world) and drop infernal loot
 * Sigils make every mob infernal: Rare normal odds, Ultra / Infernal better rank odds
-* Bosses can't be crushed
+* Bosses only from their own Data Model (not a spawn egg), up to 16 at once
 * Idea from GT New Horizons (KubaTech)
 
 | | |

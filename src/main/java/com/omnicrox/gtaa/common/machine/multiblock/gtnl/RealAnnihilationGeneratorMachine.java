@@ -58,25 +58,23 @@ public class RealAnnihilationGeneratorMachine extends WorkableElectricMultiblock
         return MANAGED_FIELD_HOLDER;
     }
 
-    private static Block[] tiers(String prefix) {
-        Block[] out = new Block[9];
-        for (int i = 0; i < 9; i++) {
-            Block b = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("gtna", prefix + i));
-            out[i] = b == null ? Blocks.BEDROCK : b;
-        }
+    /** GTAA's own Field Generators of a family (and Nexus's of the same name when installed), tier 0-8. */
+    private static Block[][] tiers(int family) {
+        Block[][] out = new Block[9][];
+        for (int i = 0; i < 9; i++) out[i] = com.omnicrox.gtaa.common.data.GTAACasings.fieldGenerator(family, i);
         return out;
     }
 
     public static TraceabilityPredicate timeFields() {
-        return QuantumForceTransformerMachine.tiered(CTX_TIME, () -> tiers("time_acceleration_field_generator_tier_"), "Time field generators");
+        return QuantumForceTransformerMachine.tieredAny(CTX_TIME, () -> tiers(2), "Time field generators");
     }
 
     public static TraceabilityPredicate spaceFields() {
-        return QuantumForceTransformerMachine.tiered(CTX_SPACE, () -> tiers("spacetime_compression_field_generator_tier_"), "Spacetime field generators");
+        return QuantumForceTransformerMachine.tieredAny(CTX_SPACE, () -> tiers(0), "Spacetime field generators");
     }
 
     public static TraceabilityPredicate stabFields() {
-        return QuantumForceTransformerMachine.tiered(CTX_STAB, () -> tiers("stabilisation_field_generator_tier_"), "Stabilisation field generators");
+        return QuantumForceTransformerMachine.tieredAny(CTX_STAB, () -> tiers(1), "Stabilisation field generators");
     }
 
     private int ctx(String key) {

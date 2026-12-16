@@ -59,7 +59,7 @@ From the controller's tooltip:
 | Block | Count |
 |---|---|
 | **Quantum Glass** | 252 |
-| <ItemLink id="gtna:molecular_casing" /> | 229 |
+| <ItemLink id="gtapexadditions:molecular_casing" /> | 229 |
 | **Advanced Cryogenic Casing** | 66 |
 | **Active Neutronium Casing** | 54 |
 | <ItemLink id="gtna:containment_field_generator" /> | 33 |

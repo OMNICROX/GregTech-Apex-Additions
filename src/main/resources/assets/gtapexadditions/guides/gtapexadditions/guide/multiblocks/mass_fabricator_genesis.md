@@ -29,6 +29,8 @@ list every block you need; the sliders under it pick a tier or show one layer at
 
 1. It makes **UU-Matter out of energy**.
 2. Parallels come only from **Parallel Hatches**: use as many as you like, they add up. Perfect overclocks.
+3. It also has the [Matter Fabricator](matter_fabricator.md)'s two modes (matter balls, UU Matter Amplifier, AE2
+   Singularities, and Avaritia's singularities), **4x faster** and with **64 parallels** on top of the hatches'.
 
 ## Reference
 
@@ -38,6 +40,8 @@ From the controller's tooltip:
 * Even though the future seems far away, it is actually beginning right now.
 * Energy - Mass : Interface.
 * Makes UU-Matter out of energy
+* Also runs the Matter Fabricator's recipes and Avaritia singularities:
+* 4x faster, 64 parallels plus the hatches'
 * Parallels come from Parallel Hatches: use as many as you like, they add up
 * Perfect overclocks
 * Ported from Twist Space Technology (GTNH addon)
@@ -53,7 +57,7 @@ From the controller's tooltip:
 | Block | Count |
 |---|---|
 | **Ultimate Advanced Molecular Casing** | 3042 |
-| <ItemLink id="gtna:infinite_spacetime_energy_boundary_casing" /> | 1186 |
+| <ItemLink id="gtapexadditions:infinite_spacetime_energy_boundary_casing" /> | 1186 |
 | **Ultimate Molecular Casing** | 1176 |
 | **Teleportation Casing** | 624 |
 | **Quantum Glass** | 144 |

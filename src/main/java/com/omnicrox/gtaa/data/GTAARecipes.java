@@ -24,6 +24,8 @@ public class GTAARecipes {
 
     public static void init(Consumer<FinishedRecipe> provider) {
         GTAABecRecipes.init(provider);
+        GTAAStatusRecipes.init(provider);
+        GTAAGTPPRecipes.init(provider);
         GTAADysonRecipes.init(provider);
         GTAAGTNLWirelessRecipes.init(provider);
         GTAAHeroRecipes.init(provider);

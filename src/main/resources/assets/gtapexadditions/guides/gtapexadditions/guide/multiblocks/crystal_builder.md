@@ -56,7 +56,7 @@ From the controller's tooltip:
 
 | Block | Count |
 |---|---|
-| <ItemLink id="gtna:molecular_casing" /> | 1463 |
+| <ItemLink id="gtapexadditions:molecular_casing" /> | 1463 |
 | **Reinforced Fusion Glass** | 896 |
 | <ItemLink id="gtceu:high_power_casing" /> | 749 |
 | <ItemLink id="gtna:pressure_containment_casing" /> | 388 |

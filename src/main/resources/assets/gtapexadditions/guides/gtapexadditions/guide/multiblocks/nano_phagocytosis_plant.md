@@ -57,7 +57,7 @@ From the controller's tooltip:
 
 | Block | Count |
 |---|---|
-| <ItemLink id="gtna:radiant_naquadah_alloy_casing" /> | 806 |
+| <ItemLink id="gtapexadditions:radiant_naquadah_alloy_casing" /> | 806 |
 | <ItemLink id="gtna:pressure_containment_casing" /> | 492 |
 | **Basic Photolithographic Framework Casing** | 477 |
 | <ItemLink id="gtceu:nonconducting_casing" /> | 475 |

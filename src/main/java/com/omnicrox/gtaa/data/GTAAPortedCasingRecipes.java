@@ -39,6 +39,7 @@ public class GTAAPortedCasingRecipes {
     }
 
     public static void init(Consumer<FinishedRecipe> provider) {
+        ownCasings(provider);
         thirdBatch(provider);
         ASSEMBLER_RECIPES.recipeBuilder(id("fortify_glowstone"))
                 .inputItems(new ItemStack(Items.GLOWSTONE, 4)).inputItems(frameGt, GTMaterials.Steel)
@@ -380,7 +381,7 @@ public class GTAAPortedCasingRecipes {
                 .inputFluids(GTMaterials.Helium.getFluid(com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys.LIQUID, 8000))
                 .outputItems(GTAABlocks.INFINITY_COOLED_CASING.asStack(2))
                 .duration(800).EUt(VA[UHV]).save(provider);
-        Item molecular = item("gtna:molecular_casing", GTBlocks.HIGH_POWER_CASING.asStack().getItem());
+        Item molecular = GTAABlocks.MOLECULAR_CASING.asItem();
         Item field = item("gtna:containment_field_generator", GTBlocks.FUSION_COIL.asStack().getItem());
         ASSEMBLY_LINE_RECIPES.recipeBuilder(id("ultimate_molecular_casing"))
                 .inputItems(new ItemStack(molecular, 2)).inputItems(plateDense, GTMaterials.Neutronium, 4)
@@ -481,5 +482,77 @@ public class GTAAPortedCasingRecipes {
                 null, 0, null, GTMaterials.Naquadah, 4 * INGOT, dust, GTMaterials.MolybdenumDisilicide, 16);
         asm(p, "chemically_resistant_casing", GTAABlocks.CHEMICALLY_RESISTANT_CASING.asStack(2), GTMaterials.Tritanium, UHV,
                 GTMaterials.Polybenzimidazole, 6, null, null, 0, plate, GTMaterials.Polytetrafluoroethylene, 2);
+    }
+
+    /**
+     * GTAA's own versions of casings GT: Nexus also adds (textures from GT: New Horizons). Tiers follow the earliest
+     * GTAA machine that needs each one: Red Steel MV, Radiant Naquadah Alloy IV, Molecular UV, Dimensionally
+     * Transcendent UHV, Infinite Spacetime Energy Boundary UEV.
+     */
+    private static void ownCasings(Consumer<FinishedRecipe> provider) {
+        fieldGenerators(provider);
+        ASSEMBLER_RECIPES.recipeBuilder(id("red_steel_casing"))
+                .inputItems(plate, GTMaterials.RedSteel, 6).inputItems(frameGt, GTMaterials.Steel)
+                .circuitMeta(6)
+                .outputItems(GTAABlocks.RED_STEEL_CASING.asStack(2))
+                .duration(50).EUt(VA[LV]).save(provider);
+        ASSEMBLER_RECIPES.recipeBuilder(id("radiant_naquadah_alloy_casing"))
+                .inputItems(plate, GTMaterials.Naquadah, 6).inputItems(frameGt, GTMaterials.TungstenSteel)
+                .circuitMeta(6)
+                .outputItems(GTAABlocks.RADIANT_NAQUADAH_ALLOY_CASING.asStack(2))
+                .duration(50).EUt(VA[IV]).save(provider);
+        ASSEMBLER_RECIPES.recipeBuilder(id("molecular_casing"))
+                .inputItems(plate, GTMaterials.Osmiridium, 6).inputItems(frameGt, GTMaterials.NaquadahAlloy)
+                .inputItems(GTItems.FIELD_GENERATOR_ZPM)
+                .inputFluids(GTMaterials.SolderingAlloy.getFluid(2 * INGOT))
+                .circuitMeta(6)
+                .outputItems(GTAABlocks.MOLECULAR_CASING.asStack(2))
+                .duration(100).EUt(VA[ZPM]).save(provider);
+        ASSEMBLER_RECIPES.recipeBuilder(id("dimensionally_transcendent_casing"))
+                .inputItems(plate, GTMaterials.Neutronium, 6).inputItems(frameGt, GTMaterials.Tritanium)
+                .inputItems(GTItems.FIELD_GENERATOR_UV, 2)
+                .inputFluids(GTMaterials.SolderingAlloy.getFluid(4 * INGOT))
+                .circuitMeta(6)
+                .outputItems(GTAABlocks.DIMENSIONALLY_TRANSCENDENT_CASING.asStack(2))
+                .duration(200).EUt(VA[UV]).save(provider);
+        ASSEMBLER_RECIPES.recipeBuilder(id("infinite_spacetime_energy_boundary_casing"))
+                .inputItems(plateDense, GTMaterials.Neutronium, 4).inputItems(frameGt, GTMaterials.Neutronium)
+                .inputItems(GTItems.FIELD_GENERATOR_UHV, 2).inputItems(CustomTags.UHV_CIRCUITS, 2)
+                .inputFluids(GTMaterials.Naquadria.getFluid(4 * INGOT))
+                .circuitMeta(6)
+                .outputItems(GTAABlocks.INFINITE_SPACETIME_ENERGY_BOUNDARY_CASING.asStack(2))
+                .duration(400).EUt(VA[UHV]).save(provider);
+    }
+
+
+    /**
+     * GTAA's 27 Field Generators (the Strange Matter Aggregator's ring blocks): tiers 0-2 at UHV, 3-5 at UEV, 6-8 at
+     * UIV, 2 per craft, programmed circuit 1-3 = tier within the band. Spacetime Compression takes Gravi Stars, Stabilisation sensors, Time Acceleration emitters.
+     */
+    private static void fieldGenerators(Consumer<FinishedRecipe> provider) {
+        int[] volt = { UHV, UEV, UIV };
+        Item[] fieldGen = { GTItems.FIELD_GENERATOR_UHV.get(), GTItems.FIELD_GENERATOR_UEV.get(), GTItems.FIELD_GENERATOR_UIV.get() };
+        Item[] sensor = { GTItems.SENSOR_UHV.get(), GTItems.SENSOR_UEV.get(), GTItems.SENSOR_UIV.get() };
+        Item[] emitter = { GTItems.EMITTER_UHV.get(), GTItems.EMITTER_UEV.get(), GTItems.EMITTER_UIV.get() };
+        var circuits = java.util.List.of(CustomTags.UHV_CIRCUITS, CustomTags.UEV_CIRCUITS, CustomTags.UIV_CIRCUITS);
+        var fluids = new com.gregtechceu.gtceu.api.data.chemical.material.Material[] { GTMaterials.SolderingAlloy,
+                GTMaterials.Naquadria, GTMaterials.Neutronium };
+        for (int f = 0; f < 3; f++)
+            for (int t = 0; t < 9; t++) {
+                int band = t / 3, n = t % 3 + 1;
+                Item part = f == 0 ? GTItems.GRAVI_STAR.get() : f == 1 ? sensor[band] : emitter[band];
+                var b = ASSEMBLER_RECIPES.recipeBuilder(id(GTAABlocks.FIELD_GENERATOR_FAMILIES[f] + "_tier_" + t))
+                        .inputItems(frameGt, GTMaterials.Neutronium)
+                        .inputItems(plateDense, GTMaterials.Neutronium, 2 + 2 * band)
+                        .inputItems(fieldGen[band], n)
+                        .inputItems(part, n)
+                        .inputItems(circuits.get(band), n)
+                        // the three tiers of a band differ only in counts, which GTCEu's lookup treats as one recipe
+                        .circuitMeta(n);
+                if (band == 2) b.inputItems(com.omnicrox.gtaa.common.data.GTAAItems.NUCLEAR_STAR.get(), n);
+                b.inputFluids(fluids[band].getFluid(2 * n * INGOT))
+                        .outputItems(GTAABlocks.FIELD_GENERATORS[f][t].asStack(2))
+                        .duration(200 * (t + 1)).EUt(VA[volt[band]]).save(provider);
+            }
     }
 }

@@ -43,7 +43,7 @@ list every block you need; the sliders under it pick a tier or show one layer at
 
 | Block | Count |
 |---|---|
-| <ItemLink id="gtna:red_steel_casing" /> | 54 |
+| <ItemLink id="gtapexadditions:red_steel_casing" /> | 54 |
 | <ItemLink id="gtceu:tungsten_frame" /> | 36 |
 | <ItemLink id="gtapexadditions:borosilicate_glass" /> | 12 |
 

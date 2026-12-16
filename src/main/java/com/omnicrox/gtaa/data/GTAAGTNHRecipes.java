@@ -170,7 +170,7 @@ public final class GTAAGTNHRecipes {
         ASSEMBLER_RECIPES.recipeBuilder("gtapexadditions:radiation_absorbent_casing")
                 .inputItems(plate, GTMaterials.Lead, 6).inputItems(plate, GTMaterials.Neutronium, 2)
                 .inputItems(frameGt, GTMaterials.Tritanium).circuitMeta(6)
-                .outputItems(GTAABlocks.RADIATION_ABSORBENT_CASING.asStack(2)).duration(100).EUt(VA[UHV]).save(provider);
+                .outputItems(GTAABlocks.RADIATION_ABSORBENT_CASING.asStack(2)).duration(100).EUt(VA[LuV]).save(provider);   // LuV: the Draconic Fusion Crafting is LuV; its other users (black hole compressor, Kerr-Newman, EoH injector, Aetron) are gated by their own controllers
         ASSEMBLER_RECIPES.recipeBuilder("gtapexadditions:hawking_glass")
                 .inputItems(GTBlocks.FUSION_GLASS.asItem(), 2).inputItems(GTItems.GRAVI_STAR).circuitMeta(6)
                 .outputItems(GTAABlocks.HAWKING_GLASS.asStack(2)).duration(100).EUt(VA[UHV]).save(provider);

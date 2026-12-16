@@ -55,7 +55,7 @@ From the controller's tooltip:
 
 | Block | Count |
 |---|---|
-| <ItemLink id="gtna:dimensionally_transcendent_casing" /> | 263 |
+| <ItemLink id="gtapexadditions:dimensionally_transcendent_casing" /> | 263 |
 | <ItemLink id="gtna:dimension_injection_casing" /> | 162 |
 | <ItemLink id="gtna:containment_field_generator" /> | 86 |
 | <ItemLink id="gtna:plasma_forge_bridge_casing" /> | 70 |

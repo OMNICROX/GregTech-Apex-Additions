@@ -33,9 +33,9 @@ q('motor4', 'Space Elevator Motor MK-IV', ['gtapexadditions:space_elevator_motor
 
 # ---- the chain to UXV
 q('solder', '&eMutated Living Solder', ['gtna:mutated_living_solder_bucket'], [
-    'Mixer at UIV: bismuth, tin and infinity dust and a Gravi-Star in molten Indalloy 140.',
-    'The solder of UXV and OpV.',
-], ['start'], kind='main')
+    'Mixer at UHV: bismuth, tin and infinity dust and a Gravi-Star in molten Indalloy 140.',
+    'The solder of the GT-Not-Leisure machines, the UEV restraint device and everything from UIV up.',
+], ['uhv/start'], kind='main')
 q('mellion', '&eMellion', ['gtna:mellion_dust*4'], [
     'Mixer: tritanium, orundum and rubidium dust, blaze powder, redstone and atomic separation catalyst dust in DT residue.',
     '&cThe recipe is UXV voltage.&r Run it in a multiblock mixer with two UIV energy hatches.',
@@ -104,6 +104,7 @@ q('sma', 'Strange Matter Aggregator', ['gtapexadditions:strange_matter_aggregato
 ], ['sass', 'uev/nuclear_star'], kind='opt', guide='multiblocks/strange_matter_aggregator.md')
 q('mfg', 'Mass Fabricator Genesis', ['gtapexadditions:mass_fabricator_genesis'], [
     'UU-matter from a programmed circuit and power, nothing else.',
+    'It also runs the Matter Fabricator\'s modes (matter balls, UU Matter Amplifier, AE2 and Avaritia singularities) four times as fast, with 64 parallels on top of the hatches\'.',
 ], ['field_gen', 'uev/nuclear_star'], kind='opt', guide='multiblocks/mass_fabricator_genesis.md')
 q('dyson', 'Dyson Sphere Module Launch Site', ['gtapexadditions:dyson_sphere_launch_site'], [
     "Assembly line. Launches Solar Sails (sails) and Small Launch Vehicles (nodes) into your own Dyson Sphere around this star system's star. Faster with better Space Elevator Motors; Space Warpers give overload mode. Without an energy hatch it uses the wireless EU network.",

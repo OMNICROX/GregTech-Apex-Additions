@@ -57,7 +57,7 @@ From the controller's tooltip:
 
 | Block | Count |
 |---|---|
-| <ItemLink id="gtna:molecular_casing" /> | 260 |
+| <ItemLink id="gtapexadditions:molecular_casing" /> | 260 |
 | **Quantum Glass** | 120 |
 | **Quantum Force Conductor** | 56 |
 | <ItemLink id="gtna:molecular_coil" /> | 16 |
@@ -69,7 +69,7 @@ Hatches in the preview (examples: any tier that fits the spot works; the hatch b
 
 | Block | Count |
 |---|---|
-| <ItemLink id="gtna:molecular_casing" /> | 1548 |
+| <ItemLink id="gtapexadditions:molecular_casing" /> | 1548 |
 | **Quantum Glass** | 1408 |
 | **Quantum Force Conductor** | 448 |
 | **Spacetime Altering Casing** | 121 |

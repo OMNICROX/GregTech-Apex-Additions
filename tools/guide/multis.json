@@ -238,7 +238,7 @@
     "first": {
       "size": "29x15x15",
       "blocks": {
-        "gtna:molecular_casing": 1021,
+        "gtapexadditions:molecular_casing": 1021,
         "gtapexadditions:pur_pressure_casing": 968,
         "gtapexadditions:quantum_glass": 288,
         "gtceu:tritanium_frame": 276,
@@ -248,7 +248,7 @@
         "gtceu:high_power_casing": 97,
         "gtapexadditions:gtnl_fusion_glass": 96,
         "gtna:containment_field_generator": 76,
-        "gtna:radiant_naquadah_alloy_casing": 72,
+        "gtapexadditions:radiant_naquadah_alloy_casing": 72,
         "gtapexadditions:hyper_core": 48,
         "gtceu:ulv_energy_input_hatch": 1,
         "gtmthings:ulv_huge_item_export_bus": 1,
@@ -692,8 +692,8 @@
     "first": {
       "size": "27x21x21",
       "blocks": {
-        "gtna:molecular_casing": 674,
-        "gtna:radiant_naquadah_alloy_casing": 598,
+        "gtapexadditions:molecular_casing": 674,
+        "gtapexadditions:radiant_naquadah_alloy_casing": 598,
         "gtapexadditions:space_elevator_base_casing": 400,
         "gtceu:neutronium_frame": 44,
         "gtapexadditions:gtnl_fusion_glass": 30,
@@ -836,7 +836,7 @@
     "first": {
       "size": "35x19x36",
       "blocks": {
-        "gtna:dimensionally_transcendent_casing": 880,
+        "gtapexadditions:dimensionally_transcendent_casing": 880,
         "gtapexadditions:magnetic_flux_casing": 772,
         "gtca:high_energy_ultraviolet_emitter_casing": 489,
         "gtapexadditions:hyper_core": 278,
@@ -883,9 +883,9 @@
     "first": {
       "size": "17x25x27",
       "blocks": {
-        "gtna:molecular_casing": 1869,
+        "gtapexadditions:molecular_casing": 1869,
         "gtapexadditions:pur_pressure_casing": 480,
-        "gtna:radiant_naquadah_alloy_casing": 301,
+        "gtapexadditions:radiant_naquadah_alloy_casing": 301,
         "gtapexadditions:inconel_reinforced_casing": 293,
         "gtapexadditions:advanced_iridium_plated_casing": 230,
         "gtna:pressure_containment_casing": 201,
@@ -1665,7 +1665,7 @@
         "gtca:pressure_resistant_wall": 258,
         "gtceu:tungstensteel_pipe_casing": 172,
         "gtca:cosmic_neutronium_frame": 129,
-        "gtna:red_steel_casing": 97,
+        "gtapexadditions:red_steel_casing": 97,
         "gtapexadditions:blast_smelter_heat_containment_coil": 54,
         "gtapexadditions:advanced_iridium_plated_casing": 25,
         "gtapexadditions:advanced_filter_casing": 24,
@@ -1736,7 +1736,7 @@
     "first": {
       "size": "21x24x38",
       "blocks": {
-        "gtna:radiant_naquadah_alloy_casing": 806,
+        "gtapexadditions:radiant_naquadah_alloy_casing": 806,
         "gtna:pressure_containment_casing": 492,
         "gtapexadditions:basic_photolithographic_framework_casing": 477,
         "gtceu:nonconducting_casing": 475,
@@ -2134,7 +2134,7 @@
       "size": "23x18x23",
       "blocks": {
         "gtna:pressure_containment_casing": 461,
-        "gtna:radiant_naquadah_alloy_casing": 361,
+        "gtapexadditions:radiant_naquadah_alloy_casing": 361,
         "gtapexadditions:advanced_iridium_plated_casing": 156,
         "gtapexadditions:shielded_accelerator_casing": 96,
         "gtceu:high_power_casing": 96,
@@ -3212,7 +3212,7 @@
     "first": {
       "size": "23x34x20",
       "blocks": {
-        "gtna:molecular_casing": 1463,
+        "gtapexadditions:molecular_casing": 1463,
         "gtapexadditions:gtnl_fusion_glass": 896,
         "gtceu:high_power_casing": 749,
         "gtna:pressure_containment_casing": 388,
@@ -3323,7 +3323,7 @@
         "gtapexadditions:defc_casing": 208,
         "gtapexadditions:advanced_iridium_plated_casing": 193,
         "gtceu:neutronium_frame": 116,
-        "gtna:molecular_casing": 92,
+        "gtapexadditions:molecular_casing": 92,
         "gtapexadditions:volcanus_casing": 72,
         "gtapexadditions:gtnl_fusion_glass": 40,
         "gtceu:cupronickel_coil_block": 32,
@@ -3528,7 +3528,7 @@
         "gtceu:assembly_line_unit": 116,
         "gtapexadditions:assembler_machine_casing": 102,
         "gtapexadditions:motor_machine_casing": 80,
-        "gtna:molecular_casing": 74,
+        "gtapexadditions:molecular_casing": 74,
         "gtapexadditions:gtnl_neutron_gearbox_casing": 39,
         "gtceu:ulv_output_hatch": 1,
         "gtceu:ulv_input_bus": 1,
@@ -4030,7 +4030,7 @@
       "blocks": {
         "gtapexadditions:pur_naquadria_casing": 960,
         "gtceu:neutronium_frame": 480,
-        "gtna:molecular_casing": 242,
+        "gtapexadditions:molecular_casing": 242,
         "gtna:containment_field_generator": 192,
         "gtceu:cupronickel_coil_block": 188,
         "gtapexadditions:gtnl_fusion_glass": 144,
@@ -4652,12 +4652,12 @@
     "first": {
       "size": "64x50x64",
       "blocks": {
-        "gtna:molecular_casing": 3874,
+        "gtapexadditions:molecular_casing": 3874,
         "gtapexadditions:borosilicate_glass": 3158,
         "gtna:high_strength_concrete": 3123,
         "gtna:dyson_receiver_casing": 2164,
         "gtca:isa_mill_gearbox": 912,
-        "gtna:infinite_spacetime_energy_boundary_casing": 691,
+        "gtapexadditions:infinite_spacetime_energy_boundary_casing": 691,
         "gtna:dyson_control_casing": 618,
         "gtna:infinity_frame": 376,
         "gtapexadditions:teleportation_casing": 338,
@@ -4887,8 +4887,8 @@
       "size": "31x10x31",
       "blocks": {
         "gtna:neutronium_stable_casing": 505,
-        "gtna:radiant_naquadah_alloy_casing": 345,
-        "gtna:molecular_casing": 313,
+        "gtapexadditions:radiant_naquadah_alloy_casing": 345,
+        "gtapexadditions:molecular_casing": 313,
         "gtna:pressure_containment_casing": 212,
         "gtapexadditions:antifreeze_heatproof_casing": 168,
         "gtapexadditions:ultra_high_strength_concrete_floor": 108,
@@ -4990,7 +4990,7 @@
         "gtceu:heatproof_machine_casing": 937,
         "gtceu:cupronickel_coil_block": 864,
         "gtapexadditions:thermal_containment_casing": 780,
-        "gtna:radiant_naquadah_alloy_casing": 428,
+        "gtapexadditions:radiant_naquadah_alloy_casing": 428,
         "gtapexadditions:borosilicate_glass": 332,
         "gtapexadditions:black_plutonium_item_pipe_casing": 308,
         "gtapexadditions:blast_smelter_heat_containment_coil": 280,
@@ -5453,7 +5453,7 @@
       "blocks": {
         "gtapexadditions:borosilicate_glass": 1274,
         "gtapexadditions:advanced_iridium_plated_casing": 1069,
-        "gtna:molecular_casing": 419,
+        "gtapexadditions:molecular_casing": 419,
         "gtceu:high_power_casing": 236,
         "gtceu:filter_casing": 232,
         "gtapexadditions:laser_containment_casing": 128,
@@ -5739,7 +5739,7 @@
       "size": "3x5x3",
       "blocks": {
         "gtceu:cupronickel_coil_block": 24,
-        "gtna:red_steel_casing": 10,
+        "gtapexadditions:red_steel_casing": 10,
         "gtceu:ulv_input_bus": 1,
         "gtceu:cleaning_maintenance_hatch": 1,
         "gtna:vacuum_drying_furnace": 1,
@@ -5848,7 +5848,7 @@
       "size": "15x23x25",
       "blocks": {
         "gtceu:ultimet_frame": 403,
-        "gtna:radiant_naquadah_alloy_casing": 395,
+        "gtapexadditions:radiant_naquadah_alloy_casing": 395,
         "gtapexadditions:naquadah_reinforced_block": 360,
         "gtceu:hsss_frame": 317,
         "gtceu:clean_machine_casing": 310,
@@ -6166,7 +6166,7 @@
       "size": "15x31x15",
       "blocks": {
         "gtapexadditions:quantum_glass": 252,
-        "gtna:molecular_casing": 229,
+        "gtapexadditions:molecular_casing": 229,
         "gtapexadditions:advanced_cryogenic_casing": 66,
         "gtapexadditions:active_neutronium_casing": 54,
         "gtna:containment_field_generator": 33,
@@ -6544,7 +6544,7 @@
       "blocks": {
         "gtceu:high_temperature_smelting_casing": 1661,
         "gtceu:cupronickel_coil_block": 510,
-        "gtna:radiant_naquadah_alloy_casing": 399,
+        "gtapexadditions:radiant_naquadah_alloy_casing": 399,
         "gtceu:tungsten_steel_frame": 277,
         "gtapexadditions:osmium_item_pipe_casing": 238,
         "gtceu:steel_frame": 222,
@@ -6636,7 +6636,7 @@
         "gtceu:superconducting_coil": 52,
         "gtceu:zpm_machine_casing": 44,
         "gtceu:naquadria_frame": 32,
-        "gtna:radiant_naquadah_alloy_casing": 24,
+        "gtapexadditions:radiant_naquadah_alloy_casing": 24,
         "gtceu:filter_casing": 24,
         "gtapexadditions:gtnl_neutron_pipe_block": 13,
         "gtapexadditions:electrode_casing": 12,
@@ -6812,7 +6812,7 @@
       "size": "38x7x17",
       "blocks": {
         "gtapexadditions:advanced_iridium_plated_casing": 1261,
-        "gtna:radiant_naquadah_alloy_casing": 376,
+        "gtapexadditions:radiant_naquadah_alloy_casing": 376,
         "gtapexadditions:shielded_accelerator_casing": 175,
         "gtapexadditions:borosilicate_glass": 140,
         "gtna:neutronium_stable_casing": 115,
@@ -6820,7 +6820,7 @@
         "gtna:dimension_injection_casing": 96,
         "gtceu:superconducting_coil": 96,
         "gtceu:neutronium_frame": 74,
-        "gtna:molecular_casing": 44,
+        "gtapexadditions:molecular_casing": 44,
         "gtapexadditions:active_neutronium_casing": 44,
         "gtapexadditions:electrode_casing": 28,
         "gtna:containment_field_generator": 26,
@@ -6957,7 +6957,7 @@
         "gtapexadditions:advanced_iridium_plated_casing": 2382,
         "gtapexadditions:iridium_reinforced_neutronium_casing": 1392,
         "gtapexadditions:borosilicate_glass": 1342,
-        "gtna:radiant_naquadah_alloy_casing": 1115,
+        "gtapexadditions:radiant_naquadah_alloy_casing": 1115,
         "gtapexadditions:neutronium_load_bearing_casing": 1057,
         "gtapexadditions:containment_field_machine_casing": 813,
         "gtapexadditions:neutronium_reinforced_borosilicate_glass": 676,
@@ -7740,7 +7740,7 @@
     "first": {
       "size": "121x112x109",
       "blocks": {
-        "gtna:radiant_naquadah_alloy_casing": 17604,
+        "gtapexadditions:radiant_naquadah_alloy_casing": 17604,
         "gtapexadditions:extreme_density_casing": 11539,
         "gtapexadditions:shielded_accelerator_casing": 2839,
         "gtna:dyson_receiver_casing": 1336,
@@ -7751,7 +7751,7 @@
         "gtapexadditions:quantum_glass": 253,
         "gtna:dyson_control_toroid": 213,
         "gtna:time_acceleration_field_generator_tier_0": 152,
-        "gtna:dimensionally_transcendent_casing": 23,
+        "gtapexadditions:dimensionally_transcendent_casing": 23,
         "gtceu:ulv_input_bus": 1,
         "gtapexadditions:real_annihilation_generator": 1,
         "gtceu:ulv_input_hatch": 1,
@@ -7846,7 +7846,7 @@
         "gtapexadditions:mining_neutronium_casing": 959,
         "gtapexadditions:quantum_glass": 392,
         "gtceu:naquadah_alloy_frame": 324,
-        "gtna:radiant_naquadah_alloy_casing": 317,
+        "gtapexadditions:radiant_naquadah_alloy_casing": 317,
         "gtna:molecular_coil": 309,
         "gtapexadditions:space_elevator_base_casing": 296,
         "gtna:plasma_forge_bridge_casing": 240,
@@ -7882,8 +7882,8 @@
       "§7 Constrained Star Matter (better ones: more rods per Nuclear Star, less plasma, byproducts)",
       "§7Also eats §eStellar Alloy Frames§7 (1 per L), §eTesseracts§7 and §eNuclear Stars§7;",
       "§7 an §eExquisite Strange Crystal§7 doubles the byproducts",
-      "§7§63-8 rings§7 behind the main section, at least one of each kind, ring blocks \u003d the Forge",
-      "§7 of the Gods field generators (Spacetime Compression \u003d Oscillator, Stabilisation \u003d",
+      "§7§63-8 rings§7 behind the main section, at least one of each kind, ring blocks \u003d the",
+      "§7 Field Generators (Spacetime Compression \u003d Oscillator, Stabilisation \u003d",
       "§7 Constraintor, Time Acceleration \u003d Merger; generator tier 0-2/3-5/6-8 \u003d ring tier 1/2/3)",
       "§7No energy hatch: the run\u0027s power comes from the wireless network",
       "§cAdapted: Twist\u0027s machine makes fuel rods for its Dyson Sphere line",
@@ -7897,9 +7897,9 @@
         "gtna:reinforced_temporal_structure_casing": 1992,
         "gtna:reinforced_spatial_structure_casing": 1702,
         "gtapexadditions:quantum_glass": 1632,
-        "gtna:infinite_spacetime_energy_boundary_casing": 1427,
+        "gtapexadditions:infinite_spacetime_energy_boundary_casing": 1427,
         "gtapexadditions:spacetime_altering_casing": 164,
-        "gtna:time_acceleration_field_generator_tier_7": 144,
+        "gtapexadditions:spacetime_compression_field_generator_tier_0": 144,
         "gtapexadditions:teleportation_casing": 111,
         "gtapexadditions:ultimate_containment_field_generator": 80,
         "gtceu:ulv_input_bus": 2,
@@ -7916,9 +7916,9 @@
         "gtna:reinforced_temporal_structure_casing": 5192,
         "gtapexadditions:quantum_glass": 4192,
         "gtna:reinforced_spatial_structure_casing": 3862,
-        "gtna:infinite_spacetime_energy_boundary_casing": 3287,
+        "gtapexadditions:infinite_spacetime_energy_boundary_casing": 3287,
         "gtapexadditions:spacetime_altering_casing": 424,
-        "gtna:time_acceleration_field_generator_tier_7": 384,
+        "gtapexadditions:spacetime_compression_field_generator_tier_0": 384,
         "gtapexadditions:teleportation_casing": 291,
         "gtapexadditions:ultimate_containment_field_generator": 160,
         "gtceu:ulv_input_bus": 2,
@@ -8545,7 +8545,7 @@
     "first": {
       "size": "5x7x5",
       "blocks": {
-        "gtna:dimensionally_transcendent_casing": 48,
+        "gtapexadditions:dimensionally_transcendent_casing": 48,
         "gtna:dimension_injection_casing": 33,
         "gtna:plasma_forge_bridge_casing": 16,
         "gtceu:ulv_input_hatch": 2,
@@ -9717,7 +9717,7 @@
       "size": "19x22x19",
       "blocks": {
         "gtapexadditions:mining_black_plutonium_casing": 593,
-        "gtna:radiant_naquadah_alloy_casing": 215,
+        "gtapexadditions:radiant_naquadah_alloy_casing": 215,
         "gtapexadditions:neutronium_load_bearing_casing": 154,
         "gtapexadditions:iridium_reinforced_neutronium_casing": 102,
         "gtceu:neutronium_frame": 44,
@@ -9946,7 +9946,7 @@
       "blocks": {
         "gtceu:cupronickel_coil_block": 11520,
         "gtapexadditions:ultimate_molecular_casing": 10926,
-        "gtna:infinite_spacetime_energy_boundary_casing": 6493,
+        "gtapexadditions:infinite_spacetime_energy_boundary_casing": 6493,
         "gtapexadditions:quantum_glass": 864,
         "gtapexadditions:teleportation_casing": 841,
         "gtceu:ulv_output_hatch": 1,
@@ -10000,7 +10000,7 @@
       "blocks": {
         "gtapexadditions:force_field_glass": 3160,
         "gtna:neutronium_stable_casing": 3096,
-        "gtna:dimensionally_transcendent_casing": 1697,
+        "gtapexadditions:dimensionally_transcendent_casing": 1697,
         "gtapexadditions:infinity_cooled_casing": 1031,
         "gtapexadditions:magtech_casing": 712,
         "gtna:spacetime_assembly_line_unit": 11,
@@ -11602,7 +11602,7 @@
     "first": {
       "size": "21x21x11",
       "blocks": {
-        "gtna:molecular_casing": 260,
+        "gtapexadditions:molecular_casing": 260,
         "gtapexadditions:quantum_glass": 120,
         "gtapexadditions:qft_coil": 56,
         "gtna:molecular_coil": 16,
@@ -11618,7 +11618,7 @@
     "last": {
       "size": "21x21x123",
       "blocks": {
-        "gtna:molecular_casing": 1548,
+        "gtapexadditions:molecular_casing": 1548,
         "gtapexadditions:quantum_glass": 1408,
         "gtapexadditions:qft_coil": 448,
         "gtapexadditions:spacetime_altering_casing": 121,
@@ -12124,7 +12124,7 @@
     "first": {
       "size": "19x22x22",
       "blocks": {
-        "gtna:dimensionally_transcendent_casing": 263,
+        "gtapexadditions:dimensionally_transcendent_casing": 263,
         "gtna:dimension_injection_casing": 162,
         "gtna:containment_field_generator": 86,
         "gtna:plasma_forge_bridge_casing": 70,
@@ -12169,10 +12169,10 @@
       "size": "15x15x18",
       "blocks": {
         "gtapexadditions:gtnl_fusion_glass": 404,
-        "gtna:radiant_naquadah_alloy_casing": 266,
+        "gtapexadditions:radiant_naquadah_alloy_casing": 266,
         "gtapexadditions:thermally_insulated_casing": 252,
         "gtceu:neutronium_frame": 110,
-        "gtna:molecular_casing": 104,
+        "gtapexadditions:molecular_casing": 104,
         "gtapexadditions:electrode_casing": 64,
         "gtceu:europium_frame": 55,
         "gtceu:tungsten_steel_frame": 55,
@@ -12304,7 +12304,7 @@
       "blocks": {
         "gtca:heat_resistant_trinium_plated_casing": 2382,
         "gtapexadditions:electric_compressor_casing": 1531,
-        "gtna:radiant_naquadah_alloy_casing": 562,
+        "gtapexadditions:radiant_naquadah_alloy_casing": 562,
         "gtapexadditions:compression_pipe_casing": 193,
         "gtapexadditions:shielded_accelerator_casing": 148,
         "gtapexadditions:shielded_accelerator_glass": 147,
@@ -12748,7 +12748,7 @@
         "gtna:pressure_containment_casing": 461,
         "gtceu:high_temperature_smelting_casing": 396,
         "gtceu:naquadah_alloy_frame": 231,
-        "gtna:radiant_naquadah_alloy_casing": 229,
+        "gtapexadditions:radiant_naquadah_alloy_casing": 229,
         "gtapexadditions:antifreeze_heatproof_casing": 209,
         "gtapexadditions:advanced_iridium_plated_casing": 156,
         "gtapexadditions:gtnl_neutron_gearbox_casing": 101,
@@ -12853,7 +12853,7 @@
     "first": {
       "size": "7x5x5",
       "blocks": {
-        "gtna:red_steel_casing": 54,
+        "gtapexadditions:red_steel_casing": 54,
         "gtceu:tungsten_frame": 36,
         "gtapexadditions:borosilicate_glass": 12,
         "gtceu:iv_muffler_hatch": 1,
@@ -13220,7 +13220,7 @@
     "first": {
       "size": "15x21x15",
       "blocks": {
-        "gtna:molecular_casing": 742,
+        "gtapexadditions:molecular_casing": 742,
         "gtapexadditions:borosilicate_glass": 364,
         "gtapexadditions:compact_fusion_coil_mk1": 316,
         "gtapexadditions:electrode_casing": 156,
@@ -13712,7 +13712,7 @@
     "first": {
       "size": "33x24x33",
       "blocks": {
-        "gtna:dimensionally_transcendent_casing": 2121,
+        "gtapexadditions:dimensionally_transcendent_casing": 2121,
         "gtceu:cupronickel_coil_block": 2112,
         "gtna:dimension_injection_casing": 1268,
         "gtna:plasma_forge_bridge_casing": 120,
@@ -13848,7 +13848,7 @@
         "gtapexadditions:borosilicate_glass": 824,
         "gtceu:naquadah_alloy_frame": 384,
         "gtna:containment_field_generator": 76,
-        "gtna:molecular_casing": 64,
+        "gtapexadditions:molecular_casing": 64,
         "gtna:hollow_casing": 10,
         "gtceu:ulv_input_hatch": 1,
         "gtapexadditions:crystalline_infinitier": 1,
@@ -13968,9 +13968,9 @@
     "first": {
       "size": "53x13x62",
       "blocks": {
-        "gtna:dimensionally_transcendent_casing": 754,
+        "gtapexadditions:dimensionally_transcendent_casing": 754,
         "gtapexadditions:radiation_absorbent_casing": 346,
-        "gtna:molecular_casing": 294,
+        "gtapexadditions:molecular_casing": 294,
         "gtna:dimension_injection_casing": 253,
         "gtapexadditions:gtnl_fusion_glass": 143,
         "gtapexadditions:pur_quark_pipe": 139,
@@ -14513,7 +14513,7 @@
       "size": "9x9x52",
       "blocks": {
         "gtapexadditions:quantum_glass": 640,
-        "gtna:molecular_casing": 246,
+        "gtapexadditions:molecular_casing": 246,
         "gtceu:high_power_casing": 221,
         "gtapexadditions:space_elevator_base_casing": 202,
         "gtceu:assembly_line_casing": 128,
@@ -15582,7 +15582,7 @@
         "gtceu:extreme_engine_intake_casing": 80,
         "gtceu:assembly_line_unit": 78,
         "gtceu:white_lamp": 65,
-        "gtna:molecular_casing": 64,
+        "gtapexadditions:molecular_casing": 64,
         "gtna:component_assembly_line_casing_lv": 63,
         "gtna:spacetime_assembly_line_unit": 33,
         "gtceu:electrolytic_cell": 20,
@@ -15770,7 +15770,7 @@
       "size": "55x55x56",
       "blocks": {
         "gtapexadditions:ultimate_advanced_molecular_casing": 3042,
-        "gtna:infinite_spacetime_energy_boundary_casing": 1186,
+        "gtapexadditions:infinite_spacetime_energy_boundary_casing": 1186,
         "gtapexadditions:ultimate_molecular_casing": 1176,
         "gtapexadditions:teleportation_casing": 624,
         "gtapexadditions:quantum_glass": 144,
@@ -16161,7 +16161,7 @@
     "first": {
       "size": "9x38x10",
       "blocks": {
-        "gtna:radiant_naquadah_alloy_casing": 522,
+        "gtapexadditions:radiant_naquadah_alloy_casing": 522,
         "gtna:stellar_alloy_frame": 170,
         "gtmthings:ulv_huge_item_export_bus": 1,
         "gtceu:ulv_input_hatch": 1,
@@ -16174,7 +16174,7 @@
     "last": {
       "size": "15x27x8",
       "blocks": {
-        "gtna:radiant_naquadah_alloy_casing": 228,
+        "gtapexadditions:radiant_naquadah_alloy_casing": 228,
         "gtna:stellar_alloy_frame": 84,
         "gtceu:assembly_line_unit": 16,
         "gtna:nano_forge": 1
@@ -16328,7 +16328,7 @@
         "gtna:time_acceleration_field_generator_tier_0": 168,
         "gtna:spacetime_compression_field_generator_tier_0": 138,
         "gtna:stabilisation_field_generator_tier_0": 48,
-        "gtna:infinite_spacetime_energy_boundary_casing": 31,
+        "gtapexadditions:infinite_spacetime_energy_boundary_casing": 31,
         "gtceu:me_input_hatch": 2,
         "gtceu:me_output_hatch": 1,
         "gtna:eye_of_harmony": 1,
@@ -16607,7 +16607,7 @@
     "first": {
       "size": "14x6x11",
       "blocks": {
-        "gtna:radiant_naquadah_alloy_casing": 128,
+        "gtapexadditions:radiant_naquadah_alloy_casing": 128,
         "gtapexadditions:reinforced_bedrock_casing": 91,
         "gtapexadditions:advanced_iridium_plated_casing": 57,
         "gtapexadditions:borosilicate_glass": 38,

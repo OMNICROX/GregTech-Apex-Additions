@@ -183,10 +183,12 @@ public class AlfheimTeleportationArrayMachine extends WorkableElectricMultiblock
             if (affordable <= 0) return ModifierFunction.cancel(Component.literal("Needs " + ApexFormat.num(mana) + " mana"));
             max = (int) Math.min(max, affordable);
         }
+        max = com.omnicrox.gtaa.common.machine.multiblock.PowerCap.of(machine, recipe, max, 1);
+        if (max <= 0) return ModifierFunction.NULL;
         int parallels = ParallelLogic.getParallelAmount(machine, recipe, max);
         if (parallels <= 0) return ModifierFunction.NULL;
         ModifierFunction par = parallels == 1 ? ModifierFunction.IDENTITY : ModifierFunction.builder()
-                .modifyAllContents(ContentModifier.multiplier(parallels)).parallels(parallels).build();
+                .modifyAllContents(ContentModifier.multiplier(parallels)).eutMultiplier(parallels).parallels(parallels).build();
         return par.andThen(GTRecipeModifiers.OC_PERFECT_SUBTICK.getModifier(machine, par.apply(recipe)));
     }
 

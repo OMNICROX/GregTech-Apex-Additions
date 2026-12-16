@@ -48,8 +48,8 @@ From the controller's tooltip:
 
 | Block | Count |
 |---|---|
-| <ItemLink id="gtna:molecular_casing" /> | 674 |
-| <ItemLink id="gtna:radiant_naquadah_alloy_casing" /> | 598 |
+| <ItemLink id="gtapexadditions:molecular_casing" /> | 674 |
+| <ItemLink id="gtapexadditions:radiant_naquadah_alloy_casing" /> | 598 |
 | **Space Elevator Base Casing** | 400 |
 | <ItemLink id="gtceu:neutronium_frame" /> | 44 |
 | **Reinforced Fusion Glass** | 30 |
@@ -83,7 +83,7 @@ From the controller's tooltip:
 
 | Block | Count |
 |---|---|
-| <ItemLink id="gtna:dimensionally_transcendent_casing" /> | 880 |
+| <ItemLink id="gtapexadditions:dimensionally_transcendent_casing" /> | 880 |
 | **Magnetic Flux Casing** | 772 |
 | <ItemLink id="gtca:high_energy_ultraviolet_emitter_casing" /> | 489 |
 | **Hyper Core** | 278 |

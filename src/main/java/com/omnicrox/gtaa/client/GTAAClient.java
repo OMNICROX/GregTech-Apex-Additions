@@ -70,6 +70,10 @@ public final class GTAAClient {
 
         @SubscribeEvent
         public static void clientSetup(FMLClientSetupEvent event) {
+            com.omnicrox.gtaa.client.status.StatusClient.init();
+            // GregTech's own JEI / EMI multiblock pages (a full 3D scene per multiblock, a lot of memory and start-up
+            // time) are off before any viewer plugin runs: ours replaces them. EMI's GregTech plugin loads before ours.
+            event.enqueueWork(com.omnicrox.gtaa.client.preview.PreviewRecipes::skipGregTechPages);
             event.enqueueWork(() -> {
                 for (var c : com.omnicrox.gtaa.common.data.GTAAItems.BOTTLED_CHAOS_CREDENTIALS)
                     net.minecraft.client.renderer.item.ItemProperties.register(c.get(), GTAA.id("bound"),
@@ -87,8 +91,12 @@ public final class GTAAClient {
                         "time_acceleration_field_generator" }) {
                     java.util.List<java.util.List<net.minecraft.world.level.block.Block>> tiers = new java.util.ArrayList<>();
                     for (int t = 0; t <= 8; t++) {
+                        java.util.List<net.minecraft.world.level.block.Block> tier = new java.util.ArrayList<>();
+                        var own = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(com.omnicrox.gtaa.GTAA.id(fam + "_tier_" + t));
+                        if (own != null && own != net.minecraft.world.level.block.Blocks.AIR) tier.add(own);
                         var b = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new ResourceLocation("gtna", fam + "_tier_" + t));
-                        if (b != null && b != net.minecraft.world.level.block.Blocks.AIR) tiers.add(java.util.List.of(b));
+                        if (b != null && b != net.minecraft.world.level.block.Blocks.AIR) tier.add(b);
+                        if (!tier.isEmpty()) tiers.add(tier);
                     }
                     if (tiers.size() > 1) out.add(tiers);
                 }

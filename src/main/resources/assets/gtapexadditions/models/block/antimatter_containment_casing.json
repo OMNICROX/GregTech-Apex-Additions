@@ -1,12 +1,7 @@
 {
-  "loader": "athena:athena",
-  "athena:loader": "athena:ctm",
-  "ctm_textures": {
-    "particle": "gtapexadditions:block/casing/antimatter_containment_casing",
-    "empty": "gtapexadditions:block/casing/antimatter_containment_casing_ctm_empty",
-    "center": "gtapexadditions:block/casing/antimatter_containment_casing_ctm_center",
-    "vertical": "gtapexadditions:block/casing/antimatter_containment_casing_ctm_vertical",
-    "horizontal": "gtapexadditions:block/casing/antimatter_containment_casing_ctm_horizontal"
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "gtapexadditions:block/casing/antimatter_containment_casing"
   },
   "render_type": "minecraft:cutout"
 }

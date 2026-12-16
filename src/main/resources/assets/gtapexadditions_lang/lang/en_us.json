@@ -1,4 +1,21 @@
 {
+  "block.gtapexadditions.aquatic_casing": "Aquatic Casing",
+  "block.gtapexadditions.architecture_fabricator": "Architecture Fabricator",
+  "block.gtapexadditions.brass_item_pipe_casing": "Brass Item Pipe Casing",
+  "block.gtapexadditions.electrum_item_pipe_casing": "Electrum Item Pipe Casing",
+  "block.gtapexadditions.fish_trap": "Fish Trap",
+  "block.gtapexadditions.fishing_port": "Zhuhai - Fishing Port",
+  "block.gtapexadditions.industrial_packager": "Amazon Warehousing Depot",
+  "block.gtapexadditions.industrial_wire_factory": "Industrial Wire Factory",
+  "block.gtapexadditions.maceration_stack": "Industrial Maceration Stack",
+  "block.gtapexadditions.platinum_item_pipe_casing": "Platinum Item Pipe Casing",
+  "block.gtapexadditions.stainless_steel_sheetmetal": "Stainless Steel Sheetmetal",
+  "block.gtapexadditions.steel_bars": "Steel Bars",
+  "block.gtapexadditions.supply_depot_casing": "Supply Depot Casing",
+  "block.gtapexadditions.tin_item_pipe_casing": "Tin Item Pipe Casing",
+  "block.gtapexadditions.wire_factory_casing": "Wire Factory Casing",
+  "gtapexadditions.architecture_fabricator": "Architecture Fabrication",
+  "gtapexadditions.fishing_pond": "Fishing Pond",
   "key.categories.gtapexadditions": "GregTech Apex Additions",
   "key.gtapexadditions.block_details": "Block details (hold)",
   "material.gtapexadditions.entangled_bedrockium": "Entangled Bedrockium",
@@ -21,5 +38,7 @@
   "material.gtapexadditions.entangled_transcendentmetal": "Entangled Transcendent Metal",
   "material.gtapexadditions.entangled_universium": "Entangled Universium",
   "tagprefix.aether_holystone": "Aether %s Ore",
-  "tagprefix.undergarden_depthrock": "Undergarden %s Ore"
+  "tagprefix.undergarden_depthrock": "Undergarden %s Ore",
+  "emi.category.gtapexadditions.architecture_shapes_emi": "Architecture Fabricator",
+  "emi.category.gtapexadditions.multiblock_structure": "Multiblock Structure"
 }

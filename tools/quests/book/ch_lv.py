@@ -192,8 +192,9 @@ q('ae2', 'Applied Energistics Begins', ['ae2:logic_processor'], [
     'AE2 recipes are made in GregTech machines here, and the first ones are LV: printed circuits in the &eForming Press&r, and the processors behind the ME Controller in the assembler. There is no Inscriber.',
     'Digital storage this early is a big deal. Certus quartz and meteorites come first.',
 ], ['assembler'], kind='opt')
-q('pipes', 'Item Pipes', ['pipez:item_pipe'], [
-    'Pipez item pipes come from the assembler. Fast, simple item transport with filters. GregTech item pipes also exist and are better for long runs.',
+q('pipes', 'Energy Conduits', ['enderio:energy_conduit*8'], [
+    'Ender IO energy conduits come from the assembler. They power Ender IO machines and other mods\' blocks. GregTech machines still run on GregTech cables.',
+    'Faster item conduits start here too: the &eTier 1 Extraction Speed Upgrade&r is an LV assembler recipe.',
 ], ['assembler'], kind='opt')
 q('wand', 'Construction Wand', ['constructionwand:iron_wand'], [
     'Places a whole row or face of blocks at once. Building the EBF\'s coil rings by hand gets old.',
@@ -258,7 +259,7 @@ q('compressor', 'Compressor', ['gtceu:lv_compressor'], [
 ], ['start'], kind='opt')
 q('forge_hammer', 'Forge Hammer', ['gtceu:lv_forge_hammer'], [
     'Crushes raw ore without the byproducts of a macerator, turns stone to gravel to sand, and hammers ingots into plates when the bender is busy.',
-], ['start'], kind='opt')
+], ['start'], kind='opt', raw={'optional': False})   # V made it required in game (2026-12-10)
 q('cutter', 'Cutting Machine', ['gtceu:lv_cutter'], [
     'Cuts blocks into plates and rods into bolts. It needs &ewater&r; lubricant makes it much faster. The saw can retire.',
 ], ['lathe'])
@@ -407,7 +408,7 @@ q('ae2_network', '&7Your First ME Network', ['ae2:energy_acceptor', 'ae2:drive',
     'With no controller a network has &e8 channels&r: plenty for a drive, a terminal and a few buses. Your ores and dusts finally stop filling chests.',
     '> 4k and 16k cells and autocrafting come at MV. The &bAE2 and Automation&r chapter has every part.',
 ], ['ae2'], kind='opt', guide='automation/ae2.md')
-q('ae2_buses', 'Import, Export and Storage Buses', ['ae2:import_bus', 'ae2:export_bus', 'ae2:storage_bus'], [
+q('ae2_buses', 'Import and Export Buses', ['ae2:import_bus', 'ae2:export_bus'], [
     '&7LV.&r An import bus on your macerator\'s output, an export bus feeding the ore washer: your first automated line runs through the network.',
-    'A storage bus on a drawer or a super chest lets the network use it without moving anything.',
+    'The storage bus comes at MV: it is made with an interface.',
 ], ['ae2_network'], kind='opt')

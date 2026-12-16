@@ -1,0 +1,12 @@
+{
+  "loader": "athena:athena",
+  "athena:loader": "athena:ctm",
+  "ctm_textures": {
+    "particle": "gtapexadditions:block/casing/tinted_industrial_glass_light_gray",
+    "empty": "gtapexadditions:block/casing/tinted_industrial_glass_light_gray_ctm_empty",
+    "center": "gtapexadditions:block/casing/tinted_industrial_glass_light_gray_ctm_center",
+    "vertical": "gtapexadditions:block/casing/tinted_industrial_glass_light_gray_ctm_vertical",
+    "horizontal": "gtapexadditions:block/casing/tinted_industrial_glass_light_gray_ctm_horizontal"
+  },
+  "render_type": "minecraft:translucent"
+}

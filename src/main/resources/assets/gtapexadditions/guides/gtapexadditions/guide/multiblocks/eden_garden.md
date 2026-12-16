@@ -55,7 +55,7 @@ From the controller's tooltip:
 |---|---|
 | <ItemLink id="gtca:heat_resistant_trinium_plated_casing" /> | 2382 |
 | **Electric Compressor Casing** | 1531 |
-| <ItemLink id="gtna:radiant_naquadah_alloy_casing" /> | 562 |
+| <ItemLink id="gtapexadditions:radiant_naquadah_alloy_casing" /> | 562 |
 | **Compression Pipe Casing** | 193 |
 | **Shielded Accelerator Casing** | 148 |
 | **Shielded Accelerator Glass** | 147 |

@@ -55,7 +55,7 @@ From the controller's tooltip:
 
 | Block | Count |
 |---|---|
-| <ItemLink id="gtna:molecular_casing" /> | 1021 |
+| <ItemLink id="gtapexadditions:molecular_casing" /> | 1021 |
 | **High Pressure Resistant Casing** | 968 |
 | **Quantum Glass** | 288 |
 | <ItemLink id="gtceu:tritanium_frame" /> | 276 |
@@ -65,7 +65,7 @@ From the controller's tooltip:
 | <ItemLink id="gtceu:high_power_casing" /> | 97 |
 | **Reinforced Fusion Glass** | 96 |
 | <ItemLink id="gtna:containment_field_generator" /> | 76 |
-| <ItemLink id="gtna:radiant_naquadah_alloy_casing" /> | 72 |
+| <ItemLink id="gtapexadditions:radiant_naquadah_alloy_casing" /> | 72 |
 | **Hyper Core** | 48 |
 
 Hatches in the preview (examples: any tier that fits the spot works; the hatch button in the 3D view shows where they can go): <ItemLink id="gtceu:ulv_energy_input_hatch" /> x1, <ItemLink id="gtmthings:ulv_huge_item_export_bus" /> x1, <ItemLink id="gtceu:ulv_input_bus" /> x1, <ItemLink id="gtceu:iv_parallel_hatch" /> x1, <ItemLink id="gtceu:cleaning_maintenance_hatch" /> x1

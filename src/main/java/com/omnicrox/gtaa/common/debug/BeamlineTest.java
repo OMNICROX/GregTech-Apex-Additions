@@ -61,6 +61,9 @@ public final class BeamlineTest {
 
     // ---- unattended run GTAA_CASINGTEST=1: do the multis whose casings were changed still form?
     private static int casingTicks = -1;
+    private static boolean casingsLogged;
+    private static int ringCount;
+
     private static final java.util.List<BlockPos> CASING_PLACED = new java.util.ArrayList<>();
 
     private static MultiblockMachineDefinition[] casingMachines() {
@@ -70,10 +73,17 @@ public final class BeamlineTest {
                 "LIBRARY_OF_RUINA", "REAL_ANNIHILATION_GENERATOR", "SINGULARITY_DATA_HUB", "EXOTHERMIC_HEARTH", "INDUSTRIAL_ROCK_BREAKER", "SPINMATRON",
                 "SILICON_ROCK_SYNTHESIZER", "NETHER_INTERFACE", "ORE_PROCESSING_FACTORY", "PLASMA_FORGE_PROTOTYPE", "MIRACLE_TOP",
                 "SUPER_WATER_PURIFIER", "CRYSTALLINE_INFINITIER", "INTEGRATED_ASSEMBLY_MATRIX", "MICRO_SPACETIME_FABRICATORIO",
-                "LASER_METEOR_MINER", "STRANGE_MATTER_AGGREGATOR", "MASS_FABRICATOR_GENESIS" })
+                "LASER_METEOR_MINER", "STRANGE_MATTER_AGGREGATOR", "MASS_FABRICATOR_GENESIS",
+                "DIVINE_ISA_FORGE", "EYE_OF_HARMONY_INJECTOR", "PLASMA_FORGE_PROTOTYPE_MK2", "VACUUM_DRYING_FURNACE",
+                "DIMENSIONALLY_TRANSCENDENT_PLASMA_FORGE", "TRANSCENDENT_PLASMA_MIXER" })
             try { out.add((MultiblockMachineDefinition) g.getField(f).get(null)); }
             catch (Throwable t) { com.omnicrox.gtaa.GTAA.LOGGER.info("[casingtest] no field {}", f); }
         try { out.add((MultiblockMachineDefinition) GTAAMachines.class.getField("LIGHTNING_SPIRE").get(null)); } catch (Throwable t) { }
+        if (!casingsLogged) for (String id : new String[] { "gtna:molecular_casing", "gtna:red_steel_casing", "gtna:radiant_naquadah_alloy_casing",
+                "gtna:dimensionally_transcendent_casing", "gtna:infinite_spacetime_energy_boundary_casing" })
+            com.omnicrox.gtaa.GTAA.LOGGER.info("[casingtest] {} accepts {}", id,
+                    java.util.Arrays.toString(com.omnicrox.gtaa.common.data.GTAACasings.any(id)));
+        casingsLogged = true;
         out.add(GTAAMachines.HYPER_NAQUADAH_REACTOR);
         out.add(GTAAMachines.ADVANCED_HYPER_NAQUADAH_REACTOR);
         return out.toArray(new MultiblockMachineDefinition[0]);
@@ -313,6 +323,11 @@ public final class BeamlineTest {
                 try {
                     if (c != null && MetaMachine.getMachine(level, c) instanceof IMultiController mc)
                         result = mc.isFormed() ? "OK forms, parts=" + mc.getParts().size() : "FAIL does not form: " + describe(mc, level);
+                    if (c != null && MetaMachine.getMachine(level, c) instanceof com.omnicrox.gtaa.common.machine.multiblock.tst.StrangeMatterAggregatorMachine sma) {
+                        var fp = sma.getClass().getDeclaredField("pieces"); fp.setAccessible(true);
+                        var ft = sma.getClass().getDeclaredField("tiers"); ft.setAccessible(true);
+                        result += " rings per family=" + java.util.Arrays.toString((int[]) fp.get(sma)) + " tiers=" + java.util.Arrays.toString((int[]) ft.get(sma));
+                    }
                 } catch (Throwable t) { result = "FAIL " + t; }
                 com.omnicrox.gtaa.GTAA.LOGGER.info("[casingtest] {}: {}", defs[i].getId(), result);
             }
@@ -616,6 +631,13 @@ public final class BeamlineTest {
                                 state = ns;
                             }
                         }
+                    // Strange Matter Aggregator: the preview fills every ring with one generator; spread the three
+                    // families (48 blocks each per ring) so the rings count, all at tier 4 (ring tier 2)
+                    if (def == com.omnicrox.gtaa.common.data.GTAAGTNHMachines.STRANGE_MATTER_AGGREGATOR
+                            && state.getBlock() == com.omnicrox.gtaa.common.data.GTAABlocks.FIELD_GENERATORS[0][0].get()) {
+                        state = com.omnicrox.gtaa.common.data.GTAABlocks.FIELD_GENERATORS[(ringCount / 48) % 3][4].get().defaultBlockState();
+                        ringCount++;
+                    }
                     level.setBlock(p, state, Block.UPDATE_ALL);
                     if (state.getBlock() == def.getBlock()) controller = p;
                 }

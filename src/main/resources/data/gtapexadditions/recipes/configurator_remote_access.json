@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    { "item": "gtapexadditions:structure_upgrader" },
+    { "item": "gtceu:hv_emitter" },
+    { "item": "gtceu:hv_sensor" },
+    { "item": "minecraft:ender_eye" }
+  ],
+  "result": {
+    "item": "gtapexadditions:structure_upgrader",
+    "count": 1,
+    "nbt": "{RemoteAccess:1b}"
+  }
+}

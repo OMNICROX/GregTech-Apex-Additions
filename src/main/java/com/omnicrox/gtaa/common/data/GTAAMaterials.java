@@ -190,6 +190,22 @@ public class GTAAMaterials {
                 GTMaterials.Osmiridium, GTMaterials.Tritanium })
             flags(m, MaterialFlags.GENERATE_PLATE, MaterialFlags.GENERATE_DENSE);
         flags(GTMaterials.RutheniumTriniumAmericiumNeutronate, MaterialFlags.GENERATE_FINE_WIRE);
+        // 0.2.0 machines: Supply Depot Casing (Hastelloy C-276 double plates, a Tungsten Carbide frame), Wire Factory Casing
+        // (Blue Steel plates, rods and frame), Fish Trap (Cast Iron frame), Aquatic Casing (Watertight Steel plates)
+        flags(GTMaterials.HastelloyC276, MaterialFlags.GENERATE_PLATE, MaterialFlags.GENERATE_DENSE);
+        flags(GTMaterials.TungstenCarbide, MaterialFlags.GENERATE_FRAME);
+        flags(GTMaterials.BlueSteel, MaterialFlags.GENERATE_PLATE, MaterialFlags.GENERATE_ROD, MaterialFlags.GENERATE_FRAME);
+        flags(GTMaterials.WroughtIron, MaterialFlags.GENERATE_FRAME);
+        flags(GTMaterials.WatertightSteel, MaterialFlags.GENERATE_PLATE);
+        // GT++ Aquatic Casing: an Eglin Steel frame (GT: Nexus and GTCA have the alloy but no frame box)
+        for (String id : new String[] { "gtna:eglin_steel", "gtca:eglin_steel" }) {
+            Material m = com.gregtechceu.gtceu.api.GTCEuAPI.materialManager.getMaterial(id);
+            if (m != null && !m.isNull() && m.hasProperty(com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey.INGOT))
+                flags(m, MaterialFlags.GENERATE_PLATE, MaterialFlags.GENERATE_FRAME);
+        }
+        // GT5U Item Pipe Casings: 4 item pipes + 4 plates + a frame of their metal
+        for (Material m : new Material[] { GTMaterials.Tin, GTMaterials.Brass, GTMaterials.Electrum, GTMaterials.Platinum })
+            flags(m, MaterialFlags.GENERATE_PLATE, MaterialFlags.GENERATE_FRAME);
         flags(GTMaterials.VanadiumSteel, MaterialFlags.GENERATE_FRAME);
         // the Recipe Chain Validation Prototype is framed in germanium (GT++'s germanium frame box in TST)
         flags(GTMaterials.Germanium, MaterialFlags.GENERATE_FRAME, MaterialFlags.GENERATE_ROD);

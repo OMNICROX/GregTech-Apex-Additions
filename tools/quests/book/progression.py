@@ -43,23 +43,11 @@ PAGES = {
         'moon_knight': (M, ['suit_stand']), 'lunar_stone': (M, None),
         'uru': (M, ['suit_stand']), 'galvan': (M, None), 'machined': (M, None), 'omnitrix_bench': (M, ['quartz_circuit', 'machined']),
     },
-    'exu': {
-        'enchanted': (M, None),
-        'compressed': (Q, None), 'glass': (O, ['compressed']), 'drum': (O, ['compressed']), 'trash': (O, ['user']), 'clock': (O, ['user']),
-        'spikes': (O, ['enchanted']), 'bag': (O, ['enchanted']), 'feather': (Q, ['enchanted']),
-        'user': (M, ['enchanted']), 'ender_core': (M, ['user']),
-    },
     'travel': {
-        'anchor': (M, ['waystone']), 'megatorch': (M, ['anchor']), 'elevator': (O, ['waystone']), 'wand': (O, ['anchor']),
-        'gadget': (O, ['anchor']), 'collector': (O, ['megatorch']),
+        'anchor': (M, ['waystone']), 'megatorch': (M, ['anchor']), 'elevator': (O, ['waystone']),
+        'collector': (O, ['megatorch']),
     },
-    'storage': {
-        'iron': (M, None), 'gold': (M, None), 'diamond': (M, None), 'backpack': (M, ['copper']), 'bp_iron': (M, None),
-        'bp_gold': (M, None), 'bp_diamond': (M, None), 'controller': (M, ['backpack']),
-    },
-    'logistics': {
-        'fluid_pipe': (M, None), 'pipe_wrench': (Q, ['fluid_pipe']), 'manager': (M, ['fluid_pipe']), 'computer': (M, ['manager']),
-    },
+    # exu, storage, logistics: their pages (ch_mods.py) set their own main line since the 2026-12-10 rewrite
     'avaritia': {'lattice': (M, None), 'record': (Q, ['lattice']), 'double': (Q, ['lattice']), 'blaze': (O, ['lattice'])},
 }
 

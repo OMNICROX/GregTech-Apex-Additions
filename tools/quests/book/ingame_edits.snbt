@@ -1,0 +1,579 @@
+{
+	community: {
+		quests: [
+			{
+				can_repeat: true
+				entity_vis_size: 1.0f
+				extraquests_calendar: {
+					active_quests: 3
+					enabled: 0b
+					hide_inactive: 0b
+					pool: ""
+					reset_time: "06:00"
+					timezone: "UTC"
+					weekday: 1
+					weekly: 0b
+				}
+				icon: "ae2:controller"
+				id: "1C1018A8F87F00A3"
+				optional: true
+				repeat_cooldown: 300
+				rewards: [
+					{
+						command: "ae2 channelmode default"
+						console: true
+						exclude_from_claim_all: true
+						id: "6D795939A50CA747"
+						type: "command"
+					}
+				]
+				tasks: [
+					{
+						extraquests_options: {
+							aggregation: "AUTO"
+							duration: 600L
+							minimum_contribution: 0L
+							reset_damage: 0b
+							reset_death: 1b
+							reset_logout: 0b
+							shared: 0b
+							timer_enabled: 0b
+							timer_start: "FIRST_PROGRESS"
+						}
+						id: "01BA934BD263184E"
+						title: "AE Channel Reset"
+						type: "checkmark"
+					}
+				]
+				x: 4.5d
+				y: 0.0d
+			}
+			{
+				can_repeat: true
+				entity_vis_size: 1.0f
+				extraquests_calendar: {
+					active_quests: 3
+					enabled: 0b
+					hide_inactive: 0b
+					pool: ""
+					reset_time: "06:00"
+					timezone: "UTC"
+					weekday: 1
+					weekly: 0b
+				}
+				icon: "ae2:controller"
+				id: "7295EFBBAED727E4"
+				optional: true
+				repeat_cooldown: 300
+				rewards: [
+					{
+						command: "ae2 channelmode infinite"
+						console: true
+						exclude_from_claim_all: true
+						id: "50B837D628225855"
+						type: "command"
+					}
+				]
+				tasks: [
+					{
+						extraquests_options: {
+							aggregation: "AUTO"
+							duration: 600L
+							minimum_contribution: 0L
+							reset_damage: 0b
+							reset_death: 1b
+							reset_logout: 0b
+							shared: 0b
+							timer_enabled: 0b
+							timer_start: "FIRST_PROGRESS"
+						}
+						id: "7C0F62DB49B23D9F"
+						title: "AE Channel Reset"
+						type: "checkmark"
+					}
+				]
+				title: "AE Channel Infinite"
+				x: 4.5d
+				y: 1.5d
+			}
+			{
+				can_repeat: true
+				entity_vis_size: 1.0f
+				extraquests_calendar: {
+					active_quests: 3
+					enabled: 0b
+					hide_inactive: 0b
+					pool: ""
+					reset_time: "06:00"
+					timezone: "UTC"
+					weekday: 1
+					weekly: 0b
+				}
+				icon: "ae2:controller"
+				id: "37F8584C264FE447"
+				optional: true
+				repeat_cooldown: 300
+				rewards: [
+					{
+						command: "ae2 channelmode x2"
+						console: true
+						exclude_from_claim_all: true
+						id: "6D97AB11BC3F4CE9"
+						type: "command"
+					}
+				]
+				tasks: [
+					{
+						extraquests_options: {
+							aggregation: "AUTO"
+							duration: 600L
+							minimum_contribution: 0L
+							reset_damage: 0b
+							reset_death: 1b
+							reset_logout: 0b
+							shared: 0b
+							timer_enabled: 0b
+							timer_start: "FIRST_PROGRESS"
+						}
+						id: "139AE005E734FC4E"
+						title: "AE Channel Reset"
+						type: "checkmark"
+					}
+				]
+				title: "AE Channel 2x"
+				x: 4.5d
+				y: 3.0d
+			}
+		]
+		set: {
+			1E7BF0BBD42F63DC: {
+				icon: {
+					Count: 1
+					id: "inventorypets:pet_house"
+					tag: {
+						Damage: 0
+					}
+				}
+			}
+			42164B3784D85675: {
+				icon: "minecraft:ender_chest"
+			}
+			5DB73B631B242431: {
+				icon: {
+					Count: 1
+					id: "twilightforest:player_skull_candle"
+					tag: {
+						BlockEntityTag: {
+							CandleAmount: 1
+							CandleColor: 0
+						}
+					}
+				}
+			}
+			5F8B21890F81DA0D: {
+				icon: "minecraft:grass_block"
+			}
+			7F960E987248860F: {
+				icon: "waystones:waystone"
+			}
+		}
+	}
+	ev: {
+		quests: [ ]
+		set: {
+			2C879007BD79DC7F: {
+				ftbquestsentityvis_icon: {
+					cycle_seconds: 0.0f
+					enabled: 1b
+					entity: "minecraft:ender_dragon"
+					idle_mode: "USE_GLOBAL"
+					offset_x: 0.0f
+					offset_y: 0.0f
+					rotation: 0.0f
+					silhouette_mode: "NONE"
+					size: 1.0f
+					slim_arms: 0b
+					spin_mode: "USE_GLOBAL"
+					tag_cycle_mode: "USE_GLOBAL"
+					use_as_quest_icon: 0b
+					walk_mode: "USE_GLOBAL"
+				}
+			}
+		}
+	}
+	hv: {
+		quests: [ ]
+		set: {
+			6568C9D3A3E6E7B7: {
+				ftbquestsentityvis_icon: {
+					cycle_seconds: 0.0f
+					enabled: 1b
+					entity: "twilightforest:naga"
+					idle_mode: "USE_GLOBAL"
+					offset_x: 0.0f
+					offset_y: 0.0f
+					rotation: 0.0f
+					silhouette_mode: "NONE"
+					size: 1.0f
+					slim_arms: 0b
+					spin_mode: "USE_GLOBAL"
+					tag_cycle_mode: "USE_GLOBAL"
+					use_as_quest_icon: 0b
+					walk_mode: "USE_GLOBAL"
+				}
+			}
+		}
+	}
+	steam: {
+		quests: [ ]
+		set: {
+			1BEA380F562122A4: {
+				ftbquestsentityvis_icon: {
+					cycle_seconds: 0.0f
+					enabled: 1b
+					entity: "minecraft:zombified_piglin"
+					idle_mode: "USE_GLOBAL"
+					offset_x: 0.0f
+					offset_y: 0.0f
+					rotation: 0.0f
+					silhouette_mode: "NONE"
+					size: 1.0f
+					slim_arms: 0b
+					spin_mode: "USE_GLOBAL"
+					tag_cycle_mode: "USE_GLOBAL"
+					use_as_quest_icon: 0b
+					walk_mode: "USE_GLOBAL"
+				}
+			}
+		}
+	}
+	worlds: {
+		quests: [ ]
+		set: {
+			01275FE4ADC44F68: {
+				ftbquestsentityvis_icon: {
+					cycle_seconds: 0.0f
+					enabled: 1b
+					entity: "chaospersists:mothra"
+					idle_mode: "USE_GLOBAL"
+					offset_x: 0.0f
+					offset_y: 0.0f
+					rotation: 0.0f
+					silhouette_mode: "NONE"
+					size: 1.0f
+					slim_arms: 0b
+					spin_mode: "USE_GLOBAL"
+					tag_cycle_mode: "USE_GLOBAL"
+					use_as_quest_icon: 0b
+					walk_mode: "USE_GLOBAL"
+				}
+			}
+			0258CDBB5A859BCF: {
+				ftbquestsentityvis_icon: {
+					cycle_seconds: 0.0f
+					enabled: 1b
+					entity: "chaospersists:girlfriend"
+					idle_mode: "USE_GLOBAL"
+					offset_x: 0.0f
+					offset_y: 0.0f
+					rotation: 0.0f
+					silhouette_mode: "NONE"
+					size: 1.0f
+					slim_arms: 0b
+					spin_mode: "USE_GLOBAL"
+					tag_cycle_mode: "USE_GLOBAL"
+					use_as_quest_icon: 0b
+					walk_mode: "USE_GLOBAL"
+				}
+			}
+			1981A6C02DA438E6: {
+				ftbquestsentityvis_icon: {
+					cycle_seconds: 0.0f
+					enabled: 1b
+					entity: "artifacts:mimic"
+					idle_mode: "USE_GLOBAL"
+					offset_x: 0.0f
+					offset_y: 0.0f
+					rotation: 0.0f
+					silhouette_mode: "NONE"
+					size: 1.0f
+					slim_arms: 0b
+					spin_mode: "USE_GLOBAL"
+					tag_cycle_mode: "USE_GLOBAL"
+					use_as_quest_icon: 0b
+					walk_mode: "USE_GLOBAL"
+				}
+			}
+			2062E46BE42DE6E6: {
+				ftbquestsentityvis_icon: {
+					cycle_seconds: 0.0f
+					enabled: 1b
+					entity: "minecraft:piglin"
+					idle_mode: "USE_GLOBAL"
+					offset_x: 0.0f
+					offset_y: 0.0f
+					rotation: 0.0f
+					silhouette_mode: "NONE"
+					size: 1.0f
+					slim_arms: 0b
+					spin_mode: "USE_GLOBAL"
+					tag_cycle_mode: "USE_GLOBAL"
+					use_as_quest_icon: 0b
+					walk_mode: "USE_GLOBAL"
+				}
+			}
+			242292651C2CAE3C: {
+				ftbquestsentityvis_icon: {
+					cycle_seconds: 0.0f
+					enabled: 1b
+					entity: "minecraft:ender_dragon"
+					idle_mode: "USE_GLOBAL"
+					offset_x: 0.0f
+					offset_y: 0.0f
+					rotation: 0.0f
+					silhouette_mode: "NONE"
+					size: 1.0f
+					slim_arms: 0b
+					spin_mode: "USE_GLOBAL"
+					tag_cycle_mode: "USE_GLOBAL"
+					use_as_quest_icon: 0b
+					walk_mode: "USE_GLOBAL"
+				}
+			}
+			29D332226A084BED: {
+				ftbquestsentityvis_icon: {
+					cycle_seconds: 0.0f
+					enabled: 1b
+					entity: "chaospersists:alien"
+					idle_mode: "USE_GLOBAL"
+					offset_x: 0.0f
+					offset_y: 0.0f
+					rotation: 0.0f
+					silhouette_mode: "NONE"
+					size: 1.0f
+					slim_arms: 0b
+					spin_mode: "USE_GLOBAL"
+					tag_cycle_mode: "USE_GLOBAL"
+					use_as_quest_icon: 0b
+					walk_mode: "USE_GLOBAL"
+				}
+			}
+			3148920CBFB15E88: {
+				ftbquestsentityvis_icon: {
+					cycle_seconds: 0.0f
+					enabled: 1b
+					entity: "chaospersists:hammerhead"
+					idle_mode: "USE_GLOBAL"
+					offset_x: 0.0f
+					offset_y: 0.0f
+					rotation: 0.0f
+					silhouette_mode: "NONE"
+					size: 1.0f
+					slim_arms: 0b
+					spin_mode: "USE_GLOBAL"
+					tag_cycle_mode: "USE_GLOBAL"
+					use_as_quest_icon: 0b
+					walk_mode: "USE_GLOBAL"
+				}
+			}
+			31EE664261D6BD6D: {
+				ftbquestsentityvis_icon: {
+					cycle_seconds: 0.0f
+					enabled: 0b
+					entity: "tconstruct:indestructible_item"
+					idle_mode: "USE_GLOBAL"
+					offset_x: 0.0f
+					offset_y: 0.0f
+					rotation: 0.0f
+					silhouette_mode: "NONE"
+					size: 1.0f
+					slim_arms: 0b
+					spin_mode: "USE_GLOBAL"
+					tag_cycle_mode: "USE_GLOBAL"
+					use_as_quest_icon: 0b
+					walk_mode: "USE_GLOBAL"
+				}
+			}
+			3A41747F6066AEF6: {
+				ftbquestsentityvis_icon: {
+					cycle_seconds: 0.0f
+					enabled: 1b
+					entity: "ad_astra:lunarian"
+					idle_mode: "USE_GLOBAL"
+					offset_x: 0.0f
+					offset_y: 0.0f
+					rotation: 0.0f
+					silhouette_mode: "NONE"
+					size: 1.0f
+					slim_arms: 0b
+					spin_mode: "USE_GLOBAL"
+					tag_cycle_mode: "USE_GLOBAL"
+					use_as_quest_icon: 0b
+					walk_mode: "USE_GLOBAL"
+				}
+			}
+			422952EDFF73E9D9: {
+				ftbquestsentityvis_icon: {
+					cycle_seconds: 0.0f
+					enabled: 1b
+					entity: "inventorypets:bill_gates_entity"
+					idle_mode: "USE_GLOBAL"
+					offset_x: 0.0f
+					offset_y: 0.0f
+					rotation: 0.0f
+					silhouette_mode: "NONE"
+					size: 1.0f
+					slim_arms: 0b
+					spin_mode: "USE_GLOBAL"
+					tag_cycle_mode: "USE_GLOBAL"
+					use_as_quest_icon: 0b
+					walk_mode: "USE_GLOBAL"
+				}
+			}
+			429EB555B7DC6962: {
+				ftbquestsentityvis_icon: {
+					cycle_seconds: 0.0f
+					enabled: 1b
+					entity: "chaospersists:mobzilla"
+					idle_mode: "USE_GLOBAL"
+					offset_x: 0.0f
+					offset_y: 0.0f
+					rotation: 0.0f
+					silhouette_mode: "NONE"
+					size: 1.0f
+					slim_arms: 0b
+					spin_mode: "USE_GLOBAL"
+					tag_cycle_mode: "USE_GLOBAL"
+					use_as_quest_icon: 0b
+					walk_mode: "USE_GLOBAL"
+				}
+			}
+			4C729A6FD859EFE3: {
+				ftbquestsentityvis_icon: {
+					cycle_seconds: 0.0f
+					enabled: 1b
+					entity: "chaospersists:the_king"
+					idle_mode: "USE_GLOBAL"
+					offset_x: 0.0f
+					offset_y: 0.0f
+					rotation: 0.0f
+					silhouette_mode: "NONE"
+					size: 1.0f
+					slim_arms: 0b
+					spin_mode: "USE_GLOBAL"
+					tag_cycle_mode: "USE_GLOBAL"
+					use_as_quest_icon: 0b
+					walk_mode: "USE_GLOBAL"
+				}
+			}
+			4CCAE41864D98FA0: {
+				ftbquestsentityvis_icon: {
+					cycle_seconds: 0.0f
+					enabled: 1b
+					entity: "botania:doppleganger"
+					idle_mode: "USE_GLOBAL"
+					offset_x: 0.0f
+					offset_y: 0.0f
+					rotation: 0.0f
+					silhouette_mode: "NONE"
+					size: 1.0f
+					slim_arms: 0b
+					spin_mode: "USE_GLOBAL"
+					tag_cycle_mode: "USE_GLOBAL"
+					use_as_quest_icon: 0b
+					walk_mode: "USE_GLOBAL"
+				}
+			}
+			51E829D1A09731DC: {
+				ftbquestsentityvis_icon: {
+					cycle_seconds: 0.0f
+					enabled: 1b
+					entity: "twilightforest:lich"
+					idle_mode: "USE_GLOBAL"
+					offset_x: 0.0f
+					offset_y: 0.0f
+					rotation: 0.0f
+					silhouette_mode: "NONE"
+					size: 1.0f
+					slim_arms: 0b
+					spin_mode: "USE_GLOBAL"
+					tag_cycle_mode: "USE_GLOBAL"
+					use_as_quest_icon: 0b
+					walk_mode: "USE_GLOBAL"
+				}
+			}
+			5D7EBCD98CCCD4A5: {
+				ftbquestsentityvis_icon: {
+					cycle_seconds: 0.0f
+					enabled: 0b
+					entity: "minecraft:pig"
+					idle_mode: "USE_GLOBAL"
+					offset_x: 0.0f
+					offset_y: 0.0f
+					rotation: 0.0f
+					silhouette_mode: "NONE"
+					size: 1.0f
+					slim_arms: 0b
+					spin_mode: "USE_GLOBAL"
+					tag_cycle_mode: "USE_GLOBAL"
+					use_as_quest_icon: 0b
+					walk_mode: "USE_GLOBAL"
+				}
+			}
+			693CF11CF0A7195C: {
+				ftbquestsentityvis_icon: {
+					cycle_seconds: 0.0f
+					enabled: 1b
+					entity: "chaospersists:crystal_urchin"
+					idle_mode: "USE_GLOBAL"
+					offset_x: 0.0f
+					offset_y: 0.0f
+					rotation: 0.0f
+					silhouette_mode: "NONE"
+					size: 1.0f
+					slim_arms: 0b
+					spin_mode: "USE_GLOBAL"
+					tag_cycle_mode: "USE_GLOBAL"
+					use_as_quest_icon: 0b
+					walk_mode: "USE_GLOBAL"
+				}
+			}
+			69B1E675BFDFE0A8: {
+				ftbquestsentityvis_icon: {
+					cycle_seconds: 0.0f
+					enabled: 1b
+					entity: "aether:valkyrie"
+					idle_mode: "USE_GLOBAL"
+					offset_x: 0.0f
+					offset_y: 0.0f
+					rotation: 0.0f
+					silhouette_mode: "NONE"
+					size: 1.0f
+					slim_arms: 0b
+					spin_mode: "USE_GLOBAL"
+					tag_cycle_mode: "USE_GLOBAL"
+					use_as_quest_icon: 0b
+					walk_mode: "USE_GLOBAL"
+				}
+			}
+			7FAD4FF2EC7EEE89: {
+				ftbquestsentityvis_icon: {
+					cycle_seconds: 0.0f
+					enabled: 1b
+					entity: "minecraft:warden"
+					idle_mode: "USE_GLOBAL"
+					offset_x: 0.0f
+					offset_y: 0.0f
+					rotation: 0.0f
+					silhouette_mode: "NONE"
+					size: 1.0f
+					slim_arms: 0b
+					spin_mode: "USE_GLOBAL"
+					tag_cycle_mode: "USE_GLOBAL"
+					use_as_quest_icon: 0b
+					walk_mode: "USE_GLOBAL"
+				}
+			}
+		}
+	}
+}

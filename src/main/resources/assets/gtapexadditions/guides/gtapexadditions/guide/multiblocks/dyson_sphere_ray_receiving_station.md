@@ -77,7 +77,7 @@ From the controller's tooltip:
 | **Mining Neutronium Casing** | 959 |
 | **Quantum Glass** | 392 |
 | <ItemLink id="gtceu:naquadah_alloy_frame" /> | 324 |
-| <ItemLink id="gtna:radiant_naquadah_alloy_casing" /> | 317 |
+| <ItemLink id="gtapexadditions:radiant_naquadah_alloy_casing" /> | 317 |
 | <ItemLink id="gtna:molecular_coil" /> | 309 |
 | **Space Elevator Base Casing** | 296 |
 | <ItemLink id="gtna:plasma_forge_bridge_casing" /> | 240 |

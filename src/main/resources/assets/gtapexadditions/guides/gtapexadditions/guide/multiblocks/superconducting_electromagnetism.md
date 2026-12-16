@@ -57,7 +57,7 @@ From the controller's tooltip:
 
 | Block | Count |
 |---|---|
-| <ItemLink id="gtna:molecular_casing" /> | 742 |
+| <ItemLink id="gtapexadditions:molecular_casing" /> | 742 |
 | <ItemLink id="gtapexadditions:borosilicate_glass" /> | 364 |
 | **Compact Fusion Coil** | 316 |
 | **Electrode Casing** | 156 |

@@ -56,10 +56,10 @@ From the controller's tooltip:
 | Block | Count |
 |---|---|
 | **Reinforced Fusion Glass** | 404 |
-| <ItemLink id="gtna:radiant_naquadah_alloy_casing" /> | 266 |
+| <ItemLink id="gtapexadditions:radiant_naquadah_alloy_casing" /> | 266 |
 | **Thermally Insulated Casing** | 252 |
 | <ItemLink id="gtceu:neutronium_frame" /> | 110 |
-| <ItemLink id="gtna:molecular_casing" /> | 104 |
+| <ItemLink id="gtapexadditions:molecular_casing" /> | 104 |
 | **Electrode Casing** | 64 |
 | <ItemLink id="gtceu:europium_frame" /> | 55 |
 | <ItemLink id="gtceu:tungsten_steel_frame" /> | 55 |

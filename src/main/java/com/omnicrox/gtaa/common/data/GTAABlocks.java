@@ -355,6 +355,33 @@ public class GTAABlocks {
     public static final BlockEntry<Block> MOLYBDENUM_DISILICIDE_COIL = casing("molybdenum_disilicide_coil", "Molybdenum Disilicide Coil Block");
     public static final BlockEntry<Block> CHEMICALLY_RESISTANT_CASING = casing("chemically_resistant_casing", "Chemically Resistant Casing");
     public static final BlockEntry<Block> TELEPORTATION_CASING = casing("teleportation_casing", "Teleportation Casing");
+    // GTAA's own copies of the casings GT: Nexus also adds, so GTAA multiblocks work and look right without Nexus.
+    // Textures are GT: New Horizons' originals (GT5-Unofficial, LGPL-3.0); see CREDITS.md. Structures accept these or
+    // the Nexus block (GTAACasings).
+    public static final BlockEntry<Block> MOLECULAR_CASING = casing("molecular_casing", "Molecular Casing");
+    public static final BlockEntry<Block> RED_STEEL_CASING = casing("red_steel_casing", "Red Steel Casing");
+    public static final BlockEntry<Block> RADIANT_NAQUADAH_ALLOY_CASING = casing("radiant_naquadah_alloy_casing", "Radiant Naquadah Alloy Casing");
+    public static final BlockEntry<Block> DIMENSIONALLY_TRANSCENDENT_CASING = casing("dimensionally_transcendent_casing", "Dimensionally Transcendent Casing");
+    public static final BlockEntry<Block> INFINITE_SPACETIME_ENERGY_BOUNDARY_CASING = casing("infinite_spacetime_energy_boundary_casing", "Infinite Spacetime Energy Boundary Casing");
+    // GTAA's own Field Generators (3 families x 9 tiers, same ids as GT: Nexus's) for the Strange Matter Aggregator's
+    // rings, so it builds without Nexus. Textures are GT: New Horizons' TecTech originals (LGPL-3.0); see CREDITS.md.
+    public static final String[] FIELD_GENERATOR_FAMILIES = { "spacetime_compression_field_generator",
+            "stabilisation_field_generator", "time_acceleration_field_generator" };
+    private static final String[] FIELD_GENERATOR_LANG = { "Spacetime Compression Field Generator",
+            "Stabilisation Field Generator", "Time Acceleration Field Generator" };
+    private static final String[] FIELD_GENERATOR_TIERS = { "Crude", "Primitive", "Stable", "Advanced", "Superb",
+            "Exotic", "Perfect", "Tipler", "Gallifreyan" };
+    /** [family][tier 0-8], families in FIELD_GENERATOR_FAMILIES order */
+    public static final BlockEntry<Block>[][] FIELD_GENERATORS = fieldGenerators();
+
+    @SuppressWarnings("unchecked")
+    private static BlockEntry<Block>[][] fieldGenerators() {
+        BlockEntry<Block>[][] out = new BlockEntry[3][9];
+        for (int f = 0; f < 3; f++)
+            for (int t = 0; t < 9; t++)
+                out[f][t] = casing(FIELD_GENERATOR_FAMILIES[f] + "_tier_" + t, FIELD_GENERATOR_TIERS[t] + " " + FIELD_GENERATOR_LANG[f]);
+        return out;
+    }
     public static final BlockEntry<Block> ULTIMATE_MOLECULAR_CASING = casing("ultimate_molecular_casing", "Ultimate Molecular Casing");
     public static final BlockEntry<Block> ULTIMATE_ADVANCED_MOLECULAR_CASING = casing("ultimate_advanced_molecular_casing", "Ultimate Advanced Molecular Casing");
     public static final BlockEntry<Block> ULTIMATE_CONTAINMENT_FIELD_GENERATOR = casing("ultimate_containment_field_generator", "Ultimate Containment Field Generator");
@@ -533,6 +560,59 @@ public class GTAABlocks {
                 .register();
     }
 
+
+    /** Overview Screen: in-world status display of the team's multiblocks (common/status/screen) */
+    public static final BlockEntry<com.omnicrox.gtaa.common.status.screen.OverviewScreenBlock> OVERVIEW_SCREEN = REGISTRATE
+            .block("machine_overview_screen", com.omnicrox.gtaa.common.status.screen.OverviewScreenBlock::new)
+            .initialProperties(() -> Blocks.IRON_BLOCK)
+            .properties(p -> p.strength(3.0f, 6.0f).sound(net.minecraft.world.level.block.SoundType.METAL)
+                    .lightLevel(s -> 4))
+            .blockstate(NonNullBiConsumer.noop())
+            .tag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH)
+            .lang("Overview Screen")
+            .item(BlockItem::new).model(NonNullBiConsumer.noop()).build()
+            .register();
+    public static final BlockEntityEntry<com.omnicrox.gtaa.common.status.screen.OverviewScreenBlockEntity> OVERVIEW_SCREEN_BE = REGISTRATE
+            .blockEntity("machine_overview_screen", com.omnicrox.gtaa.common.status.screen.OverviewScreenBlockEntity::new)
+            .validBlocks(OVERVIEW_SCREEN)
+            .renderer(() -> com.omnicrox.gtaa.client.status.screen.OverviewScreenRenderer::new)
+            .register();
+
+    // GT++ / GT5U machines in 0.2.0: Amazon Warehousing Depot, Architecture Fabricator, Zhuhai - Fishing Port, Tree Growth Simulator
+    public static final BlockEntry<Block> WIRE_FACTORY_CASING = casing("wire_factory_casing", "Wire Factory Casing");
+    public static final BlockEntry<Block> SUPPLY_DEPOT_CASING = casing("supply_depot_casing", "Supply Depot Casing");
+    public static final BlockEntry<Block> AQUATIC_CASING = casing("aquatic_casing", "Aquatic Casing");
+    public static final BlockEntry<Block> STAINLESS_STEEL_SHEETMETAL = casing("stainless_steel_sheetmetal", "Stainless Steel Sheetmetal");
+    public static final BlockEntry<Block> TIN_ITEM_PIPE_CASING = casing("tin_item_pipe_casing", "Tin Item Pipe Casing");
+    public static final BlockEntry<Block> BRASS_ITEM_PIPE_CASING = casing("brass_item_pipe_casing", "Brass Item Pipe Casing");
+    public static final BlockEntry<Block> ELECTRUM_ITEM_PIPE_CASING = casing("electrum_item_pipe_casing", "Electrum Item Pipe Casing");
+    public static final BlockEntry<Block> PLATINUM_ITEM_PIPE_CASING = casing("platinum_item_pipe_casing", "Platinum Item Pipe Casing");
+    /** GT++ Fish Trap (see FishTrapBlockEntity) */
+    public static final BlockEntry<com.omnicrox.gtaa.common.block.FishTrapBlock> FISH_TRAP = REGISTRATE
+            .block("fish_trap", com.omnicrox.gtaa.common.block.FishTrapBlock::new)
+            .initialProperties(() -> Blocks.IRON_BARS)
+            .properties(p -> p.strength(3.0f, 6.0f).noOcclusion())
+            .addLayer(() -> RenderType::cutout)
+            .blockstate(NonNullBiConsumer.noop())
+            .tag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH)
+            .lang("Fish Trap")
+            .item(BlockItem::new).model(NonNullBiConsumer.noop()).build()
+            .register();
+    public static final BlockEntityEntry<com.omnicrox.gtaa.common.block.FishTrapBlockEntity> FISH_TRAP_BE = REGISTRATE
+            .blockEntity("fish_trap", com.omnicrox.gtaa.common.block.FishTrapBlockEntity::new)
+            .validBlocks(FISH_TRAP)
+            .register();
+    /** NewHorizonsCoreMod Steel Bars (the GT++ Fish Trap's walls) */
+    public static final BlockEntry<net.minecraft.world.level.block.IronBarsBlock> STEEL_BARS = REGISTRATE
+            .block("steel_bars", net.minecraft.world.level.block.IronBarsBlock::new)
+            .initialProperties(() -> Blocks.IRON_BARS)
+            .properties(p -> p.strength(5.0f, 10.0f).noOcclusion())
+            .addLayer(() -> RenderType::cutoutMipped)
+            .blockstate(NonNullBiConsumer.noop())
+            .tag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH)
+            .lang("Steel Bars")
+            .item(BlockItem::new).model(NonNullBiConsumer.noop()).build()
+            .register();
 
     public static void init() {}
 }

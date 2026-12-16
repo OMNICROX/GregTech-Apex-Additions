@@ -16,6 +16,7 @@ the Aether) only get their recipes when that mod is installed.
 | Mystical Cultivation Array | LV | Farming | Needs Mystical Agriculture; tiered soil and glass, fixed hatch layout, up to 2 Seed Hatches (16-50 seed types, 256 each), ME Output Bus support |
 | Extreme Entity Crusher | MV | Farming | Mob farm from a spawn egg or Hostile Neural Networks data model (tier = bonus loot); hostile mobs roll infernal like in the world, Rare / Ultra / Infernal Sigils make every mob infernal with better rank odds |
 | Industrial Rock Breaker | MV | Processing | GT++: cobble / stone / obsidian / basalt / deepslate / netherrack / end stone by circuit, 8 parallels per tier |
+| Industrial Maceration Stack | EV | Processing | GT++: macerator, 2 parallels per voltage tier, 60% faster |
 | Library of Ruina | IV | Farming |  |
 | Bloody Hell | IV | Magic |  |
 | Alfheim Teleportation Array | IV | Magic |  |
@@ -24,6 +25,10 @@ the Aether) only get their recipes when that mod is installed.
 | Extreme Craft Center | IV | Automation |  |
 | Nether Interface | IV | Processing |  |
 | Silicon Rock Synthesizer | IV | Processing |  |
+| Amazon Warehousing Depot | IV | Processing | GT++: packer, 16 parallels per voltage tier, +100% speed per Item Pipe Casing tier |
+| Industrial Wire Factory | IV | Processing | GT++: wiremill, 4 parallels per voltage tier, +50% speed per Item Pipe Casing tier |
+| Zhuhai - Fishing Port | IV | Farming | GT++: fishes in its own pond (circuit 14 fish, 15 junk, 16 treasure) |
+| Architecture Fabricator | IV | Automation | Needs RE:Architecture Craft: mass-produces its shapes and Chipped variants from any block, by pattern from an ME Pattern Buffer; one recipe viewer page per shape |
 | Circuit Assembly Line | LuV | Assembly | GTNH: imprinted to one circuit (4 parallels per slice) or Circuit Assembler mode; perfect overclocks |
 | Draconic Fusion Crafting | LuV | Magic | Needs Draconic Evolution; tiered DE cores |
 | Lightning Spire | LuV | Power | After Twist Space Technology: up to 512 Spire Lightning Rods, 28M EU per rod every 12.8 s; coolant + molten iron per strike |
@@ -130,9 +135,16 @@ Most machines have a page in the in-game guide ([Apex Guide](https://github.com/
 - **GT crops**: 125 CropsNH-style GregTech material crops (Mystical Customization files in `tools/mysticalcustomization`).
   Seeds come only from the **Seed Synthesizer** (LV-UHV): 32 blocks of the material at the crop's tier, halving
   per Synthesizer tier above (floor 1/8). 24 essence -> 1 dust in a GT extractor.
+- **Machine screens**: GTNH-style screens for GTAA's multiblocks (server config `gui.gtnhScreens`), with a status line
+  that says what the machine is doing or why it stopped, a recipe lock, a parts list, statistics, copy/paste of
+  settings and alerts when a machine stops.
+- **Overview Screen**: an in-world screen block that lists your team's machines and their state; screens placed side by
+  side join into one, and it gives a redstone signal while a machine has a problem. CC: Tweaked can read it.
 - **Multiblock Configurator**: shift-use a formed controller to swap every coil or tiered casing at once, and hatches
   you carry better versions of. On the Space Elevator it also swaps motors, places module controllers you carry into
   free slots (facing the right way, frame built from your inventory) and upgrades modules to the next Mk.
+  Right-click air for a list of your team's machines; its Machine / Parts / Structure tabs show every missing or wrong
+  block of a structure. The Remote Access upgrade opens machine screens from across your base (as far as you can see chunks).
 - **Forge of the Gods** (GT Nexus Additions): boots on Re-Avaritia's Star Fuel (GTAA makes it from Neutronium Blocks
   in an assembler); Star Fuel also extracts into Raw Star Matter, its second running fuel.
 - **Angel Ring**: flight from the Aether (enchanted gravitite, golden feather) and an Extra Utilities angel block.

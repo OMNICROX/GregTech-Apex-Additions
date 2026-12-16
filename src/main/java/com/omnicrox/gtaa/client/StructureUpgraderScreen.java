@@ -35,16 +35,42 @@ public class StructureUpgraderScreen extends Screen {
     private final List<Hit> hits = new ArrayList<>();
     private List<FormattedCharSequence> tooltip;
 
-    private record Hit(int x, int y, int w, int h, String command, int toTab) {}
+    private record Hit(int x, int y, int w, int h, String command, int toTab, boolean stay) {
+        Hit(int x, int y, int w, int h, String command, int toTab) {
+            this(x, y, w, h, command, toTab, false);
+        }
+    }
 
     public static void open(GTAANetwork.UpgraderScreenPacket data) {
-        Minecraft.getInstance().setScreen(new StructureUpgraderScreen(data));
+        Minecraft mc = Minecraft.getInstance();
+        StructureUpgraderScreen next = new StructureUpgraderScreen(data);
+        // the same machine again (after a button): stay on the same tab and scroll
+        if (mc.screen instanceof StructureUpgraderScreen old && old.data.footer().equals(data.footer())) {
+            int i = next.tabs.indexOf(old.tabs.get(old.tab));
+            if (i >= 0) {
+                next.tab = i;
+                next.scroll = old.scroll;
+            }
+        }
+        mc.setScreen(next);
     }
+
+    private final net.minecraft.nbt.CompoundTag extra;
+    private final com.omnicrox.gtaa.common.status.MachineStatus status;
 
     StructureUpgraderScreen(GTAANetwork.UpgraderScreenPacket data) {
         super(Component.literal("Multiblock Configurator"));
         this.data = data;
+        this.extra = data.extra();
+        this.status = extra.contains("status") ? com.omnicrox.gtaa.common.status.MachineStatus.load(extra.getCompound("status")) : null;
+        boolean formed = !extra.contains("formed") || extra.getBoolean("formed");
+        if (!formed) {
+            tabs.add("Structure");
+            return;
+        }
         tabs.add("Overview");
+        if (status != null) tabs.add("Machine");
+        if (!extra.getCompound("parts").getList("rows", 10).isEmpty()) tabs.add("Parts");
         if (count("family") > 0) tabs.add("Blocks");
         if (count("hatch") > 0) tabs.add("Hatches");
         if (count("stage") > 0) tabs.add("Growth");
@@ -99,13 +125,26 @@ public class StructureUpgraderScreen extends Screen {
 
     private void button(GuiGraphics g, int mx, int my, int x, int y, int w, int hh, String label, String command,
                         boolean primary, boolean ok, String hover) {
-        boolean over = in(mx, my, x, y, w, hh) && inContent(my);
+        button(g, mx, my, x, y, w, hh, label, command, primary, ok, hover, false);
+    }
+
+    /** stay = the screen stays open (the server sends it again with fresh numbers) */
+    private void button(GuiGraphics g, int mx, int my, int x, int y, int w, int hh, String label, String command,
+                        boolean primary, boolean ok, String hover, boolean stay) {
+        boolean over = in(mx, my, x, y, w, hh) && inContent(my) && command != null;
+        if (command == null) {
+            panel(g, x, y, w, hh, 0xFF14182E, 0xFF232A4A);
+            int tw = font.width(label);
+            g.drawString(font, label, x + (w - tw) / 2, y + (hh - 8) / 2, 0xFF5A6080, false);
+            if (in(mx, my, x, y, w, hh) && inContent(my) && hover != null && !hover.isEmpty()) tip(hover);
+            return;
+        }
         int fill = primary ? (over ? 0xFF6B5216 : 0xFF4A3A12) : ok ? (over ? 0xFF245A34 : GREEN_BG) : (over ? 0xFF2A3156 : PANEL_HI);
         int edge = primary ? GOLD : ok ? GREEN : EDGE;
         panel(g, x, y, w, hh, fill, edge);
         int tw = font.width(label);
         g.drawString(font, label, x + (w - tw) / 2, y + (hh - 8) / 2, primary ? GOLD : ok ? 0xFFDFFFE6 : CREAM, false);
-        hits.add(new Hit(x, y, w, hh, command, -1));
+        hits.add(new Hit(x, y, w, hh, command, -1, stay));
         if (over && hover != null && !hover.isEmpty()) tip(hover);
     }
 
@@ -173,7 +212,11 @@ public class StructureUpgraderScreen extends Screen {
         // chips: state + source
         GTAANetwork.Row status = row("status");
         boolean needed = status != null && status.verdict() == 2;
-        chip(g, left + W - 6, top + 5, needed ? "LOCKED RECIPES" : "ALL GOOD", needed ? RED : GREEN, needed ? RED_BG : GREEN_BG);
+        boolean unformed = extra.contains("formed") && !extra.getBoolean("formed");
+        if (unformed) chip(g, left + W - 6, top + 5, "NOT FORMED", RED, RED_BG);
+        else if (this.status != null && this.status.state().problem)
+            chip(g, left + W - 6, top + 5, this.status.state().label.toUpperCase(java.util.Locale.ROOT), RED, RED_BG);
+        else chip(g, left + W - 6, top + 5, needed ? "LOCKED RECIPES" : "ALL GOOD", needed ? RED : GREEN, needed ? RED_BG : GREEN_BG);
         boolean me = data.source().contains("ME network");
         chip(g, left + W - 6, top + 18, data.source().isEmpty() ? "Inventory" : data.source(),
                 me ? CYAN : MUTED, me ? 0xFF113040 : 0xFF1A1F38);
@@ -186,6 +229,7 @@ public class StructureUpgraderScreen extends Screen {
                 case "Blocks" -> " " + count("family");
                 case "Hatches" -> " " + count("hatch");
                 case "Modules" -> " " + count("module");
+                case "Parts" -> " " + extra.getCompound("parts").getList("rows", 10).size();
                 default -> "";
             };
             String label = name + n;
@@ -207,6 +251,9 @@ public class StructureUpgraderScreen extends Screen {
             case "Hatches" -> hatches(g, mx, my, y0);
             case "Growth" -> growth(g, mx, my, y0, pulse);
             case "Modules" -> modules(g, mx, my, y0);
+            case "Machine" -> machine(g, mx, my, y0);
+            case "Parts" -> parts(g, mx, my, y0);
+            case "Structure" -> structure(g, mx, my, y0);
             default -> overview(g, mx, my, y0, pulse);
         };
         g.disableScissor();
@@ -470,6 +517,222 @@ public class StructureUpgraderScreen extends Screen {
         return y;
     }
 
+    // ------------------------------------------------------------------ Machine / Parts / Structure
+
+    private int sectionTitle(GuiGraphics g, String t, int x, int y) {
+        g.drawString(font, t, x, y, GOLD_DIM, false);
+        return y + 11;
+    }
+
+    private void kv(GuiGraphics g, int x, int y, int w, String k, String v, int vc) {
+        g.drawString(font, k, x, y, MUTED, false);
+        g.drawString(font, v, x + w - font.width(v), y, vc, false);
+    }
+
+    private int machine(GuiGraphics g, int mx, int my, int y) {
+        int x = left + 8, w = W - 16;
+        var s = status;
+        var mt = extra.getCompound("machine");
+        // status card
+        int ch = 62;
+        panel(g, x, y, w, ch, PANEL, s.state().problem ? 0xFF7A2A36 : EDGE);
+        g.fill(x, y, x + 3, y + ch, 0xFF000000 | s.state().color);
+        com.omnicrox.gtaa.client.status.StatusDraw.light(g, x + 9, y + 7, s.state());
+        g.drawString(font, s.state().label, x + 18, y + 6, 0xFF000000 | s.state().color, false);
+        String reason = s.reason().getString();
+        if (!reason.equalsIgnoreCase(s.state().label))
+            g.drawString(font, font.plainSubstrByWidth(reason, w - 30 - font.width(s.state().label)), x + 24 + font.width(s.state().label), y + 6, MUTED, false);
+        boolean recipe = !s.inputs().isEmpty() || !s.outputs().isEmpty() || !s.fluidInputs().isEmpty() || !s.fluidOutputs().isEmpty();
+        if (recipe) {
+            var t = com.omnicrox.gtaa.client.status.StatusDraw.recipeStrip(g, s, x + 9, y + 19, w - 130, mx, my);
+            if (t != null && inContent(my)) {
+                List<FormattedCharSequence> l = new ArrayList<>();
+                for (Component c : t) l.addAll(font.split(c, 240));
+                tooltip = l;
+            }
+            com.omnicrox.gtaa.client.status.StatusDraw.bar(g, x + 9, y + 39, w - 130, 3, s.progressFraction(), s.state().color);
+        } else g.drawString(font, "No recipe yet.", x + 9, y + 24, MUTED, false);
+        int kx = x + w - 112;
+        kv(g, kx, y + 18, 104, "Time left", com.omnicrox.gtaa.client.status.StatusDraw.time(s.ticksLeft()), CREAM);
+        Component e = com.omnicrox.gtaa.client.status.StatusDraw.eut(s.eut());
+        g.drawString(font, "Power", kx, y + 28, MUTED, false);
+        g.drawString(font, e, kx + 104 - font.width(e), y + 28, 0xFFFFFFFF, false);
+        kv(g, kx, y + 38, 104, "Parallels", s.parallels() > 0 ? com.omnicrox.gtaa.client.status.StatusDraw.num(s.parallels()) : "-", CREAM);
+        var st = s.stats();
+        kv(g, kx, y + 48, 104, "Uptime", Math.round(st.uptime * 100) + "%", st.uptime > 0.9 ? GREEN : st.uptime > 0.5 ? AMBER : RED);
+        g.pose().pushPose();
+        g.pose().translate(x + 9, y + 49, 0);
+        g.pose().scale(0.75f, 0.75f, 1);
+        g.drawString(font, "Items/min " + com.omnicrox.gtaa.client.status.StatusDraw.num(st.itemsPerMinute)
+                + "   Fluid/min " + com.omnicrox.gtaa.client.status.StatusDraw.num(st.fluidPerMinute) + " L   Recipes "
+                + com.omnicrox.gtaa.client.status.StatusDraw.num(st.recipesDone), 0, 0, MUTED, false);
+        g.pose().popPose();
+        y += ch + 8;
+
+        // recipe lock
+        y = sectionTitle(g, "RECIPE LOCK", x, y);
+        String locked = mt.getString("locked"), current = mt.getString("current");
+        if (!mt.getBoolean("lockable")) {
+            g.drawString(font, "This machine builds its recipes itself, so it can't be locked.", x, y + 2, MUTED, false);
+            y += 16;
+        } else {
+            String text = !locked.isEmpty() ? "Locked to " + locked : current.isEmpty() ? "Off. Run a recipe once, then lock it." : "Off. Lock to: " + current;
+            g.drawString(font, font.plainSubstrByWidth(text, w - 110), x, y + 4, locked.isEmpty() ? CREAM : CYAN, false);
+            button(g, mx, my, x + w - 100, y, 100, 16, locked.isEmpty() ? "Lock recipe" : "Unlock",
+                    locked.isEmpty() && current.isEmpty() ? null : base() + (locked.isEmpty() ? " lock" : " unlock"), false, true,
+                    "A locked machine only runs that recipe: nothing wrong from shared inputs, and GregTech's recipe search is skipped.", true);
+            y += 22;
+        }
+
+        // circuit
+        y = sectionTitle(g, "INPUT BUS CIRCUIT", x, y);
+        int circuit = mt.getInt("circuit");
+        if (circuit == -1) {
+            g.drawString(font, "No input bus here takes a programmed circuit.", x, y + 2, MUTED, false);
+            y += 16;
+        } else {
+            g.drawString(font, circuit == -2 ? "The buses use different circuits. Pick one for all:" :
+                    circuit == 0 ? "No circuit. Pick one for every input bus:" : "Every input bus: circuit " + circuit + ". Pick another:", x, y, CREAM, false);
+            y += 12;
+            int cell = 16, per = (w) / (cell + 1);
+            for (int n = 0; n <= 32; n++) {
+                int cx = x + (n % per) * (cell + 1), cy = y + (n / per) * (cell + 1);
+                boolean sel = n == circuit, over = in(mx, my, cx, cy, cell, cell) && inContent(my);
+                panel(g, cx, cy, cell, cell, sel ? 0xFF4A3A12 : over ? PANEL_HI : 0xFF10152C, sel ? GOLD : EDGE);
+                if (n == 0) g.drawString(font, "x", cx + 5, cy + 4, MUTED, false);
+                else {
+                    g.pose().pushPose();
+                    g.pose().translate(cx + 1, cy + 1, 0);
+                    g.pose().scale(0.875f, 0.875f, 1);
+                    g.renderItem(com.gregtechceu.gtceu.common.item.IntCircuitBehaviour.stack(n), 0, 0);
+                    g.pose().popPose();
+                }
+                hits.add(new Hit(cx, cy, cell, cell, base() + " circuit " + n, -1, true));
+                if (over) tip(n == 0 ? "No circuit in any input bus" : "Circuit " + n + " in every input bus");
+            }
+            y += ((32 / per) + 1) * (cell + 1) + 6;
+        }
+
+        // settings clipboard
+        y = sectionTitle(g, "SETTINGS", x, y);
+        String clip = mt.getString("clip");
+        int same = mt.getInt("same");
+        g.drawString(font, clip.isEmpty() ? "Copy batch, voiding, overclock, mode, lock and circuit to other machines."
+                : "Copied from " + clip + (mt.getBoolean("clipSame") ? "" : " (another machine: mode, lock and circuit stay)"), x, y, MUTED, false);
+        y += 12;
+        int bw = (w - 8) / 3;
+        button(g, mx, my, x, y, bw, 18, "Copy settings", base() + " copy", false, true,
+                "Puts this machine's settings on the Configurator.", true);
+        button(g, mx, my, x + bw + 4, y, bw, 18, "Paste here", clip.isEmpty() ? null : base() + " paste", false, true,
+                "Batch, voiding, overclock and muffling always; mode, recipe lock and circuit when it's the same machine.", true);
+        button(g, mx, my, x + 2 * (bw + 4), y, bw, 18, "Paste to " + same + " nearby", clip.isEmpty() || same == 0 ? null : base() + " pasteall",
+                false, true, "Every machine of this type of your team within 64 blocks.", true);
+        return y + 26;
+    }
+
+    private int parts(GuiGraphics g, int mx, int my, int y) {
+        int x = left + 8, w = W - 16;
+        var rows = extra.getCompound("parts").getList("rows", 10);
+        for (int i = 0; i < rows.size(); i++) {
+            var r = rows.getCompound(i);
+            int ch = 24;
+            boolean over = in(mx, my, x, y, w - 120, ch) && inContent(my);
+            panel(g, x, y, w, ch, over ? PANEL_HI : PANEL, EDGE);
+            g.renderItem(stack(r.getString("item")), x + 4, y + 4);
+            g.drawString(font, font.plainSubstrByWidth(r.getString("name"), w - 150), x + 24, y + 3, CREAM, false);
+            g.drawString(font, font.plainSubstrByWidth(r.getString("sum"), w - 150), x + 24, y + 13, MUTED, false);
+            var icons = r.getList("icons", 10);
+            for (int k = 0; k < icons.size(); k++) {
+                var ic = icons.getCompound(k);
+                int ix = x + w - 186 + k * 17;
+                if (ic.contains("i")) com.omnicrox.gtaa.client.status.StatusDraw.item(g, stack(ic.getString("i")).copyWithCount(Math.max(1, ic.getInt("n"))), ix, y + 4);
+                else com.omnicrox.gtaa.client.status.StatusDraw.fluid(g, new net.minecraftforge.fluids.FluidStack(
+                        BuiltInRegistries.FLUID.get(new ResourceLocation(ic.getString("f"))), Math.max(1, ic.getInt("n"))), ix, y + 4);
+            }
+            var p = net.minecraft.core.BlockPos.of(r.getLong("pos"));
+            String pa = p.getX() + " " + p.getY() + " " + p.getZ();
+            button(g, mx, my, x + w - 116, y + 4, 54, 16, "Open", r.getBoolean("ui") ? base() + " part " + pa + " open" : null, false, true,
+                    "Open this hatch's own screen", false);
+            button(g, mx, my, x + w - 58, y + 4, 54, 16, "Show", base() + " part " + pa + " show", false, false,
+                    "Outline it in the world for 20 seconds", false);
+            y += ch + 3;
+        }
+        return y;
+    }
+
+    private int structure(GuiGraphics g, int mx, int my, int y) {
+        int x = left + 8, w = W - 16;
+        var sc = extra.getCompound("scan");
+        long missing = sc.getLong("missing"), wrong = sc.getLong("wrong");
+        int ch = 34;
+        panel(g, x, y, w, ch, PANEL, missing + wrong > 0 ? 0xFF7A2A36 : EDGE);
+        g.fill(x, y, x + 3, y + ch, missing + wrong > 0 ? RED : GREEN);
+        g.drawString(font, "STRUCTURE", x + 9, y + 5, GOLD, false);
+        String sum = missing + wrong == 0 ? "Every block is in place: it forms on the next check."
+                : missing + " empty spot" + (missing == 1 ? "" : "s") + ", " + wrong + " wrong block" + (wrong == 1 ? "" : "s")
+                  + " (of " + sc.getInt("checked") + " checked)";
+        g.drawString(font, sum, x + 9, y + 18, missing + wrong == 0 ? GREEN : CREAM, false);
+        y += ch + 6;
+        int bw = (w - 6) / 2;
+        boolean me = data.source().contains("ME");
+        button(g, mx, my, x, y, bw, 20, "\u2692 Build missing blocks", base() + " build", true, true,
+                "Places every empty spot from your inventory" + (me ? " and the ME network" : "") + " (creative: free).", true);
+        button(g, mx, my, x + bw + 6, y, bw, 20, "\u25CE Show in world", base() + " showscan", false, true,
+                "Outlines every empty spot (blue) and wrong block (red) for a minute, through walls.", false);
+        y += 24;
+        button(g, mx, my, x, y, bw, 20, "\u21C4 Swap wrong blocks", wrong == 0 ? null : base() + " fixwrong", false, true,
+                "Takes out the blocks that don't fit (they go back to you) and builds the right ones.", true);
+        button(g, mx, my, x + bw + 6, y, bw, 20, "\u21BB Check again", base() + " check", false, false, "Scan the structure again", true);
+        y += 28;
+        var need = sc.getList("need", 10);
+        if (!need.isEmpty()) {
+            y = sectionTitle(g, "WHAT TO BRING", x, y);
+            int col = 0, colW = (w - 6) / 2;
+            for (int i = 0; i < need.size(); i++) {
+                var n = need.getCompound(i);
+                int cx = x + col * (colW + 6);
+                int have = n.getInt("have"), want = n.getInt("need");
+                panel(g, cx, y, colW, 22, PANEL, have >= want ? 0xFF2A5A3A : EDGE);
+                ItemStack st = stack(n.getString("item"));
+                g.renderItem(st, cx + 3, y + 3);
+                g.drawString(font, font.plainSubstrByWidth(st.getHoverName().getString(), colW - 70), cx + 22, y + 3, CREAM, false);
+                String cnt = shortNum(have) + " / " + shortNum(want);
+                g.drawString(font, cnt, cx + colW - 4 - font.width(cnt), y + 3, have >= want ? GREEN : AMBER, false);
+                float f = Math.min(1f, have / (float) Math.max(1, want));
+                g.fill(cx + 22, y + 15, cx + colW - 4, y + 18, 0xFF0A0D1C);
+                g.fill(cx + 22, y + 15, cx + 22 + Math.round((colW - 26) * f), y + 18, f >= 1 ? GREEN : AMBER);
+                if (in(mx, my, cx, y, colW, 22) && inContent(my)) tip(st.getHoverName().getString() + "\nYou have " + have + ", it needs " + want + ".");
+                if (++col == 2) {
+                    col = 0;
+                    y += 25;
+                }
+            }
+            if (col != 0) y += 25;
+            y += 4;
+        }
+        var spots = sc.getList("spots", 10);
+        if (!spots.isEmpty()) {
+            y = sectionTitle(g, "WHERE" + (missing + wrong > spots.size() ? " (first " + spots.size() + ")" : ""), x, y);
+            for (int i = 0; i < spots.size(); i++) {
+                var s = spots.getCompound(i);
+                boolean empty = s.getBoolean("missing");
+                g.fill(x, y, x + 3, y + 12, empty ? 0xFF55AAFF : RED);
+                if (!s.getString("item").isEmpty()) {
+                    g.pose().pushPose();
+                    g.pose().translate(x + 6, y - 1, 0);
+                    g.pose().scale(0.75f, 0.75f, 1);
+                    g.renderItem(stack(s.getString("item")), 0, 0);
+                    g.pose().popPose();
+                }
+                String want = s.getString("item").isEmpty() ? "?" : stack(s.getString("item")).getHoverName().getString();
+                String line = (empty ? "Empty, needs " + want : "Wrong: " + s.getString("found") + ", needs " + want) + "  \u00b7  " + s.getString("where");
+                g.drawString(font, font.plainSubstrByWidth(line, w - 24), x + 22, y + 2, empty ? CREAM : 0xFFFFB0B0, false);
+                y += 13;
+            }
+        }
+        return y + 4;
+    }
+
     // ------------------------------------------------------------------ input
 
     private static ItemStack stack(String id) {
@@ -494,7 +757,8 @@ public class StructureUpgraderScreen extends Screen {
                 String cmd = hit.command;
                 if (cmd.startsWith("/")) cmd = cmd.substring(1);
                 minecraft.player.connection.sendCommand(cmd);
-                onClose();
+                com.omnicrox.gtaa.common.gui.gtnh.GtnhClient.clickSound();
+                if (!hit.stay) onClose();
                 return true;
             }
         }

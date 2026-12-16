@@ -129,19 +129,21 @@ public class StrangeMatterAggregatorMachine extends WorkableElectricMultiblockMa
         return GTAAGTNHMachines.strangeMatterAggregatorPattern(getDefinition(), matched);
     }
 
-    private static final Map<Block, int[]> RING_BLOCKS = new HashMap<>();
+    private static final Map<Block, int[]> RING_BLOCKS = new java.util.LinkedHashMap<>();
 
     private static Map<Block, int[]> ringBlocks() {
         if (RING_BLOCKS.isEmpty())
             for (int f = 0; f < 3; f++)
                 for (int t = 0; t <= 8; t++) {
+                    // GTAA's own generators first (the preview shows them), then GT: Nexus's when it is installed
+                    RING_BLOCKS.put(com.omnicrox.gtaa.common.data.GTAABlocks.FIELD_GENERATORS[f][t].get(), new int[] { f, t / 3 + 1 });
                     Block b = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("gtna", FAMILIES[f] + "_tier_" + t));
                     if (b != null && b != net.minecraft.world.level.block.Blocks.AIR) RING_BLOCKS.put(b, new int[] { f, t / 3 + 1 });
                 }
         return RING_BLOCKS;
     }
 
-    /** a ring block: any of the 27 generators; counts blocks per family and keeps the lowest tier */
+    /** a ring block: any of the 27 generators (GTAA's or Nexus's); counts blocks per family and keeps the lowest tier */
     public static TraceabilityPredicate ringPredicate() {
         return new TraceabilityPredicate(s -> {
             int[] ft = ringBlocks().get(s.getBlockState().getBlock());
@@ -210,6 +212,13 @@ public class StrangeMatterAggregatorMachine extends WorkableElectricMultiblockMa
         return (long) tiers[0] * pieces[0] * tiers[1] * pieces[1] * tiers[2] * pieces[2] * ROD_FACTOR[mt];
     }
 
+    /** the maintenance fluid of tier i; without GT: Nexus, GTAA's own Molten SpaceTime stands in for tier 0 */
+    private static Fluid maintenanceFluid(int i) {
+        Fluid f = fluid(MAINTENANCE[i]);
+        if (f == Fluids.EMPTY && i == 0 && GTAAMaterials.SPACETIME != null) f = GTAAMaterials.SPACETIME.getFluid();
+        return f == null ? Fluids.EMPTY : f;
+    }
+
     private static Fluid fluid(String id) {
         Fluid f = ForgeRegistries.FLUIDS.getValue(new ResourceLocation(id));
         return f == null ? Fluids.EMPTY : f;
@@ -272,7 +281,7 @@ public class StrangeMatterAggregatorMachine extends WorkableElectricMultiblockMa
         // maintenance fluid: the highest tier present
         int mt = -1;
         for (int i = 2; i >= 0; i--)
-            if (fluid(MAINTENANCE[i]) != Fluids.EMPTY && ApexHatches.amount(this, fluid(MAINTENANCE[i])) >= maintenanceUse(i)) {
+            if (maintenanceFluid(i) != Fluids.EMPTY && ApexHatches.amount(this, maintenanceFluid(i)) >= maintenanceUse(i)) {
                 mt = i;
                 break;
             }
@@ -331,7 +340,7 @@ public class StrangeMatterAggregatorMachine extends WorkableElectricMultiblockMa
         }
         long rods = par * rodPer;
         long useCons = (long) Math.max(1, Math.ceil((double) rods / constrainerFactor(mt)));
-        ApexHatches.drain(this, new FluidStack(fluid(MAINTENANCE[mt]), maintenanceUse(mt)));
+        ApexHatches.drain(this, new FluidStack(maintenanceFluid(mt), maintenanceUse(mt)));
         if (rods_) take(GTAAItems.ANTIMATTER.get(), Math.max(1, (long) (par * inputFactor)));
         else drainLong(antimatter, Math.max(1, (long) (par * inputFactor)));
         drainLong(plasma, (long) Math.max(1, par * plasmaPer));

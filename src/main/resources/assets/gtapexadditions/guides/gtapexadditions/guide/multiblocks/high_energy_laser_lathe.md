@@ -59,7 +59,7 @@ From the controller's tooltip:
 |---|---|
 | <ItemLink id="gtapexadditions:borosilicate_glass" /> | 1274 |
 | **Advanced Iridium Plated Machine Casing** | 1069 |
-| <ItemLink id="gtna:molecular_casing" /> | 419 |
+| <ItemLink id="gtapexadditions:molecular_casing" /> | 419 |
 | <ItemLink id="gtceu:high_power_casing" /> | 236 |
 | <ItemLink id="gtceu:filter_casing" /> | 232 |
 | **Laser Containment Casing** | 128 |

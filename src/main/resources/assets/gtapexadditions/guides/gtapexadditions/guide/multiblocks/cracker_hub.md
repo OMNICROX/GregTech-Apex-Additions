@@ -60,7 +60,7 @@ From the controller's tooltip:
 | Block | Count |
 |---|---|
 | <ItemLink id="gtceu:ultimet_frame" /> | 403 |
-| <ItemLink id="gtna:radiant_naquadah_alloy_casing" /> | 395 |
+| <ItemLink id="gtapexadditions:radiant_naquadah_alloy_casing" /> | 395 |
 | **Naquadah Reinforced Block** | 360 |
 | <ItemLink id="gtceu:hsss_frame" /> | 317 |
 | <ItemLink id="gtceu:clean_machine_casing" /> | 310 |

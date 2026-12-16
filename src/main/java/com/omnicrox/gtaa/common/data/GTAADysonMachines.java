@@ -117,7 +117,7 @@ public final class GTAADysonMachines {
                     .where('A', blocks(modBlock("gtna:plasma_forge_bridge_casing", GTBlocks.FUSION_CASING_MK3::get)))
                     .where('B', blocks(GTAABlocks.CONTAINMENT_FIELD_MACHINE_CASING.get()))
                     .where('C', blocks(GTAABlocks.MINING_NEUTRONIUM_CASING.get()))
-                    .where('D', blocks(modBlock("gtna:radiant_naquadah_alloy_casing", GTBlocks.FUSION_CASING_MK2::get)))
+                    .where('D', blocks(GTAACasings.any("gtna:radiant_naquadah_alloy_casing")))
                     .where('E', blocks(GTAABlocks.SE_BASE_CASING.get()))
                     .where('F', blocks(GTAABlocks.SE_SUPPORT_STRUCTURE.get()))
                     .where('G', blocks(GTAABlocks.SE_INTERNAL_STRUCTURE.get()))
@@ -134,8 +134,8 @@ public final class GTAADysonMachines {
                             .or(abilities(PartAbility.EXPORT_ITEMS).setPreviewCount(1))
                             .or(abilities(PartAbility.OUTPUT_ENERGY, PartAbility.OUTPUT_LASER).setPreviewCount(1)))
                     .where('Q', frames(GTMaterials.NaquadahAlloy))
-                    .where('R', blocks(GTBlocks.HIGH_POWER_CASING.get(),
-                            modBlock("gtna:radiant_naquadah_alloy_casing", GTBlocks.FUSION_CASING_MK2::get)))
+                    .where('R', blocks(GTAACasings.with(GTBlocks.HIGH_POWER_CASING.get(),
+                            "gtna:radiant_naquadah_alloy_casing")))
                     .where(' ', any())
                     .build())
             .modelProperty(GTMachineModelProperties.RECIPE_LOGIC_STATUS, RecipeLogic.Status.IDLE)

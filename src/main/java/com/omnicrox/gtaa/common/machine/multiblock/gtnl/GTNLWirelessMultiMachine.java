@@ -46,7 +46,7 @@ public class GTNLWirelessMultiMachine extends WorkableElectricMultiblockMachine 
         return 8;
     }
 
-    /** parallels for this recipe (some GTNL machines cut them for their second recipe type) */
+    /** parallels for this recipe (some GTNL machines cut them for their second recipe type); 0 refuses the recipe */
     public int maxParallel(GTRecipe recipe) {
         return maxParallel();
     }
@@ -54,6 +54,11 @@ public class GTNLWirelessMultiMachine extends WorkableElectricMultiblockMachine 
     /** extra duration and EU factor (1 = none); the Neutronium Wire Cutter uses 0.95 per glass tier */
     public double glassFactor() {
         return 1.0;
+    }
+
+    /** GTNL machines with getPerfectOC() (Fishing Ground): 4x speed per overclock */
+    public boolean perfectOverclock() {
+        return false;
     }
 
     public double durationModifier() {
@@ -67,10 +72,12 @@ public class GTNLWirelessMultiMachine extends WorkableElectricMultiblockMachine 
     public static ModifierFunction recipeModifier(@NotNull MetaMachine machine, @NotNull GTRecipe recipe) {
         if (!(machine instanceof GTNLWirelessMultiMachine m)) return ModifierFunction.NULL;
         int max = m.maxParallel(recipe);
+        if (max <= 0) return ModifierFunction.NULL;   // the machine refuses this recipe (Laser Engraver reach, Chemical Plant tier / catalyst)
         double speed = m.durationModifier(), eu = m.euModifier();
         ModifierFunction par = ApexModifiers.parallel(x -> max, x -> speed, eu).getModifier(machine, recipe);
         if (par == ModifierFunction.NULL) return par;
-        return par.andThen(GTRecipeModifiers.OC_NON_PERFECT_SUBTICK.getModifier(machine, par.apply(recipe)));
+        return par.andThen((m.perfectOverclock() ? GTRecipeModifiers.OC_PERFECT_SUBTICK : GTRecipeModifiers.OC_NON_PERFECT_SUBTICK)
+                .getModifier(machine, par.apply(recipe)));
     }
 
     @Override

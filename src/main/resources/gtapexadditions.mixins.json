@@ -12,7 +12,12 @@
     "GlassTierElectricMixin",
     "GlassTierWorkingMixin",
     "HnnSimCostMixin",
-    "InsaneCellTypesMixin"
+    "InsaneCellTypesMixin",
+    "RecipeLogicTrackMixin",
+    "MachineTrackMixin",
+    "StructureTrackMixin",
+    "GtnhScreenMixin",
+    "ChancedOutputCountMixin"
   ],
   "injectors": {
     "defaultRequire": 0

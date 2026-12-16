@@ -50,7 +50,8 @@ import java.util.List;
 /**
  * Extreme Entity Crusher. Port of KubaTech's MTEExtremeEntityCrusher idea (GTNH, LGPL-3.0), simplified:
  * a spawn egg in an input bus picks the mob; every cycle the mob's loot table is rolled (with the looting level
- * of a sword in an input bus), many times in parallel. Power scales with the mob's health. Bosses are refused.
+ * of a sword in an input bus), many times in parallel. Power scales with the mob's health. Bosses only from their own
+ * Hostile Neural Networks data model (V, 2026-12-10), never from a spawn egg, at most 16 at once and never infernal.
  * A Hostile Neural Networks data model works like an egg; its tier adds bonus loot rolls (its accuracy).
  * Infernals: every hostile mob crushed has the world's 1 in 20 chance to be infernal (always for blazes, witches...)
  * and then drops the infernal loot for its modifier count. A Rare Sigil makes every mob infernal; Ultra / Infernal
@@ -62,6 +63,7 @@ public class ExtremeEntityCrusherMachine extends WorkableElectricMultiblockMachi
             ExtremeEntityCrusherMachine.class, WorkableElectricMultiblockMachine.MANAGED_FIELD_HOLDER);
     public static final int CYCLE = 100;
     public static final int MAX_PARALLEL = 256;
+    public static final int BOSS_PARALLEL = 16;
     public static final int MAX_LOOTING = 4;
     public static final int EU_PER_HEALTH = 4;
 
@@ -180,6 +182,7 @@ public class ExtremeEntityCrusherMachine extends WorkableElectricMultiblockMachi
         ItemStack weapon = ItemStack.EMPTY;
         InfernalMobs.Rank rank = null;
         int modelTier = -1;
+        boolean fromModel = false;
         for (NotifiableItemStackHandler inv : handlers(IO.IN)) {
             for (int i = 0; i < inv.getSlots(); i++) {
                 ItemStack s = inv.getStackInSlot(i);
@@ -187,7 +190,10 @@ public class ExtremeEntityCrusherMachine extends WorkableElectricMultiblockMachi
                 if (type == null && s.getItem() instanceof SpawnEggItem egg) type = egg.getType(s.getTag());
                 if (type == null && isDataModel(s)) {
                     type = hnnEntity(level, s);
-                    if (type != null) modelTier = hnnTier(s);
+                    if (type != null) {
+                        modelTier = hnnTier(s);
+                        fromModel = true;
+                    }
                 }
                 if (weapon.isEmpty() && s.getItem() instanceof SwordItem) weapon = s;
                 if (s.getItem() instanceof InfernalSigilItem sigil && (rank == null || sigil.rank.ordinal() > rank.ordinal()))
@@ -196,8 +202,9 @@ public class ExtremeEntityCrusherMachine extends WorkableElectricMultiblockMachi
         }
         infernalRank = rank == null ? -1 : rank.ordinal();
         this.modelTier = modelTier;
-        if (type == null || isBoss(type)) {
-            mobName = type == null ? "" : "Bosses can't be crushed";
+        boolean boss = type != null && isBoss(type);
+        if (type == null || (boss && !fromModel)) {
+            mobName = type == null ? "" : "Bosses need their own data model";
             cycleProgress = 0;
             return;
         }
@@ -207,7 +214,7 @@ public class ExtremeEntityCrusherMachine extends WorkableElectricMultiblockMachi
             return;
         }
         mobName = type.getDescription().getString();
-        boolean hostile = probe instanceof Enemy;
+        boolean hostile = probe instanceof Enemy && !boss;   // bosses are never infernal
         boolean forced = InfernalMobs.alwaysInfernal(type);
         float health = Math.max(1, living.getMaxHealth());
         // a sigil makes every mob infernal, and infernals have (modifiers x 1.8) times the health: budget for the average
@@ -217,7 +224,7 @@ public class ExtremeEntityCrusherMachine extends WorkableElectricMultiblockMachi
         long baseEut = Math.max(GTValues.VA[GTValues.LV], (long) (health * healthMult * EU_PER_HEALTH));
         IEnergyContainer energy = energy();
         long budget = energy.getInputVoltage() * Math.max(1, energy.getInputAmperage());
-        int parallel = (int) Math.max(1, Math.min(MAX_PARALLEL, budget / baseEut));
+        int parallel = (int) Math.max(1, Math.min(boss ? BOSS_PARALLEL : MAX_PARALLEL, budget / baseEut));
         long need = baseEut * parallel;
         // not enough power for even one mob: run slower instead of not at all
         long eut = Math.min(need, Math.max(1, budget));

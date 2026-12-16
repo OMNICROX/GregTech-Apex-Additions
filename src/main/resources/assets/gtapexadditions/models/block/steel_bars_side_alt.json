@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/iron_bars_side_alt",
+  "textures": {
+    "particle": "gtapexadditions:block/steel_bars",
+    "bars": "gtapexadditions:block/steel_bars",
+    "edge": "gtapexadditions:block/steel_bars"
+  }
+}

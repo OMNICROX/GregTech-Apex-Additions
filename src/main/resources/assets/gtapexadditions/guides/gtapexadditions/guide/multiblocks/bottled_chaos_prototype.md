@@ -91,7 +91,7 @@ From the controller's tooltip:
 
 | Block | Count |
 |---|---|
-| <ItemLink id="gtna:radiant_naquadah_alloy_casing" /> | 128 |
+| <ItemLink id="gtapexadditions:radiant_naquadah_alloy_casing" /> | 128 |
 | **Reinforced Bedrock Casing** | 91 |
 | **Advanced Iridium Plated Machine Casing** | 57 |
 | <ItemLink id="gtapexadditions:borosilicate_glass" /> | 38 |

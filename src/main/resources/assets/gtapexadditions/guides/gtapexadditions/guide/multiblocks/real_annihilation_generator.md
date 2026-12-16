@@ -61,18 +61,18 @@ From the controller's tooltip:
 
 | Block | Count |
 |---|---|
-| <ItemLink id="gtna:radiant_naquadah_alloy_casing" /> | 17604 |
+| <ItemLink id="gtapexadditions:radiant_naquadah_alloy_casing" /> | 17604 |
 | **Extreme Density Space-Bending Casing** | 11539 |
 | **Shielded Accelerator Casing** | 2839 |
 | <ItemLink id="gtna:dyson_receiver_casing" /> | 1336 |
 | **Compact Fusion Coil Mk-II Finaltype** | 1021 |
-| <ItemLink id="gtna:spacetime_compression_field_generator_tier_0" /> | 977 |
+| <ItemLink id="gtapexadditions:spacetime_compression_field_generator_tier_0" /> | 977 |
 | <ItemLink id="gtna:dyson_control_casing" /> | 628 |
-| <ItemLink id="gtna:stabilisation_field_generator_tier_0" /> | 555 |
+| <ItemLink id="gtapexadditions:stabilisation_field_generator_tier_0" /> | 555 |
 | **Quantum Glass** | 253 |
 | <ItemLink id="gtna:dyson_control_toroid" /> | 213 |
-| <ItemLink id="gtna:time_acceleration_field_generator_tier_0" /> | 152 |
-| <ItemLink id="gtna:dimensionally_transcendent_casing" /> | 23 |
+| <ItemLink id="gtapexadditions:time_acceleration_field_generator_tier_0" /> | 152 |
+| <ItemLink id="gtapexadditions:dimensionally_transcendent_casing" /> | 23 |
 
 Hatches in the preview (examples: any tier that fits the spot works; the hatch button in the 3D view shows where they can go): <ItemLink id="gtceu:ulv_input_bus" /> x1, <ItemLink id="gtceu:ulv_input_hatch" /> x1, <ItemLink id="gtmthings:ulv_huge_item_export_bus" /> x1
 

@@ -16,7 +16,19 @@ const APEX_V13 = {
     ironchest: { def: 'lv', rules: [[/obsidian|crystal/, 'mv'], [/netherite/, 'hv'], [/diamond/, 'lv'], [/(^|_)(copper|iron|gold)(_|$)/, 'keep']] },
     ironfurnaces: { def: 'lv', rules: [[/^(iron|copper|gold)_furnace$|^upgrade_(iron|iron2|copper|gold)$/, 'keep'],
       [/augment_generator/, 'remove'], [/crystal|netherite|obsidian2/, 'mv'], [/million|rainbow/, 'hv'], [/^item_/, 'keep']] },
-    pipez: { def: 'lv', rules: [[/energy_pipe|universal_pipe|improved_upgrade/, 'mv'], [/advanced_upgrade/, 'hv'], [/ultimate_upgrade/, 'ev']] },
+    // Ender IO replaces Pipez (V, 2026-12-10). Item, fluid and redstone conduits stay handcrafted for the Steam Age;
+    // the faster ones step up with GregTech. Power generation is removed (apex_enderio.js also hides it).
+    enderio: { def: 'keep', rules: [
+      [/^(stirling_generator|soul_engine|photovoltaic_plate|photovoltaic_composite)$|_photovoltaic_module$/, 'remove'],
+      // machines at early MV (V, 2026-12-10); the Primitive Alloy Smelter (fuel, no power) stays handcrafted so
+      // Steam Age players can make the pulsating alloy nuggets for item conduits
+      [/^(void_chassis|ensouled_chassis|alloy_smelter|sag_mill|slice_and_splice|soul_binder|painting_machine|crafter|wired_charger|impulse_hopper|vacuum_chest|xp_vacuum|xp_obelisk|aversion_obelisk|drain|enchanter)$/, 'mv'],
+      // capacitors: the basic one (and the basic capacitor bank) mid LV, the better ones step up with the machines
+      [/^basic_capacitor(_bank)?$/, 'lv'], [/^double_layer_capacitor$|^advanced_capacitor_bank/, 'mv'], [/^octadic_capacitor$|^vibrant_capacitor_bank/, 'hv'],
+      [/^energy_conduit$|^extraction_speed_upgrade_1$|^advanced_item_filter$/, 'lv'],
+      [/^pressurized_fluid_conduit|^extraction_speed_upgrade_2$/, 'mv'],
+      [/^ender_fluid_conduit|^extraction_speed_upgrade_3$/, 'hv'],
+      [/^extraction_speed_upgrade_4$/, 'ev']] },
     sfm: { def: 'lv', rules: [[/water_tank|xp_goop/, 'keep'], [/tough/, 'mv']] },
     sophisticatedbackpacks: { def: 'lv', rules: [[/^backpack$/, 'keep'], [/stack_upgrade_tier_2|^advanced_(feeding|pickup|filter|magnet|refill|restock|deposit|compacting|void|jukebox|alchemy|tool_swapper|pump|xp_pump|anvil)/, 'mv'],
       [/stack_upgrade_tier_3|^advanced_/, 'hv'], [/stack_upgrade_tier_4|inception|everlasting|infinity/, 'ev'], [/stack_upgrade_omega/, 'iv']] },
@@ -62,7 +74,9 @@ const APEX_V13 = {
 
   // free power that skips GT progression
   REMOVE: ['corewithstuff:solar_generator', 'corewithstuff:generator_base', 'corewithstuff:alloy_smelter',
-           'draconicevolution:generator', 'ironfurnaces:augment_generator'],
+           'draconicevolution:generator', 'ironfurnaces:augment_generator',
+           'enderio:stirling_generator', 'enderio:soul_engine', 'enderio:energetic_photovoltaic_module',
+           'enderio:pulsating_photovoltaic_module', 'enderio:vibrant_photovoltaic_module'],
 
   // [mod item, GT tag that replaces it in every recipe, GT item it converts into]
   METALS: [

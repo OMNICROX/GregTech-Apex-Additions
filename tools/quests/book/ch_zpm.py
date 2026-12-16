@@ -78,8 +78,9 @@ q('wetware_assembly', 'Wetware Assembly', ['gtceu:wetware_processor_assembly*2']
 
 # ---------------------------------------------------------------- Apex multiblocks and other mods
 q('matter_fab', 'Matter Fabricator', ['gtapexadditions:matter_fabricator'], [
-    'UU-matter in bulk.',
-], ['field_gen'], kind='opt', guide='multiblocks/matter_fabricator.md')
+    'Any ingot or gem (a block counts as 9) becomes 640 AE2 matter balls with circuit 1, or 2,000 mB of UU Matter Amplifier with circuit 2. With circuit 3, 1,000 matter balls make an &eAE2 Singularity&r for quantum bridges.',
+    'Its second mode runs Avaritia\'s compressor recipes: the &dsingularities&r, at UV power.',
+], ['field_gen'], kind='quest', guide='multiblocks/matter_fabricator.md')
 q('hearth', 'Exothermic Hearth', ['gtapexadditions:exothermic_hearth'], [
     'A huge blast furnace that heats itself.',
 ], ['crystal_mainframe'], kind='opt', guide='multiblocks/exothermic_hearth.md')

@@ -57,17 +57,8 @@ public class MultiblockPreviewCategory implements IRecipeCategory<MultiblockPrev
         slot = gui.getSlotDrawable();
     }
 
-    static Recipe recipe(MultiblockMachineDefinition def) {
-        List<ItemStack> parts;
-        try {
-            com.omnicrox.gtaa.common.glass.GTAAGlass.previewedLimit = -1;
-            var shapes = def.getMatchingShapes();
-            com.omnicrox.gtaa.client.GTAABlockTooltips.index(def, shapes);   // the tooltips' "Used in", from the same pass
-            parts = shapes.isEmpty() ? List.of(def.asStack()) : MultiblockPreview.parts(shapes.get(0), def.get().self());
-        } catch (Throwable t) {
-            parts = List.of(def.asStack());
-        }
-        return new Recipe(def, parts);
+    static Recipe recipe(com.omnicrox.gtaa.client.preview.PreviewRecipes.Entry e) {
+        return new Recipe(e.def(), e.parts());
     }
 
     @Override
@@ -112,9 +103,7 @@ public class MultiblockPreviewCategory implements IRecipeCategory<MultiblockPrev
 
     @Override
     public void draw(Recipe recipe, IRecipeSlotsView slots, GuiGraphics g, double mouseX, double mouseY) {
-        MultiblockPreview p = MultiblockPreview.of(recipe.def);
-        PreviewInput.drawn(p, g);
-        PreviewPanel.draw(p, g, (int) mouseX, (int) mouseY);
+        com.omnicrox.gtaa.client.preview.PreviewRecipes.draw(recipe.def, g, (int) mouseX, (int) mouseY);
     }
 
     @Override

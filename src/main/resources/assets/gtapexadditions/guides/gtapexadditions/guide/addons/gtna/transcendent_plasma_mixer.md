@@ -44,7 +44,7 @@ item_ids:
 
 | Block | Count |
 |---|---|
-| <ItemLink id="gtna:dimensionally_transcendent_casing" /> | 48 |
+| <ItemLink id="gtapexadditions:dimensionally_transcendent_casing" /> | 48 |
 | <ItemLink id="gtna:dimension_injection_casing" /> | 33 |
 | <ItemLink id="gtna:plasma_forge_bridge_casing" /> | 16 |
 

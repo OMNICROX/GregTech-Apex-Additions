@@ -61,7 +61,7 @@ From the controller's tooltip:
 | **Naquadah Alloy Fusion Casing** | 208 |
 | **Advanced Iridium Plated Machine Casing** | 193 |
 | <ItemLink id="gtceu:neutronium_frame" /> | 116 |
-| <ItemLink id="gtna:molecular_casing" /> | 92 |
+| <ItemLink id="gtapexadditions:molecular_casing" /> | 92 |
 | **Volcanus Casing** | 72 |
 | **Reinforced Fusion Glass** | 40 |
 | <ItemLink id="gtceu:cupronickel_coil_block" /> | 32 |

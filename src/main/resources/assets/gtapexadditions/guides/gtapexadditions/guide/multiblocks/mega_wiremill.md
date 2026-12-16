@@ -66,7 +66,7 @@ From the controller's tooltip:
 | <ItemLink id="gtceu:assembly_line_unit" /> | 116 |
 | **Assembler Machine Casing** | 102 |
 | **Motor Machine Casing** | 80 |
-| <ItemLink id="gtna:molecular_casing" /> | 74 |
+| <ItemLink id="gtapexadditions:molecular_casing" /> | 74 |
 | **Neutron Gearbox Casing** | 39 |
 
 Hatches in the preview (examples: any tier that fits the spot works; the hatch button in the 3D view shows where they can go): <ItemLink id="gtceu:ulv_output_hatch" /> x1, <ItemLink id="gtceu:ulv_input_bus" /> x1, <ItemLink id="gtceu:ulv_input_hatch" /> x1, <ItemLink id="gtceu:iv_parallel_hatch" /> x1, <ItemLink id="gtmthings:ulv_huge_item_export_bus" /> x1, <ItemLink id="gtceu:cleaning_maintenance_hatch" /> x1, <ItemLink id="gtceu:ulv_energy_input_hatch" /> x1

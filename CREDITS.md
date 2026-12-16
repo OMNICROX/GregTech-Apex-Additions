@@ -79,6 +79,33 @@ additional terms in LICENSE-ADDITIONAL-TERMS.md".
 - `item/nuclear_star.png` - GT5-Unofficial `gt.metaitem.03/230.png` (Nuclear Star).
 - `item/max_universal_circuit.png` - redrawn from Extended Features' OpV universal circuit, red "MA" lettering.
 
+## Casings shared with GT: Nexus (2026-12-12)
+
+GTAA has its own Molecular, Red Steel, Radiant Naquadah Alloy, Dimensionally Transcendent and Infinite Spacetime Energy
+Boundary Casings and its own 27 Field Generators (Spacetime Compression, Stabilisation, Time Acceleration, tiers 0-8),
+so its multiblocks work without GT: Nexus (structures also accept the Nexus blocks). The textures are
+GT: New Horizons' originals from GT5-Unofficial (https://github.com/GTNewHorizons/GT5-Unofficial, LGPL-3.0), unchanged:
+
+| GTAA texture | GT5-Unofficial file |
+|---|---|
+| `casing/molecular_casing` | `gregtech/textures/blocks/iconsets/EM_CASING.png` (TecTech Molecular Casing) |
+| `casing/red_steel_casing` | `miscutils/textures/blocks/TileEntities/MACHINE_CASING_STABLE_RED_STEEL.png` (GT++ Thermal Processing Casing) |
+| `casing/radiant_naquadah_alloy_casing` | `gregtech/textures/blocks/iconsets/MACHINE_CASING_RADIANT_NAQUADAH_ALLOY.png` |
+| `casing/dimensionally_transcendent_casing` | `gregtech/textures/blocks/iconsets/MACHINE_DIM_TRANS_CASING.png` |
+| `casing/infinite_spacetime_energy_boundary_casing` | `gregtech/textures/blocks/iconsets/EM_POWER_INFINITE.png` (TecTech) |
+| `casing/spacetime_compression_field_generator_tier_0..8` | `gregtech/textures/blocks/iconsets/EM_DIM_0..8.png` (+ `.mcmeta`, TecTech Spacetime Compression Field Generators) |
+| `casing/stabilisation_field_generator_tier_0..8` | `gregtech/textures/blocks/iconsets/STABILITY_CASING_0..8.png` (+ `.mcmeta`, TecTech Stabilisation Field Generators) |
+| `casing/time_acceleration_field_generator_tier_0..8` | `gregtech/textures/blocks/iconsets/EM_FIELD_0..8.png` (+ `.mcmeta`, TecTech Time Acceleration Field Generators) |
+
+## Fluid textures from GT: New Horizons (2026-12-12)
+
+These GTAA fluids use GT: New Horizons' own fluid textures from GT5-Unofficial
+(https://github.com/GTNewHorizons/GT5-Unofficial, LGPL-3.0), unchanged, with their animation files
+(`gregtech/textures/blocks/fluids/`): Antimatter (`fluid.antimatter`), Protomatter (`fluid.protomatter`), Molten
+SpaceTime (`fluid.molten.spacetime`), Spatially Enlarged Fluid (`fluid.spatialfluid`), Tachyon Rich Temporal Fluid
+(`fluid.temporalfluid`), Boundless and Inactive Cosmic Solder (`fluid.boundlesscosmicsolder`,
+`fluid.inactivecosmicsolder`) and Prismatic Acid (`fluid.fluid.prismaticacid`).
+
 ## Textures from GregTech CEu Modern (LGPL-3.0)
 
 - `item/cosmic_*.png`, `item/transcendent_*.png` (circuit board, processor, assembly, computer, mainframe) - the shapes

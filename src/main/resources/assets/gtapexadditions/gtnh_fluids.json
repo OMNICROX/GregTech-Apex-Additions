@@ -1,0 +1,5006 @@
+{
+ "1_1_dimethylhydrazine": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "1_3_dimethylbenzene": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "1_4_butanediol": {
+  "source": "gtaa:syrup",
+  "tint": false
+ },
+ "1_4_dimethylbenzene": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "2_ethyl_1_hexanol": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "2_nitrochlorobenzene": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "3_3_diaminobenzidine": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "3_3_dichlorobenzidine": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "abs": {
+  "source": "gtaa:polymer",
+  "tint": false
+ },
+ "abyssal_alloy": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "acetaldehyde": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "acetylene": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "acid_naquadah_emulsion": {
+  "source": "gtaa:creamy",
+  "tint": false
+ },
+ "acidic_iridium_solution": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "activated_waste_water": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "activatednetherite": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "adamantium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "adamantium_alloy": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "ademic_steel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "adluorite": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "advanced_glue": {
+  "source": "gtaa:syrup",
+  "tint": false
+ },
+ "advanced_nitinol": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "agitating_slurry": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "alduorite": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "almandine_froth": {
+  "source": "gtaa:foam",
+  "tint": false
+ },
+ "aluminium_brass": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "alumite": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "ammonium_bifluoride": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "ammonium_bisulfate": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "ammonium_nitrate_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "ammonium_persulfate": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "ammonium_tetrafluoroberyllate": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "amordrine": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "aniline": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "anthracene": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "antimatter": {
+  "source": "gregtech:fluid.antimatter",
+  "tint": false
+ },
+ "antimony_pentachloride": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "antimony_pentachloride_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "antimony_pentafluoride": {
+  "source": "gtaa:syrup",
+  "tint": false
+ },
+ "antimony_pentafluoride_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "antimony_trichloride_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "arcanite": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "arceus_alloy_2b": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "ardite": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "ardite_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "aredrite": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "artherium_sn": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "astral_silver": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "astral_titanium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "astral_titanium_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "atomic_separation_catalyst": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "avaritia_integration:blaze_cube": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "avaritia_integration:blaze_cube_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "avaritia_integration:crystal_matrix": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "avaritia_integration:crystal_matrix_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "avaritia_integration:infinity": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "avaritia_integration:infinity_plasma": {
+  "source": "gregtech:fluid.plasma.infinity",
+  "tint": false
+ },
+ "avaritia_integration:molten_infinity": {
+  "source": "gregtech:fluid.molten.infinity",
+  "tint": false
+ },
+ "avaritia_integration:neutron": {
+  "source": "gtaa:cosmic",
+  "tint": false
+ },
+ "awakened_draconium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "awakened_draconium_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "axonis_alloy": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "axonium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "axonium_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "babbit_alloy": {
+  "source": "gtaa:metal",
+  "tint": false
+ },
+ "bar_ti_ma_eu_sne_k": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "barnarda_c_sappy": {
+  "source": "gtaa:syrup",
+  "tint": false
+ },
+ "bastnasite_rarer_earth_oxide_suspension": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "bedrockium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "bedrockium_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "benzaldehyde": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "benzenediazonium_tetrafluoroborate": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "benzyl_chloride": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "benzylamine": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "beryllium_fluoride": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "beryllium_hydroxide": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "biocatalyzed_propulsion_fluid": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "biogas": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "black_dwarf_matter": {
+  "source": "gtaa:cosmic",
+  "tint": false
+ },
+ "black_metal": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "black_titanium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "blood_infused_iron": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "blood_steel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "blutonium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "boric_acid": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "boron_fluoride": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "boron_trichloride": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "botmium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "boundless_cosmic_solder": {
+  "source": "gregtech:fluid.boundlesscosmicsolder",
+  "tint": true
+ },
+ "breel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "bright_lumipod_extract": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "brine": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "burnt_reactor_fuel_i": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "burnt_reactor_fuel_ii": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "butanol": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "cadaverine": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "calcium_acetate_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "calcium_fluoride": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "callisto_ice": {
+  "source": "gtaa:cryo",
+  "tint": false
+ },
+ "carbon_disulfide": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "celestial_tungsten": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "celestial_tungsten_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "cerium_chloride_concentrate": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "cerium_extracting_nano_resin": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "ceruclase": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "chalcopyrite_froth": {
+  "source": "gtaa:foam",
+  "tint": false
+ },
+ "charged_certus_quartz": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "chloramine": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "chlorinated_rare_earth_concentrate": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "chlorinated_rare_earth_diluted_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "chlorinated_rare_earth_enriched_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "chloroacetic_acid": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "chloroacetic_mixture": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "chlorosulfonic_acid": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "chromium_dioxide": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "chrono_dimensionally_annihilative_entropic_fluid": {
+  "source": "gtaa:cosmic",
+  "tint": false
+ },
+ "chronomatic_glass": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "chrysotile": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "churitsu": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "cinobite_a243": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "clay_compound": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "cn3h7o3_rocket_fuel": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "coal_fuel": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "collision_residue": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "complexity_catalyst": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "compressed_steam": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "computation_base": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "concentrated_uu_matter": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "conditioned_bastnasite_mud": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "conductive_iron": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "copper_ii_sulfate": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "copper_ii_sulfate_pentahydrate": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "cosmic_neutronium": {
+  "source": "gtaa:cosmic",
+  "tint": false
+ },
+ "cosmic_neutronium_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "cracked_radox": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "creon": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "creon_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "cryolite": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "cryotheum": {
+  "source": "gtaa:cryo",
+  "tint": false
+ },
+ "crystalline_alloy": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "crystalline_pink_slime": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "cyanoacetic_acid": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "cyanoacrylate_polymer": {
+  "source": "gtaa:polymer",
+  "tint": false
+ },
+ "cyclohexanone": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "cyclopentadiene": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "dalisenite": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "dark_iron": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "dark_steel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "dark_thaumium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "de_gunmu": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "deep_iron": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "dense_hydrazine_fuel_mixture": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "dense_steam": {
+  "source": "gtaa:steam",
+  "tint": false
+ },
+ "dense_supercritical_steam": {
+  "source": "gtaa:steam",
+  "tint": false
+ },
+ "dense_superheated_steam": {
+  "source": "gtaa:steam",
+  "tint": false
+ },
+ "depleted_fuela": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "desh": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "desh_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "desichalkos": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "destabilization_slurry": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "diaminodiphenylmethane_mixture": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "diaminotoluene": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "dichloroacetic_acid": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "dichlorosilane": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "diethylamine": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "diluted_acetone": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "diluted_bastnasite_mud": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "diluted_monazite_rare_earth_mud": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "diluted_monazite_sulfate": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "diluted_samarium_rare_earth_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "diluted_xenoxene": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "dimensionally_shifted_superfluid": {
+  "source": "gregtech:fluid.fluid.dimensionallyshiftedsuperfluid",
+  "tint": false
+ },
+ "dimensionally_transcendent_crude_catalyst": {
+  "source": "gtaa:cosmic",
+  "tint": false
+ },
+ "dimensionally_transcendent_exotic_catalyst": {
+  "source": "gtaa:cosmic",
+  "tint": false
+ },
+ "dimensionally_transcendent_prosaic_catalyst": {
+  "source": "gtaa:cosmic",
+  "tint": false
+ },
+ "dimensionally_transcendent_residue": {
+  "source": "gtaa:cosmic",
+  "tint": false
+ },
+ "dimensionally_transcendent_resplendent_catalyst": {
+  "source": "gtaa:cosmic",
+  "tint": false
+ },
+ "dimensionally_transcendent_stellar_catalyst": {
+  "source": "gtaa:cosmic",
+  "tint": false
+ },
+ "dimethyl_terephthalate": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "dinitrotoluene": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "diphenylmethane_diisocyanate_mixture": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "draconium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "dragon_metal": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "dreamwood": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "duralumin": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "dysprosium_chloride_concentrate": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "dysprosium_extracting_nano_resin": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "eglin_steel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "electrical_steel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "electrum_flux": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "elven_elementium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "end_steel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "enderium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "enderium_base": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "energetic_alloy": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "energetic_silver": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "energy_crystal": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "enhanced_galgadorian": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "enriched_holmium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "enriched_naquadah_alloy": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "enriched_naquadah_goo": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "enriched_naquadah_rich_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "entangled_bedrockium": {
+  "source": "gregtech:fluid.molten.bedrockium",
+  "tint": true
+ },
+ "entangled_celestialtungsten": {
+  "source": "miscutils:fluid.molten.celestialtungsten",
+  "tint": true
+ },
+ "entangled_chromaticglass": {
+  "source": "miscutils:fluid.molten.chromaticglass",
+  "tint": false
+ },
+ "entangled_concentrated_uumatter": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "entangled_cosmicneutronium": {
+  "source": "gregtech:fluid.molten.cosmicneutronium",
+  "tint": true
+ },
+ "entangled_cosmicsolder": {
+  "source": "gregtech:fluid.boundlesscosmicsolder",
+  "tint": true
+ },
+ "entangled_dimshiftedsuperfluid": {
+  "source": "gregtech:fluid.fluid.dimensionallyshiftedsuperfluid",
+  "tint": false
+ },
+ "entangled_eternity": {
+  "source": "gregtech:fluid.molten.eternity",
+  "tint": false
+ },
+ "entangled_hypogen": {
+  "source": "miscutils:fluid.molten.hypogen",
+  "tint": false
+ },
+ "entangled_infinity": {
+  "source": "gregtech:fluid.molten.infinity",
+  "tint": false
+ },
+ "entangled_magmatter": {
+  "source": "gregtech:fluid.molten.magmatter",
+  "tint": true
+ },
+ "entangled_mhdcsm": {
+  "source": "gregtech:fluid.molten.magnetohydrodynamicallyconstrainedstarmatter",
+  "tint": false
+ },
+ "entangled_neutronium": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "entangled_phononmedium": {
+  "source": "gregtech:fluid.phononmedium",
+  "tint": false
+ },
+ "entangled_quarkgluonplasma": {
+  "source": "gregtech:fluid.quarkgluonplasma",
+  "tint": false
+ },
+ "entangled_space": {
+  "source": "gregtech:fluid.spatialfluid",
+  "tint": false
+ },
+ "entangled_spacetime": {
+  "source": "gregtech:fluid.molten.spacetime",
+  "tint": false
+ },
+ "entangled_time": {
+  "source": "gregtech:fluid.temporalfluid",
+  "tint": false
+ },
+ "entangled_transcendentmetal": {
+  "source": "gregtech:fluid.molten.transcendentmetal",
+  "tint": true
+ },
+ "entangled_universium": {
+  "source": "gregtech:fluid.molten.universium",
+  "tint": true
+ },
+ "entropic_catalyst": {
+  "source": "gtaa:cosmic",
+  "tint": false
+ },
+ "er_lu_oxides_solution": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "erbium_chloride_concentrate": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "erbium_extracting_nano_resin": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "eternity": {
+  "source": "gregtech:fluid.molten.eternity",
+  "tint": false
+ },
+ "ethanol_gasoline": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "ethanolamine": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "ether": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "ethyl_cyanoacetate": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "ethyl_cyanoacrylate_super_glue": {
+  "source": "gtaa:syrup",
+  "tint": false
+ },
+ "ethylanthrahydroquinone": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "ethylanthraquinone": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "ethylene_glycol": {
+  "source": "gtaa:syrup",
+  "tint": false
+ },
+ "ethylene_oxide": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "ethylenediamine": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "europium_chloride_concentrate": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "europium_extracting_nano_resin": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "excited_dtcc": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "excited_dtec": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "excited_dtpc": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "excited_dtrc": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "excited_dtsc": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "excited_naquadah_fuel": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "exohalkonite": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "fermentation_base": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "ferric_ree_chloride": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "ferrocene_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "ferrocene_waste": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "fiery_steel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "filled_cerium_extracting_nano_resin": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "filled_dysprosium_extracting_nano_resin": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "filled_erbium_extracting_nano_resin": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "filled_europium_extracting_nano_resin": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "filled_gadolinium_extracting_nano_resin": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "filled_holmium_extracting_nano_resin": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "filled_lanthanum_extracting_nano_resin": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "filled_lutetium_extracting_nano_resin": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "filled_neodymium_extracting_nano_resin": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "filled_praseodymium_extracting_nano_resin": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "filled_samarium_extracting_nano_resin": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "filled_terbium_extracting_nano_resin": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "filled_thulium_extracting_nano_resin": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "filled_ytterbium_extracting_nano_resin": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "filtered_bastnasite_mud": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "flocculation_waste": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "fluid_mana": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "fluorinated_uranium_hexafluoride_f_uf6": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "fluorine_cracked_naquadah": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "fluorine_rich_waste_liquid": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "fluorine_sparged_t_salt": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "fluorine_sparged_tb_salt": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "fluorite_f": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "fluoro_benzene": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "fluoroboric_acid": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "fluoroform": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "fluoroform_oxygen_mix": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "fluorophlogopite": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "fluorotoluene": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "force": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "force_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "francium_slurry": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "fresh_water": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "frying_oil_hot": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "fuela": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "gadolinium_chloride_concentrate": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "gadolinium_extracting_nano_resin": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "gaia_spirit": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "galaxy": {
+  "source": "gtaa:cosmic",
+  "tint": false
+ },
+ "galgadorian": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gamma_butyrolactone": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gem_sluice": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "genetic_mutagen": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "germaniumtungstennitride": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "glow_thorium": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "glyoxal": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "grade_1_purified_water": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "grade_2_purified_water": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "grade_3_purified_water": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "grade_4_purified_water": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "grade_5_purified_water": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "grade_6_purified_water": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "grade_7_purified_water": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "grade_8_purified_water": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gravel_sluice": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "green_sapphire_juice": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "grossular_froth": {
+  "source": "gtaa:foam",
+  "tint": false
+ },
+ "growth_medium_raw": {
+  "source": "gtaa:bio",
+  "tint": false
+ },
+ "growth_medium_sterilized": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "gtceu:acetic_acid": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "gtceu:acetic_anhydride": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:acetone": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:acidic_enriched_naquadah_solution": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "gtceu:acidic_naquadria_solution": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "gtceu:acidic_osmium_solution": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "gtceu:air": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:allyl_chloride": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:aluminium": {
+  "source": "gtaa:metal",
+  "tint": false
+ },
+ "gtceu:americium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:americium_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "gtceu:aminophenol": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:ammonia": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:ammonium_formate": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:annealed_copper": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:antimony": {
+  "source": "gtaa:metal",
+  "tint": false
+ },
+ "gtceu:aqua_regia": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "gtceu:argon": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:argon_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "gtceu:arsenic": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:bacteria": {
+  "source": "gtaa:bio",
+  "tint": false
+ },
+ "gtceu:bacterial_sludge": {
+  "source": "gtaa:bio",
+  "tint": false
+ },
+ "gtceu:barium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:battery_alloy": {
+  "source": "gtaa:metal",
+  "tint": false
+ },
+ "gtceu:bauxite_sludge": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "gtceu:bauxite_slurry": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "gtceu:benzene": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:beryllium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:bio_diesel": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "gtceu:biomass": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "gtceu:bismuth": {
+  "source": "gtaa:metal",
+  "tint": false
+ },
+ "gtceu:bismuth_bronze": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:bismuth_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "gtceu:bisphenol_a": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:black_bronze": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:black_dye": {
+  "source": "gtaa:creamy",
+  "tint": false
+ },
+ "gtceu:black_steel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:blaze": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:blue_alloy": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:blue_dye": {
+  "source": "gtaa:creamy",
+  "tint": false
+ },
+ "gtceu:blue_steel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:boron_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "gtceu:borosilicate_glass": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "gtceu:brass": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:bromine": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:bromine_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "gtceu:bronze": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:brown_dye": {
+  "source": "gtaa:creamy",
+  "tint": false
+ },
+ "gtceu:butadiene": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:butane": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:butene": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:butyraldehyde": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:caesium": {
+  "source": "gtaa:metal",
+  "tint": false
+ },
+ "gtceu:calcium_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "gtceu:californium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:carbon": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:carbon_dioxide": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:carbon_monoxide": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:cerium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:cetane_boosted_diesel": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "gtceu:charcoal_byproducts": {
+  "source": "gtaa:oil",
+  "tint": false
+ },
+ "gtceu:chlorine": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:chlorobenzene": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:chloroform": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:chloromethane": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:chromium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:coal_gas": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:coal_tar": {
+  "source": "gtaa:tar",
+  "tint": false
+ },
+ "gtceu:cobalt": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:cobalt_brass": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:concrete": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "gtceu:construction_foam": {
+  "source": "gtaa:creamy",
+  "tint": false
+ },
+ "gtceu:copper": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:copper_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "gtceu:cracked_bauxite_slurry": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "gtceu:creosote": {
+  "source": "gtaa:oil",
+  "tint": false
+ },
+ "gtceu:cumene": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:cupronickel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:curium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:cyan_dye": {
+  "source": "gtaa:creamy",
+  "tint": false
+ },
+ "gtceu:cyclohexane": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:damascus_steel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:darmstadtium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:decalcified_bauxite_sludge": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "gtceu:depleted_uranium_hexafluoride": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:deuterium": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:diaminobenzidine": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:dichlorobenzene": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:dichlorobenzidine": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:dichloroethane": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:diesel": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "gtceu:diethylenetriamine": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:diethylenetriamine_pentaacetonitrile": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:diluted_hydrochloric_acid": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "gtceu:diluted_sulfuric_acid": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "gtceu:dimethylamine": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:dimethylbenzene": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:dimethyldichlorosilane": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:dimethylhydrazine": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:dinitrogen_tetroxide": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:diphenyl_isophthalate": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:dissolved_calcium_acetate": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:distilled_water": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:drilling_fluid": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "gtceu:duranium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:electrum": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:ender_air": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:enriched_bacterial_sludge": {
+  "source": "gtaa:bio",
+  "tint": false
+ },
+ "gtceu:enriched_naquadah": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:enriched_naquadah_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:enriched_naquadah_trinium_europium_duranide": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:enriched_naquadah_waste": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "gtceu:enriched_uranium_hexafluoride": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:epichlorohydrin": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:epoxy": {
+  "source": "gtaa:syrup",
+  "tint": false
+ },
+ "gtceu:ethane": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:ethanol": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:ethenone": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:ethyl_tertbutyl_ether": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:ethylbenzene": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:ethylene": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:europium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:fermented_biomass": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "gtceu:fermium_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "gtceu:fish_oil": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "gtceu:flerovium": {
+  "source": "gtaa:metal",
+  "tint": false
+ },
+ "gtceu:fluorine": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:fluoroantimonic_acid": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "gtceu:formaldehyde": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:formamide": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:formic_acid": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "gtceu:gallium": {
+  "source": "gtaa:metal",
+  "tint": false
+ },
+ "gtceu:gallium_arsenide": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:gasoline": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "gtceu:gelatin_mixture": {
+  "source": "gtaa:syrup",
+  "tint": false
+ },
+ "gtceu:glass": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "gtceu:glowstone": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "gtceu:glue": {
+  "source": "gtaa:syrup",
+  "tint": false
+ },
+ "gtceu:glycerol": {
+  "source": "gtaa:syrup",
+  "tint": false
+ },
+ "gtceu:glyceryl_trinitrate": {
+  "source": "gtaa:syrup",
+  "tint": false
+ },
+ "gtceu:glycolonitrile": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:gold": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:gray_dye": {
+  "source": "gtaa:creamy",
+  "tint": false
+ },
+ "gtceu:green_dye": {
+  "source": "gtaa:creamy",
+  "tint": false
+ },
+ "gtceu:green_sapphire_slurry": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "gtceu:hastelloy_c_276": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:hastelloy_x": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:heavy_fuel": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "gtceu:helium": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:helium_3": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:helium_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "gtceu:high_octane_gasoline": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "gtceu:hsla_steel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:hsse": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:hssg": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:hsss": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:hydro_cracked_butadiene": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:hydro_cracked_butane": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:hydro_cracked_butene": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:hydro_cracked_ethane": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:hydro_cracked_ethylene": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:hydro_cracked_propane": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:hydro_cracked_propene": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:hydrochloric_acid": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "gtceu:hydrofluoric_acid": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "gtceu:hydrogen": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:hydrogen_cyanide": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:hydrogen_peroxide": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:hydrogen_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "gtceu:hydrogen_sulfide": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:hypochlorous_acid": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "gtceu:ice": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "gtceu:impure_enriched_naquadah_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:impure_naquadria_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:incoloy_ma_956": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:indium": {
+  "source": "gtaa:metal",
+  "tint": false
+ },
+ "gtceu:indium_concentrate": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "gtceu:indium_gallium_phosphide": {
+  "source": "gtaa:metal",
+  "tint": false
+ },
+ "gtceu:indium_tin_barium_titanium_cuprate": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:invar": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:iridium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:iron": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:iron_ii_chloride": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:iron_iii_chloride": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:iron_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "gtceu:isoprene": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:kanthal": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:krypton": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:lanthanum": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:lava": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:lead": {
+  "source": "gtaa:metal",
+  "tint": false
+ },
+ "gtceu:lead_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "gtceu:lead_zinc_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:light_blue_dye": {
+  "source": "gtaa:creamy",
+  "tint": false
+ },
+ "gtceu:light_fuel": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "gtceu:light_gray_dye": {
+  "source": "gtaa:creamy",
+  "tint": false
+ },
+ "gtceu:lightly_hydro_cracked_gas": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:lightly_hydro_cracked_heavy_fuel": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "gtceu:lightly_hydro_cracked_light_fuel": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "gtceu:lightly_hydro_cracked_naphtha": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:lightly_steam_cracked_gas": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:lightly_steam_cracked_heavy_fuel": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "gtceu:lightly_steam_cracked_light_fuel": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "gtceu:lightly_steam_cracked_naphtha": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:lime_dye": {
+  "source": "gtaa:creamy",
+  "tint": false
+ },
+ "gtceu:liquid_air": {
+  "source": "gtaa:cryo",
+  "tint": false
+ },
+ "gtceu:liquid_ender_air": {
+  "source": "gtaa:cryo",
+  "tint": false
+ },
+ "gtceu:liquid_helium": {
+  "source": "gtaa:cryo",
+  "tint": false
+ },
+ "gtceu:liquid_hydrogen": {
+  "source": "gtaa:cryo",
+  "tint": false
+ },
+ "gtceu:liquid_nether_air": {
+  "source": "gtaa:cryo",
+  "tint": false
+ },
+ "gtceu:liquid_nitrogen": {
+  "source": "gtaa:cryo",
+  "tint": false
+ },
+ "gtceu:liquid_oxygen": {
+  "source": "gtaa:cryo",
+  "tint": false
+ },
+ "gtceu:lithium": {
+  "source": "gtaa:metal",
+  "tint": false
+ },
+ "gtceu:lithium_chloride": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:lpg": {
+  "source": "gtaa:cryo",
+  "tint": false
+ },
+ "gtceu:lubricant": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "gtceu:lutetium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:magenta_dye": {
+  "source": "gtaa:creamy",
+  "tint": false
+ },
+ "gtceu:magnalium": {
+  "source": "gtaa:metal",
+  "tint": false
+ },
+ "gtceu:magnesium": {
+  "source": "gtaa:metal",
+  "tint": false
+ },
+ "gtceu:magnesium_diboride": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:manganese": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:manganese_phosphide": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:maraging_steel_300": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:mc_guffium_239": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:mercury": {
+  "source": "gtaa:metal",
+  "tint": false
+ },
+ "gtceu:mercury_barium_calcium_cuprate": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:methane": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:methanol": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:methyl_acetate": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:milk": {
+  "source": "gtaa:creamy",
+  "tint": false
+ },
+ "gtceu:molten_bismuth_bronze": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_black_bronze": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_black_steel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_blue_steel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_enriched_naquadah_trinium_europium_duranide": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_gallium_arsenide": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_hastelloy_c_276": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_hastelloy_x": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_hsla_steel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_hsse": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_hssg": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_hsss": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_incoloy_ma_956": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_indium_tin_barium_titanium_cuprate": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_kanthal": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_magnesium_diboride": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_manganese_phosphide": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_maraging_steel_300": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_mercury_barium_calcium_cuprate": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_molybdenum_disilicide": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_naquadah_alloy": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_nichrome": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_niobium_nitride": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_niobium_titanium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_osmiridium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_red_steel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_rhodium_plated_palladium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_rose_gold": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_rtm_alloy": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_ruridit": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_ruthenium_trinium_americium_neutronate": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_samarium_iron_arsenic_oxide": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_stainless_steel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_stellite_100": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_sterling_silver": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_tantalum_carbide": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_titanium_carbide": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_titanium_tungsten_carbide": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_tungsten_carbide": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_tungsten_steel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_ultimet": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_uranium_rhodium_dinaquadide": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_uranium_triplatinum": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_vanadium_gallium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_vanadium_steel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_watertight_steel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_yttrium_barium_cuprate": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molten_zeron_100": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molybdenum": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:molybdenum_disilicide": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:monochloramine": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:mutagen": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "gtceu:naphtha": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "gtceu:naphthalene": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:naquadah": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:naquadah_alloy": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:naquadria": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:naquadria_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:naquadria_waste": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "gtceu:natural_gas": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:neodymium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:neon": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:neptunium_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "gtceu:nether_air": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:neutronium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:nichrome": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:nickel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:nickel_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "gtceu:nickel_zinc_ferrite": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:niobium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:niobium_nitride": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:niobium_titanium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:nitration_mixture": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "gtceu:nitric_acid": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "gtceu:nitric_oxide": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:nitrobenzene": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:nitrochlorobenzene": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:nitrogen": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:nitrogen_dioxide": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:nitrogen_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "gtceu:nitrosyl_chloride": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:nitrous_oxide": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:octane": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "gtceu:oganesson": {
+  "source": "gtaa:metal",
+  "tint": false
+ },
+ "gtceu:oil": {
+  "source": "gtaa:oil",
+  "tint": false
+ },
+ "gtceu:oil_heavy": {
+  "source": "gtaa:oil",
+  "tint": false
+ },
+ "gtceu:oil_light": {
+  "source": "gtaa:oil",
+  "tint": false
+ },
+ "gtceu:oil_medium": {
+  "source": "gtaa:oil",
+  "tint": false
+ },
+ "gtceu:orange_dye": {
+  "source": "gtaa:creamy",
+  "tint": false
+ },
+ "gtceu:osmiridium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:osmium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:oxygen": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:oxygen_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "gtceu:palladium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:pcb_coolant": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:phenol": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:phosphoric_acid": {
+  "source": "gtaa:syrup",
+  "tint": false
+ },
+ "gtceu:phthalic_acid": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "gtceu:pink_dye": {
+  "source": "gtaa:creamy",
+  "tint": false
+ },
+ "gtceu:platinum": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:plutonium": {
+  "source": "gtaa:metal",
+  "tint": false
+ },
+ "gtceu:plutonium_241": {
+  "source": "gtaa:metal",
+  "tint": false
+ },
+ "gtceu:plutonium_241_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "gtceu:polybenzimidazole": {
+  "source": "gtaa:polymer",
+  "tint": false
+ },
+ "gtceu:polycaprolactam": {
+  "source": "gtaa:polymer",
+  "tint": false
+ },
+ "gtceu:polychlorinated_biphenyl": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:polyethylene": {
+  "source": "gtaa:polymer",
+  "tint": false
+ },
+ "gtceu:polyphenylene_sulfide": {
+  "source": "gtaa:polymer",
+  "tint": false
+ },
+ "gtceu:polytetrafluoroethylene": {
+  "source": "gtaa:polymer",
+  "tint": false
+ },
+ "gtceu:polyvinyl_acetate": {
+  "source": "gtaa:creamy",
+  "tint": false
+ },
+ "gtceu:polyvinyl_butyral": {
+  "source": "gtaa:polymer",
+  "tint": false
+ },
+ "gtceu:polyvinyl_chloride": {
+  "source": "gtaa:polymer",
+  "tint": false
+ },
+ "gtceu:potassium": {
+  "source": "gtaa:metal",
+  "tint": false
+ },
+ "gtceu:potin": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:praseodymium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:propane": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:propene": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:purple_dye": {
+  "source": "gtaa:creamy",
+  "tint": false
+ },
+ "gtceu:radon": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:radon_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "gtceu:raw_gasoline": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "gtceu:raw_growth_medium": {
+  "source": "gtaa:bio",
+  "tint": false
+ },
+ "gtceu:red_alloy": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:red_dye": {
+  "source": "gtaa:creamy",
+  "tint": false
+ },
+ "gtceu:red_steel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:redstone": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "gtceu:refinery_gas": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:reinforced_epoxy_resin": {
+  "source": "gtaa:syrup",
+  "tint": false
+ },
+ "gtceu:rhodium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:rhodium_plated_palladium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:rhodium_sulfate": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:rocket_fuel": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "gtceu:rose_gold": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:rtm_alloy": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:rubber": {
+  "source": "gtaa:polymer",
+  "tint": false
+ },
+ "gtceu:rubidium": {
+  "source": "gtaa:metal",
+  "tint": false
+ },
+ "gtceu:ruby_slurry": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "gtceu:ruridit": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:ruthenium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:ruthenium_trinium_americium_neutronate": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:salt_water": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:samarium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:samarium_iron_arsenic_oxide": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:sapphire_slurry": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "gtceu:seed_oil": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "gtceu:severely_hydro_cracked_gas": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:severely_hydro_cracked_heavy_fuel": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "gtceu:severely_hydro_cracked_light_fuel": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "gtceu:severely_hydro_cracked_naphtha": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:severely_steam_cracked_gas": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:severely_steam_cracked_heavy_fuel": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "gtceu:severely_steam_cracked_light_fuel": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "gtceu:severely_steam_cracked_naphtha": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:silicon": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:silicone_rubber": {
+  "source": "gtaa:polymer",
+  "tint": false
+ },
+ "gtceu:silver": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:sodium_persulfate": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:sodium_potassium": {
+  "source": "gtaa:metal",
+  "tint": false
+ },
+ "gtceu:soldering_alloy": {
+  "source": "gtaa:metal",
+  "tint": false
+ },
+ "gtceu:stainless_steel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:steam": {
+  "source": "gtaa:steam",
+  "tint": false
+ },
+ "gtceu:steam_cracked_butadiene": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:steam_cracked_butane": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:steam_cracked_butene": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:steam_cracked_ethane": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:steam_cracked_ethylene": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:steam_cracked_propane": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:steam_cracked_propene": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:steel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:stellite_100": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:sterilized_growth_medium": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "gtceu:sterling_silver": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:styrene": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:styrene_butadiene_rubber": {
+  "source": "gtaa:polymer",
+  "tint": false
+ },
+ "gtceu:sulfur_dioxide": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:sulfur_trioxide": {
+  "source": "gtaa:steam",
+  "tint": false
+ },
+ "gtceu:sulfuric_acid": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "gtceu:sulfuric_copper_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:sulfuric_gas": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:sulfuric_heavy_fuel": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "gtceu:sulfuric_light_fuel": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "gtceu:sulfuric_naphtha": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "gtceu:sulfuric_nickel_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:tantalum": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:tantalum_carbide": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:tellurium": {
+  "source": "gtaa:metal",
+  "tint": false
+ },
+ "gtceu:tetrafluoroethylene": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:tetranitromethane": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:thorium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:thorium_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "gtceu:thulium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:tin": {
+  "source": "gtaa:metal",
+  "tint": false
+ },
+ "gtceu:tin_alloy": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:tin_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "gtceu:titanium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:titanium_carbide": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:titanium_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "gtceu:titanium_tetrachloride": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:titanium_tungsten_carbide": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:toluene": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:trinium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:tritanium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:tritium": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:tungsten": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:tungsten_carbide": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:tungsten_steel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:ultimet": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:uranium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:uranium_235": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:uranium_hexafluoride": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:uranium_rhodium_dinaquadide": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:uranium_triplatinum": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:uu_matter": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "gtceu:vanadium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:vanadium_gallium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:vanadium_steel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:vinyl_acetate": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:vinyl_chloride": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:water": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:watertight_steel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:wax": {
+  "source": "gtaa:syrup",
+  "tint": false
+ },
+ "gtceu:white_dye": {
+  "source": "gtaa:creamy",
+  "tint": false
+ },
+ "gtceu:wood_gas": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:wood_tar": {
+  "source": "gtaa:tar",
+  "tint": false
+ },
+ "gtceu:wood_vinegar": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "gtceu:wrought_iron": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:xenon": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "gtceu:xenon_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "gtceu:yellow_dye": {
+  "source": "gtaa:creamy",
+  "tint": false
+ },
+ "gtceu:yttrium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:yttrium_barium_cuprate": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:zeron_100": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "gtceu:zinc": {
+  "source": "gtaa:metal",
+  "tint": false
+ },
+ "gtceu:zinc_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "gunmu": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "h8n4c2o4_rocket_fuel": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "hafnium_tetrachloride_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "hastelloy_n": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "hastelloy_w": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "hcl10": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "hcl100": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "hcl1000": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "hcl10000": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "hcl100000": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "he_li_co_pt_er": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "headed_bauxite_slurry": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "heavily_cracked_heavy_naquadah_fuel": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "heavily_cracked_light_naquadah_fuel": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "heavily_cracked_naquadah_asphalt": {
+  "source": "gtaa:oil",
+  "tint": false
+ },
+ "heavily_cracked_naquadah_gas": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "heavy_naquadah_fuel": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "heavy_radox": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "hee_endium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "helium_sparged_u_salt": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "hellish_metal": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "hexachlorodisilane": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "hexafluorosilicic_acid": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "hexanite": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "hg_1223": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "high_durability_compound_steel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "highly_energetic_dimensional_entropic_fluid": {
+  "source": "gtaa:cosmic",
+  "tint": false
+ },
+ "hikarium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "holmium_chloride_concentrate": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "holmium_extracting_nano_resin": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "holmium_garnet": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "holy_water": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "honey": {
+  "source": "gtaa:syrup",
+  "tint": false
+ },
+ "hot_ruthenium_tetroxide_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "hot_super_coolant": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "hot_water": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "hotexohalkonite": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "hotprotohalkonite": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "hs188_a": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "hydrated_ammonium_nitrate_slurry": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "hydrazine": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "hydrobromic_acid": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "hydrogen_chloride_mix": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "hydroquinone": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "hydroxylamine_hydrochloride": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "hypogen": {
+  "source": "miscutils:fluid.molten.hypogen",
+  "tint": false
+ },
+ "hypogen_plasma": {
+  "source": "miscutils:fluid.plasma.hypogen",
+  "tint": false
+ },
+ "ic2_coolant": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "ic2_hot_coolant": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "ichorium": {
+  "source": "gregtech:fluid.molten.ichorium",
+  "tint": false
+ },
+ "ichorium_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "impure_ferrocene_mixture": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "impure_francium_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "impure_molten_salt_base": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "inactive_cosmic_solder": {
+  "source": "gtaa:cosmic",
+  "tint": false
+ },
+ "incoloy_020": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "incoloy_903": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "incoloy_ds": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "inconel_625": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "inconel_690": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "inconel_792": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "indalloy_140": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "industrial_strength_hydrofluoric_acid": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "infinity": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "infinity_catalyst": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "infinity_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "infused_gold": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "ir_os_sm": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "iron_wood": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "isobutyraldehyde": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "isopropylbenzene": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "jet_fuel_a": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "jet_fuel_no_3": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "kerosene": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "kevlar": {
+  "source": "gtaa:polymer",
+  "tint": false
+ },
+ "knightmetal": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "koboldite": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "la_nd_oxides_solution": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "lafium_compound": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "lanthanum_chloride_concentrate": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "lanthanum_extracting_nano_resin": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "large_baka": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "laurenium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "lcl": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "leagrisium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "ledox": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "lftr_fuel_1": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "lftr_fuel_2": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "lftr_fuel_3": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "lftr_fuel_base": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "lifeessence": {
+  "source": "gtaa:blood",
+  "tint": false
+ },
+ "light_naquadah_fuel": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "light_radox": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "lightly_cracked_heavy_naquadah_fuel": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "lightly_cracked_light_naquadah_fuel": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "lightly_cracked_naquadah_asphalt": {
+  "source": "gtaa:tar",
+  "tint": false
+ },
+ "lightly_cracked_naquadah_gas": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "liquid_crystal_kevlar": {
+  "source": "gtaa:polymer",
+  "tint": false
+ },
+ "liquid_helium": {
+  "source": "gtaa:cryo",
+  "tint": false
+ },
+ "liquid_mana": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "liquid_nitrogen": {
+  "source": "gtaa:cryo",
+  "tint": false
+ },
+ "liquid_oxygen": {
+  "source": "gtaa:cryo",
+  "tint": false
+ },
+ "liquid_resin": {
+  "source": "gtaa:syrup",
+  "tint": false
+ },
+ "liquid_stargate": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "lithium_7": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "lithium_fluoride": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "lithium_hydroxide": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "lithium_tetrafluoroberyllate_lftb": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "livingwood": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "longasssuperconductornameforuvwire": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "low_quality_naquadah_emulsion": {
+  "source": "gtaa:creamy",
+  "tint": false
+ },
+ "low_quality_naquadah_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "lumiium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "lumium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "lutetium_chloride_concentrate": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "lutetium_extracting_nano_resin": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "magic": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "magic_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "magmatter": {
+  "source": "gregtech:fluid.molten.magmatter",
+  "tint": true
+ },
+ "magnetohydrodynamically_constrained_star_matter": {
+  "source": "gregtech:fluid.molten.magnetohydrodynamicallyconstrainedstarmatter",
+  "tint": false
+ },
+ "maleic_anhydride": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "manasteel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "manifested_psionics": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "manyullyn": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "mar_ce_m_200_steel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "mar_m_200_steel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "maraging_steel_250": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "maraging_steel_350": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "mellion": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "melodic_alloy": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "mercassium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "metastable_oganesson": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "meteoric_iron": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "meteoric_iron_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "meteoric_steel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "methylamine": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "mithril": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "mixed_uranium_fuel": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "mixture_pineoil": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "moderately_cracked_heavy_naquadah_fuel": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "moderately_cracked_light_naquadah_fuel": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "moderately_cracked_naquadah_asphalt": {
+  "source": "gtaa:tar",
+  "tint": false
+ },
+ "moderately_cracked_naquadah_gas": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "molten_reinforced_glass": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "moltenexohalkonitebase": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "monazite_froth": {
+  "source": "gtaa:foam",
+  "tint": false
+ },
+ "monomethylhydrazine": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "mtbe_reaction_mixture_butane": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "mtbe_reaction_mixture_butene": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "muddy_bastnasite_rare_earth_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "muddy_monazite_rare_earth_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "muddy_samarium_rare_earth_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "mutated_living_solder": {
+  "source": "gtaa:bio",
+  "tint": false
+ },
+ "mysterious_crystal": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "mytryl": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "n_methyl_pyrrolidone": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "naphthenic_acid": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "naquadah_adamantium_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "naquadah_asphalt": {
+  "source": "gtaa:tar",
+  "tint": false
+ },
+ "naquadah_based_liquid_fuel_mki": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "naquadah_based_liquid_fuel_mki_depleted": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "naquadah_based_liquid_fuel_mkii": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "naquadah_based_liquid_fuel_mkii_depleted": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "naquadah_based_liquid_fuel_mkiii": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "naquadah_based_liquid_fuel_mkiii_depleted": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "naquadah_based_liquid_fuel_mkiv": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "naquadah_based_liquid_fuel_mkiv_depleted": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "naquadah_based_liquid_fuel_mkv": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "naquadah_based_liquid_fuel_mkv_depleted": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "naquadah_based_liquid_fuel_mkvi": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "naquadah_based_liquid_fuel_mkvi_depleted": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "naquadah_emulsion": {
+  "source": "gtaa:creamy",
+  "tint": false
+ },
+ "naquadah_gas": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "naquadah_goo": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "naquadah_rich_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "naquadah_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "naquadria_goo": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "naquadria_rich_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "nefarious_gas": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "nefarious_oil": {
+  "source": "gtaa:oil",
+  "tint": false
+ },
+ "neodymium_chloride_concentrate": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "neodymium_extracting_nano_resin": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "neptunium_hexafluoride": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "nether_semifluid": {
+  "source": "gtaa:oil",
+  "tint": false
+ },
+ "netherrack_froth": {
+  "source": "gtaa:foam",
+  "tint": false
+ },
+ "neutralised_red_mud": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "neutronium_alloy": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "nickel_aluminide": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "nickel_froth": {
+  "source": "gtaa:foam",
+  "tint": false
+ },
+ "nickel_tetracarbonyl": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "niobium_carbide": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "nitinol_60": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "nitric_leached_monazite_mixture": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "nitric_monazite_leached_concentrate": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "nitro_carbon": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "nitro_coal_fuel": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "nitroaniline": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "nitrogen_plasma_silane_mix": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "nitrogenated_bastnasite_rarer_earth_oxides": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "nitrogenated_monazite_rare_earth_concentrate": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "nitromethane": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "nitrous_acid": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "noble_gases": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "obsidian_flux": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "obsidian_sluice": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "octiron": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "oil_extra_heavy": {
+  "source": "gtaa:tar",
+  "tint": false
+ },
+ "oriharukon": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "orikalkic_reagent": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "orikalkum": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "orikalkum_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "orundum": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "osmium_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "osmonium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "oxalic_acid": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "oxydianiline": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "ozone": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "p507": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "pahoehoe_lava": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "palladium_enriched_ammonia": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "pentacadmiummagnesiumhexaoxid": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "pentlandite_froth": {
+  "source": "gtaa:foam",
+  "tint": false
+ },
+ "periodicium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "phased_gold": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "phased_iron": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "phoenixite": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "phonon_crystal_solution": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "phonon_medium": {
+  "source": "gregtech:fluid.phononmedium",
+  "tint": false
+ },
+ "phosgene": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "phosphorous_uranium_hexafluoride_p_uf6": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "phosphorus_chlorine_mixture": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "phosphorus_pentachloride": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "phosphorus_trichloride": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "pig_iron": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "pikyonium_64b": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "pine_oil": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "platinum_concentrate": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "platinum_froth": {
+  "source": "gtaa:foam",
+  "tint": false
+ },
+ "ployamic_acid": {
+  "source": "gtaa:syrup",
+  "tint": false
+ },
+ "plutonium_238": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "plutonium_based_liquid_fuel": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "plutonium_based_liquid_fuel_depleted": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "plutonium_based_liquid_fuel_excited": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "poisonous_slurry": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "polyaluminium_chloride": {
+  "source": "gtaa:polymer",
+  "tint": false
+ },
+ "polyetheretherketone": {
+  "source": "gtaa:polymer",
+  "tint": false
+ },
+ "polyimide": {
+  "source": "gtaa:polymer",
+  "tint": false
+ },
+ "polystyrene": {
+  "source": "gtaa:polymer",
+  "tint": false
+ },
+ "polyurethane_resin": {
+  "source": "gtaa:syrup",
+  "tint": false
+ },
+ "poor_nether_waste": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "post_process_be_waste": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "potassium_chlorate": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "potassium_disulfate": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "potassium_permanganate_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "praseodymium_chloride_concentrate": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "praseodymium_extracting_nano_resin": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "precious_metal_alloy": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "primordial_matter": {
+  "source": "gregtech:fluid.primordialmatter",
+  "tint": false
+ },
+ "prismarine_contaminated_hydrogen_peroxide": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "prismarine_contaminated_nitrobenzene_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "prismarine_rich_nitrobenzene_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "prismarine_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "prismatic_acid": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "prismatic_gas": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "prismatic_naquadah": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "prismatic_naquadah_composite_slurry": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "promethium_chloride_concentrate": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "promoter_uev": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "promoter_zpm": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "propionic_acid": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "protohalkonite": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "protohalkonitebase": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "protomatter": {
+  "source": "gregtech:fluid.protomatter",
+  "tint": false
+ },
+ "pulsating_iron": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "pure_mana": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "purified_mana": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "putrescine": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "pyrope_froth": {
+  "source": "gtaa:foam",
+  "tint": false
+ },
+ "pyrotheum": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "quantium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "quantum": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "quantum_infusion": {
+  "source": "gtaa:cosmic",
+  "tint": false
+ },
+ "quark_gluon_plasma": {
+  "source": "gregtech:fluid.quarkgluonplasma",
+  "tint": false
+ },
+ "radon_cracked_enriched_naquadah": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "radox_gas": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "radox_polymer": {
+  "source": "gtaa:polymer",
+  "tint": false
+ },
+ "rare_earth_chlorides": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "rare_earth_hydroxides": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "raw_bio_catalyst_medium": {
+  "source": "gtaa:bio",
+  "tint": false
+ },
+ "raw_radox": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "raw_star_matter": {
+  "source": "gregtech:fluid.rawstarmatter",
+  "tint": false
+ },
+ "red_mud": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "redstone_alloy": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "redstone_froth": {
+  "source": "gtaa:foam",
+  "tint": false
+ },
+ "reinforced": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "resorcinol": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "rhodium_filter_cake_solution": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "rhodium_salt_solution": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "rhodium_sulfate_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "rhugnor": {
+  "source": "miscutils:fluid.molten.rhugnor",
+  "tint": false
+ },
+ "rhugnor_plasma": {
+  "source": "miscutils:fluid.plasma.rhugnor",
+  "tint": false
+ },
+ "rich_nether_waste": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "rp_1": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "rp_1_rocket_fuel": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "rubracium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "ruby_juice": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "runite": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "ruthenium_tetroxide_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "samarium_chloride_concentrate": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "samarium_extracting_nano_resin": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "samarium_iii_chloride": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "samarium_rare_earth_mud": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "sand_sluice": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "sapphire_juice": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "seaweed_broth": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "seaweed_byproducts": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "seaweed_concentrate": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "seed_oil_hemp": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "seed_oil_lin": {
+  "source": "gtaa:fuel",
+  "tint": false
+ },
+ "selenious_acid": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "selenium_dioxide": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "selenium_hexafluoride": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "serpentine": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "sgcrystalslurry": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "shadow": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "shadow_iron": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "shadow_steel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "shijima": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "shimmer": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "shirabon": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "signalium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "signalum": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "silane": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "silica_gel_base": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "silicon_carbide": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "silicon_nitride": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "silicon_solar_grade": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "silicon_tetrachloride": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "silicon_tetrafluoride": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "silicone_oil": {
+  "source": "gtaa:syrup",
+  "tint": false
+ },
+ "six_phased_copper": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "six_phased_copper_plasma": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "sluice_juice": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "sm_gd_oxides_solution": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "small_baka": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "sodium_chloride": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "sodium_cyanide": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "sodium_fluoride": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "sodium_formate": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "sodium_nitrate_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "sodium_tungstate": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "sodiumfluorosilicate": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "solar_salt_cold": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "solar_salt_hot": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "solid_acid_catalyst_mixture": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "soul_infused_medium": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "soularium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "space_time": {
+  "source": "gregtech:fluid.molten.spacetime",
+  "tint": false
+ },
+ "spatial_fluid": {
+  "source": "gregtech:fluid.spatialfluid",
+  "tint": false
+ },
+ "spessartine_froth": {
+  "source": "gtaa:foam",
+  "tint": false
+ },
+ "sphalerite_froth": {
+  "source": "gtaa:foam",
+  "tint": false
+ },
+ "staballoy": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "stabilise_void_matter": {
+  "source": "gtaa:cosmic",
+  "tint": false
+ },
+ "stable_baryonic_matter": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "stable_molten_salt_base": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "stagnant_waste_water": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "stargate": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "stars": {
+  "source": "gtaa:cosmic",
+  "tint": false
+ },
+ "steam_cracked_bastnasite_mud": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "steeleaf": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "stellar_alloy": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "stellite": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "sterilized_bio_catalyst_medium": {
+  "source": "gtaa:bio",
+  "tint": false
+ },
+ "strontium_oxide": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "stronze": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "sulfur_dichloride": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "sulfuric_lithium_mix": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "sunnarium": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "super_coolant": {
+  "source": "gtaa:cryo",
+  "tint": false
+ },
+ "super_heavy_radox": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "super_light_radox": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "super_mutated_living_solder": {
+  "source": "gtaa:bio",
+  "tint": false
+ },
+ "superconductor_uev_base": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "superconductor_uhv_base": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "superconductor_uiv_base": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "superconductor_umv_base": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "supercritical_steam": {
+  "source": "gtaa:steam",
+  "tint": false
+ },
+ "superheated_steam": {
+  "source": "gtaa:steam",
+  "tint": false
+ },
+ "tairitsu": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "talonite": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "tanmolyium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "tantalloy_60": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "tantalloy_61": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "tantalum_hafnium_carbide": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "tartarite": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "tb_ho_oxides_solution": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "technetium_hexafluoride": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "temporal_fluid": {
+  "source": "gregtech:fluid.temporalfluid",
+  "tint": false
+ },
+ "tengam_purified": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "terbium_chloride_concentrate": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "terbium_extracting_nano_resin": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "terephthalic_acid": {
+  "source": "gtaa:creamy",
+  "tint": false
+ },
+ "terrasteel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "tetranaquadahdiindiumhexaplatiumosminid": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "thaumium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "thionyl_chloride": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "thorium_232": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "thorium_232_tetrafluoride": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "thorium_based_liquid_fuel": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "thorium_based_liquid_fuel_depleted": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "thorium_based_liquid_fuel_excited": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "thorium_beryllium_depleted_molten_salt_tb_salt": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "thorium_depleted_molten_salt_t_salt": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "thorium_elution_adsorbent": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "thorium_hexafluoride": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "thorium_nitrate": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "thorium_tetrachloride": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "thorium_tetrafluoride": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "thulium_chloride_concentrate": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "thulium_extracting_nano_resin": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "titaniumonabariumdecacoppereikosaoxid": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "titansteel": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "toxic_air": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "toxic_mercury_sludge": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "toxic_slurry": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "tpvalloy": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "transcendent_metal": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "trichloroacetic_acid": {
+  "source": "gtaa:acid",
+  "tint": false
+ },
+ "trichlorosilane": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "trimethyl_borate": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "trimethylamine": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "trinium_naquadah": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "trinium_naquadah_carbonite": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "trinium_titanium_alloy": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "tumbaga": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "tungsten_titanium_carbide": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "twilight_sluice": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "ultra_contaminated_gas": {
+  "source": "gtaa:gas",
+  "tint": false
+ },
+ "unformed_fluorophlogopite": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "unformed_hexanite": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "universium": {
+  "source": "gregtech:fluid.molten.universium",
+  "tint": true
+ },
+ "unknown_nutrient_agar": {
+  "source": "gtaa:syrup",
+  "tint": false
+ },
+ "uranium_232": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "uranium_233": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "uranium_based_liquid_fuel": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "uranium_based_liquid_fuel_depleted": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "uranium_based_liquid_fuel_excited": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "uranium_depleted_molten_salt_u_salt": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "uranium_tetrafluoride": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "uranium_waste": {
+  "source": "gtaa:slurry",
+  "tint": false
+ },
+ "urea_mix": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "uuamplifier": {
+  "source": "gtaa:magic",
+  "tint": false
+ },
+ "vanadiumtriindinid": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "vibrant_alloy": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "vinteum": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "vivid_alloy": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "void": {
+  "source": "gtaa:cosmic",
+  "tint": false
+ },
+ "void_entropy": {
+  "source": "gtaa:cosmic",
+  "tint": false
+ },
+ "vulcanite": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "vyroxeres": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "waste_liquid": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "weed_ex9000": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "white_dwarf_matter": {
+  "source": "gtaa:plasma",
+  "tint": false
+ },
+ "wood_s_glass": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "wood_sealed": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "xenoxene": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "yellorium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "ytterbium_chloride_concentrate": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "ytterbium_extracting_nano_resin": {
+  "source": "gtaa:cloudy",
+  "tint": false
+ },
+ "zectium": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "zircaloy_2": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "zircaloy_4": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "zirconium_carbide": {
+  "source": "gtaa:molten",
+  "tint": false
+ },
+ "zirconium_tetrachloride_solution": {
+  "source": "gtaa:clear",
+  "tint": false
+ },
+ "zirconium_tetrafluoride": {
+  "source": "gtaa:melt",
+  "tint": false
+ },
+ "zn_th_alloy": {
+  "source": "gtaa:molten",
+  "tint": false
+ }
+}

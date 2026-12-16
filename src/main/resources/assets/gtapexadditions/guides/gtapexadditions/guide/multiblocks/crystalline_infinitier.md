@@ -61,7 +61,7 @@ From the controller's tooltip:
 | <ItemLink id="gtapexadditions:borosilicate_glass" /> | 824 |
 | <ItemLink id="gtceu:naquadah_alloy_frame" /> | 384 |
 | <ItemLink id="gtna:containment_field_generator" /> | 76 |
-| <ItemLink id="gtna:molecular_casing" /> | 64 |
+| <ItemLink id="gtapexadditions:molecular_casing" /> | 64 |
 | <ItemLink id="gtna:hollow_casing" /> | 10 |
 | **Spacetime Altering Casing** | 1 |
 

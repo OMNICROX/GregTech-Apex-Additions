@@ -484,14 +484,17 @@ DEEP['multiblocks/strange_matter_aggregator.md'] = '''
 
 It breeds **Semi-Stable Antimatter** and makes the fuel rods for the annihilation generators.
 
-1. **Rings:** behind the main section go 3 to 8 rings, at least one of each kind, built from the Forge of the Gods'
-   field generators: Spacetime Compression = **Oscillator**, Stabilisation = **Constraintor**, Time Acceleration =
-   **Merger**. Generator tier 0-2 / 3-5 / 6-8 = ring tier 1 / 2 / 3. The 3D view's shapes show the ring counts.
+1. **Rings:** behind the main section go 3 to 8 rings, at least one of each kind, built from Field Generators
+   (GTAA's own, or GT: Nexus's when it is installed): Spacetime Compression = **Oscillator**, Stabilisation =
+   **Constraintor**, Time Acceleration = **Merger**. Generator tier 0-2 / 3-5 / 6-8 = ring tier 1 / 2 / 3. The 3D
+   view's shapes show the ring counts. GTAA's generators are made in the Assembler (tiers 0-2 at UHV, 3-5 at UEV,
+   6-8 at UIV).
 2. **Power** comes from the wireless EU network (no energy hatch).
 3. Each parallel takes (256 / sqrt(Oscillator rings)) mB of antimatter + hydrogen plasma and gives 1 L, plus 1 L more
    for every consecutive run (up to 24 / 144 / 384 runs by Merger tier). **Keep it running** for the bonus.
 4. A **maintenance fluid** every run: SpaceTime, Universium or Magnetohydrodynamically Constrained Star Matter; better
-   ones give more rods per Nuclear Star, need less plasma, and give byproducts.
+   ones give more rods per Nuclear Star, need less plasma, and give byproducts. Without GT: Nexus only SpaceTime
+   (GTAA's Molten SpaceTime, from the fusion reactor) is available.
 5. It also eats Stellar Alloy Frames (1 per L), Tesseracts and Nuclear Stars; an Exquisite Strange Crystal doubles the byproducts.
 '''
 

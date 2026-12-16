@@ -86,13 +86,22 @@ public class StructureUpgrader extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.literal("Shift + Right-Click a multiblock controller: build it, upgrade it, find what's wrong").withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.literal("Shift + Right-Click a multiblock controller: build it, upgrade it, find what's wrong,").withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.literal("  lock its recipe, copy and paste its settings").withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.literal("Right-Click the air: every multiblock of your team and what it is doing").withStyle(ChatFormatting.GRAY));
+        if (hasRemote(stack))
+            tooltip.add(Component.literal("Remote Access: opens your machines' screens from the overview (within view distance)").withStyle(ChatFormatting.LIGHT_PURPLE));
+        if (stack.hasTag() && stack.getTag().contains("Clipboard"))
+            tooltip.add(Component.literal("Settings copied from " + stack.getTag().getCompound("Clipboard").getString("Name")).withStyle(ChatFormatting.YELLOW));
         if (AE2) {
             String link = ConfiguratorME.linkText(stack);
             if (link != null) tooltip.add(Component.literal("Linked to ME network at " + link).withStyle(ChatFormatting.AQUA));
             else tooltip.add(Component.literal("Shift + Right-Click an ME block to take blocks from that network").withStyle(ChatFormatting.DARK_AQUA));
             if (link != null) tooltip.add(Component.literal("Shift + Right-Click air to unlink").withStyle(ChatFormatting.DARK_GRAY));
         }
+        if (stack.hasTag() && stack.getTag().contains(com.omnicrox.gtaa.common.status.screen.OverviewScreenBlock.BIND_TAG))
+            tooltip.add(Component.literal("Remembers a controller: sneak + right-click an Overview Screen to show it there")
+                    .withStyle(ChatFormatting.DARK_AQUA));
         tooltip.add(Component.literal("Blocks come from your inventory" + (AE2 ? " and the linked ME network" : "") + "; old ones go back").withStyle(ChatFormatting.DARK_GRAY));
     }
 
@@ -108,7 +117,27 @@ public class StructureUpgrader extends Item {
             if (!level.isClientSide()) ConfiguratorME.unlink(stack, player);
             return net.minecraft.world.InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
         }
+        if (!player.isShiftKeyDown()) {
+            // the machine overview: every multiblock of the player's team
+            if (!level.isClientSide() && player instanceof ServerPlayer sp && GTAANetwork.CHANNEL.isRemotePresent(sp.connection.connection))
+                com.omnicrox.gtaa.common.status.StatusPackets.sendOverview(sp, true);
+            return net.minecraft.world.InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+        }
         return super.use(level, player, hand);
+    }
+
+    @Override
+    public boolean isFoil(ItemStack stack) {
+        return hasRemote(stack) || super.isFoil(stack);
+    }
+
+    /** the Remote Access upgrade (crafted in: Configurator + HV emitter + HV sensor + eye of ender) */
+    public static boolean hasRemote(ItemStack stack) {
+        return !stack.isEmpty() && stack.hasTag() && stack.getTag().getBoolean("RemoteAccess");
+    }
+
+    public static ItemStack configuratorOf(Player player) {
+        return configurator(player);
     }
 
     /** the Configurator the player is using (main hand, off hand, then anywhere in the inventory) */
@@ -268,6 +297,11 @@ public class StructureUpgrader extends Item {
             return InteractionResult.PASS;
         }
         if (level.isClientSide()) return InteractionResult.SUCCESS;
+        // remembered for an Overview Screen: sneak + right-click a screen next to show this machine on it
+        net.minecraft.nbt.CompoundTag bind = new net.minecraft.nbt.CompoundTag();
+        bind.putString("dim", level.dimension().location().toString());
+        bind.putLong("pos", ctx.getClickedPos().asLong());
+        ctx.getItemInHand().getOrCreateTag().put(com.omnicrox.gtaa.common.status.screen.OverviewScreenBlock.BIND_TAG, bind);
         prompt((ServerPlayer) player, controller);
         return InteractionResult.CONSUME;
     }
@@ -288,7 +322,8 @@ public class StructureUpgrader extends Item {
 
     static void prompt(ServerPlayer player, IMultiController controller) {
         if (!controller.isFormed()) {
-            diagnose(player, controller);
+            if (GTAANetwork.CHANNEL.isRemotePresent(player.connection.connection)) unformedScreen(player, controller);
+            else diagnose(player, controller);
             return;
         }
         if (GTAANetwork.CHANNEL.isRemotePresent(player.connection.connection)) {
@@ -422,7 +457,85 @@ public class StructureUpgrader extends Item {
         GTAANetwork.send(player, new GTAANetwork.UpgraderScreenPacket(
                 controller.self().getDefinition().getBlock().getName().getString(),
                 itemId(controller.self().getDefinition().getBlock()), source(player), rows,
-                "/gtapexadditions upgrade " + posArg(cpos)));
+                "/gtapexadditions upgrade " + posArg(cpos), extra(player, controller, true)));
+    }
+
+    /** the Machine / Parts / Structure tabs' data */
+    private static net.minecraft.nbt.CompoundTag extra(ServerPlayer player, IMultiController controller, boolean formed) {
+        net.minecraft.nbt.CompoundTag t = new net.minecraft.nbt.CompoundTag();
+        t.putBoolean("formed", formed);
+        MetaMachine m = controller.self();
+        try {
+            t.put("status", com.omnicrox.gtaa.common.status.MachineStatus.of(m).save());
+        } catch (Throwable ignored) {}
+        if (formed) {
+            try {
+                t.put("parts", com.omnicrox.gtaa.common.gui.gtnh.GtnhPartsList.tag(controller));
+            } catch (Throwable ignored) {}
+        }
+        net.minecraft.nbt.CompoundTag mt = new net.minecraft.nbt.CompoundTag();
+        mt.putBoolean("lockable", com.omnicrox.gtaa.common.status.RecipeLock.supported(m));
+        if (m instanceof com.gregtechceu.gtceu.api.machine.feature.IRecipeLogicMachine rlm) {
+            var lock = com.omnicrox.gtaa.common.status.RecipeLock.get(rlm.getRecipeLogic());
+            if (lock != null) mt.putString("locked", com.omnicrox.gtaa.common.status.RecipeLock.describe(m.getLevel(), lock));
+            var last = com.omnicrox.gtaa.common.status.RecipeLock.current(rlm.getRecipeLogic());
+            if (last != null) mt.putString("current", com.omnicrox.gtaa.common.status.RecipeLock.describe(m.getLevel(), last));
+        }
+        try {
+            mt.putInt("circuit", com.omnicrox.gtaa.common.status.MachineSettings.circuitState(controller));
+        } catch (Throwable e) {
+            mt.putInt("circuit", -1);
+        }
+        ItemStack conf = configurator(player);
+        if (conf.hasTag() && conf.getTag().contains("Clipboard")) {
+            var clip = conf.getTag().getCompound("Clipboard");
+            mt.putString("clip", clip.getString("Name"));
+            mt.putBoolean("clipSame", clip.getString("Machine").equals(m.getDefinition().getId().toString()));
+        }
+        mt.putInt("same", com.omnicrox.gtaa.common.status.MachineSettings.sameNearby(player, m).size());
+        t.put("machine", mt);
+        if (!formed) {
+            StructureScan scan = StructureScan.of(controller);
+            net.minecraft.nbt.CompoundTag st = new net.minecraft.nbt.CompoundTag();
+            st.putInt("checked", scan.checked);
+            st.putLong("missing", scan.missingCount());
+            st.putLong("wrong", scan.wrongCount());
+            net.minecraft.nbt.ListTag need = new net.minecraft.nbt.ListTag();
+            for (var e : scan.needed().entrySet()) {
+                net.minecraft.nbt.CompoundTag n = new net.minecraft.nbt.CompoundTag();
+                n.putString("item", itemId(e.getKey()));
+                n.putInt("need", e.getValue());
+                n.putInt("have", player.isCreative() ? e.getValue() : countItem(player, e.getKey()));
+                need.add(n);
+            }
+            st.put("need", need);
+            net.minecraft.nbt.ListTag spots = new net.minecraft.nbt.ListTag();
+            for (var sp : scan.spots) {
+                if (spots.size() >= 64) break;
+                net.minecraft.nbt.CompoundTag n = new net.minecraft.nbt.CompoundTag();
+                n.putLong("pos", sp.pos().asLong());
+                n.putBoolean("missing", sp.missing());
+                n.putString("item", sp.want().isEmpty() ? "" : itemId(sp.want().getItem()));
+                n.putString("found", sp.missing() ? "" : m.getLevel().getBlockState(sp.pos()).getBlock().getName().getString());
+                n.putString("where", relative(m.getPos(), sp.pos(), controller));
+                spots.add(n);
+            }
+            st.put("spots", spots);
+            t.put("scan", st);
+        }
+        return t;
+    }
+
+    /** an unformed multi: the Structure tab (every missing / wrong block, what to bring, build, show them) */
+    private static void unformedScreen(ServerPlayer player, IMultiController controller) {
+        BlockPos cpos = controller.self().getPos();
+        List<GTAANetwork.Row> rows = new ArrayList<>();
+        rows.add(new GTAANetwork.Row("Status", "", "", List.of(), List.of("The structure isn't complete yet."),
+                UpgradeAdvisor.NEEDED, "Not formed: see the Structure tab.").kind("status"));
+        GTAANetwork.send(player, new GTAANetwork.UpgraderScreenPacket(
+                controller.self().getDefinition().getBlock().getName().getString(),
+                itemId(controller.self().getDefinition().getBlock()), source(player), rows,
+                "/gtapexadditions upgrade " + posArg(cpos), extra(player, controller, false)));
     }
 
     private static int voltageTier(long v) {
@@ -921,6 +1034,116 @@ public class StructureUpgrader extends Item {
         return 1;
     }
 
+    /** any controller (formed or not) the player may work on with the Configurator in hand */
+    @Nullable
+    private static IMultiController anyController(ServerPlayer player, BlockPos pos) {
+        if (player.distanceToSqr(pos.getCenter()) > 48 * 48 || configurator(player).isEmpty()) return null;
+        return MetaMachine.getMachine(player.level(), pos) instanceof IMultiController c ? c : null;
+    }
+
+    private static void tell(ServerPlayer p, String msg, ChatFormatting color) {
+        p.displayClientMessage(Component.literal(msg).withStyle(color), true);
+    }
+
+    /** the Machine and Structure tabs' buttons; the screen comes back with fresh numbers afterwards */
+    private static int machineAction(ServerPlayer player, BlockPos cpos, String action, int arg) {
+        IMultiController c = anyController(player, cpos);
+        if (c == null) return 0;
+        MetaMachine m = c.self();
+        if (!allowed(player, cpos)) {
+            tell(player, "This machine is protected.", ChatFormatting.RED);
+            return 0;
+        }
+        int result = 1;
+        switch (action) {
+            case "lock" -> {
+                if (!com.omnicrox.gtaa.common.status.RecipeLock.lockCurrent(m)) {
+                    tell(player, "Nothing to lock yet: let it run the recipe once, then lock it.", ChatFormatting.YELLOW);
+                    result = 0;
+                } else tell(player, "Recipe locked.", ChatFormatting.GREEN);
+            }
+            case "unlock" -> {
+                com.omnicrox.gtaa.common.status.RecipeLock.unlock(m);
+                tell(player, "Recipe lock off.", ChatFormatting.GREEN);
+            }
+            case "circuit" -> {
+                com.omnicrox.gtaa.common.status.MachineSettings.setCircuit(c, arg);
+                tell(player, arg == 0 ? "Circuits removed from every input bus." : "Every input bus: circuit " + arg + ".", ChatFormatting.GREEN);
+            }
+            case "copy" -> {
+                ItemStack conf = configurator(player);
+                conf.getOrCreateTag().put("Clipboard", com.omnicrox.gtaa.common.status.MachineSettings.copy(m));
+                tell(player, "Settings copied from " + m.getDefinition().getBlock().getName().getString() + ".", ChatFormatting.GREEN);
+            }
+            case "paste", "pasteall" -> {
+                ItemStack conf = configurator(player);
+                if (!conf.hasTag() || !conf.getTag().contains("Clipboard")) {
+                    tell(player, "Copy a machine's settings first.", ChatFormatting.YELLOW);
+                    return 0;
+                }
+                var clip = conf.getTag().getCompound("Clipboard");
+                List<MetaMachine> targets = action.equals("paste") ? List.of(m) : com.omnicrox.gtaa.common.status.MachineSettings.sameNearby(player, m);
+                int n = 0;
+                for (MetaMachine t : targets) if (allowed(player, t.getPos()) && com.omnicrox.gtaa.common.status.MachineSettings.paste(clip, t)) n++;
+                tell(player, "Settings pasted to " + n + " machine" + (n == 1 ? "" : "s") + ".", ChatFormatting.GREEN);
+                result = n;
+            }
+            case "showscan" -> {
+                StructureScan scan = StructureScan.of(c);
+                List<BlockPos> missing = new ArrayList<>(), wrong = new ArrayList<>();
+                for (var sp : scan.spots) (sp.missing() ? missing : wrong).add(sp.pos());
+                var dim = player.level().dimension().location();
+                GTAANetwork.send(player, new com.omnicrox.gtaa.common.status.StatusPackets.Highlight(dim, List.of(), 0, 0, false));
+                if (!missing.isEmpty()) GTAANetwork.send(player, new com.omnicrox.gtaa.common.status.StatusPackets.Highlight(dim, missing, 0xFF55AAFF, 60, false));
+                if (!wrong.isEmpty()) GTAANetwork.send(player, new com.omnicrox.gtaa.common.status.StatusPackets.Highlight(dim, wrong, 0xFFFF4444, 60, false));
+                tell(player, scan.spots.isEmpty() ? "Nothing missing." : "Blue: empty spots (" + missing.size() + "), red: wrong blocks ("
+                        + wrong.size() + "). Shown for a minute.", ChatFormatting.AQUA);
+                player.closeContainer();
+                return 1;
+            }
+            case "fixwrong" -> {
+                StructureScan scan = StructureScan.of(c);
+                ServerLevel level = player.serverLevel();
+                int removed = 0;
+                for (var sp : scan.spots) {
+                    if (sp.missing() || !allowed(player, sp.pos())) continue;
+                    BlockState old = level.getBlockState(sp.pos());
+                    if (old.getBlock() instanceof com.gregtechceu.gtceu.api.block.MetaMachineBlock) {
+                        // machines keep their contents: break them like a player would
+                        level.destroyBlock(sp.pos(), !player.isCreative(), player);
+                    } else {
+                        level.removeBlock(sp.pos(), false);
+                        give(player, new ItemStack(old.getBlock().asItem()));
+                    }
+                    removed++;
+                }
+                tell(player, "Took out " + removed + " wrong block" + (removed == 1 ? "" : "s") + "; building the rest.", ChatFormatting.GREEN);
+                build(player, cpos);
+            }
+            default -> result = 0;
+        }
+        IMultiController again = anyController(player, cpos);
+        if (again != null) prompt(player, again);
+        return result;
+    }
+
+    private static int partAction(ServerPlayer player, BlockPos cpos, BlockPos ppos, boolean open) {
+        IMultiController c = anyController(player, cpos);
+        if (c == null) return 0;
+        for (IMultiPart part : c.getParts()) {
+            if (!part.self().getPos().equals(ppos)) continue;
+            if (open && part.self() instanceof com.gregtechceu.gtceu.api.machine.feature.IUIMachine)
+                com.gregtechceu.gtceu.api.gui.factory.MachineUIFactory.INSTANCE.openUI(part.self(), player);
+            else {
+                GTAANetwork.send(player, new com.omnicrox.gtaa.common.status.StatusPackets.Highlight(player.level().dimension().location(),
+                        List.of(ppos), 0xFFFFD040, 20, true));
+                player.closeContainer();
+            }
+            return 1;
+        }
+        return 0;
+    }
+
     @SubscribeEvent
     public static void onCommands(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("gtapexadditions").then(Commands.literal("upgrade")
@@ -944,6 +1167,28 @@ public class StructureUpgrader extends Item {
                         .then(Commands.literal("stage").then(Commands.argument("stage", IntegerArgumentType.integer(1, 16)).executes(ctx ->
                                 buildStage(ctx.getSource().getPlayerOrException(), BlockPosArgument.getLoadedBlockPos(ctx, "controller"),
                                         IntegerArgumentType.getInteger(ctx, "stage")))))
+                        .then(Commands.literal("lock").executes(ctx -> machineAction(ctx.getSource().getPlayerOrException(),
+                                BlockPosArgument.getLoadedBlockPos(ctx, "controller"), "lock", 0)))
+                        .then(Commands.literal("unlock").executes(ctx -> machineAction(ctx.getSource().getPlayerOrException(),
+                                BlockPosArgument.getLoadedBlockPos(ctx, "controller"), "unlock", 0)))
+                        .then(Commands.literal("circuit").then(Commands.argument("n", IntegerArgumentType.integer(0, 32)).executes(ctx ->
+                                machineAction(ctx.getSource().getPlayerOrException(), BlockPosArgument.getLoadedBlockPos(ctx, "controller"),
+                                        "circuit", IntegerArgumentType.getInteger(ctx, "n")))))
+                        .then(Commands.literal("copy").executes(ctx -> machineAction(ctx.getSource().getPlayerOrException(),
+                                BlockPosArgument.getLoadedBlockPos(ctx, "controller"), "copy", 0)))
+                        .then(Commands.literal("paste").executes(ctx -> machineAction(ctx.getSource().getPlayerOrException(),
+                                BlockPosArgument.getLoadedBlockPos(ctx, "controller"), "paste", 0)))
+                        .then(Commands.literal("pasteall").executes(ctx -> machineAction(ctx.getSource().getPlayerOrException(),
+                                BlockPosArgument.getLoadedBlockPos(ctx, "controller"), "pasteall", 0)))
+                        .then(Commands.literal("showscan").executes(ctx -> machineAction(ctx.getSource().getPlayerOrException(),
+                                BlockPosArgument.getLoadedBlockPos(ctx, "controller"), "showscan", 0)))
+                        .then(Commands.literal("fixwrong").executes(ctx -> machineAction(ctx.getSource().getPlayerOrException(),
+                                BlockPosArgument.getLoadedBlockPos(ctx, "controller"), "fixwrong", 0)))
+                        .then(Commands.literal("part").then(Commands.argument("part", BlockPosArgument.blockPos())
+                                .then(Commands.literal("open").executes(ctx -> partAction(ctx.getSource().getPlayerOrException(),
+                                        BlockPosArgument.getLoadedBlockPos(ctx, "controller"), BlockPosArgument.getLoadedBlockPos(ctx, "part"), true)))
+                                .then(Commands.literal("show").executes(ctx -> partAction(ctx.getSource().getPlayerOrException(),
+                                        BlockPosArgument.getLoadedBlockPos(ctx, "controller"), BlockPosArgument.getLoadedBlockPos(ctx, "part"), false)))))
                         .then(Commands.literal("check").executes(ctx -> {
                             ServerPlayer pl = ctx.getSource().getPlayerOrException();
                             if (MetaMachine.getMachine(pl.level(), BlockPosArgument.getLoadedBlockPos(ctx, "controller")) instanceof IMultiController mc)

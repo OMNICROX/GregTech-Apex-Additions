@@ -61,7 +61,7 @@ From the controller's tooltip:
 | Block | Count |
 |---|---|
 | **Quantum Glass** | 640 |
-| <ItemLink id="gtna:molecular_casing" /> | 246 |
+| <ItemLink id="gtapexadditions:molecular_casing" /> | 246 |
 | <ItemLink id="gtceu:high_power_casing" /> | 221 |
 | **Space Elevator Base Casing** | 202 |
 | <ItemLink id="gtceu:assembly_line_casing" /> | 128 |

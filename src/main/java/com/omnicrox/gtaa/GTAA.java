@@ -41,11 +41,13 @@ public class GTAA {
         bus.addGenericListener(com.gregtechceu.gtceu.api.recipe.GTRecipeType.class, this::registerRecipeTypes);
         bus.addGenericListener(MachineDefinition.class, this::registerMachines);
         bus.addListener(this::commonSetup);
+        bus.addListener(com.omnicrox.gtaa.client.CompatPacks::onAddPackFinders);
         com.omnicrox.gtaa.common.item.AngelRingItem.registerEvents();
         com.omnicrox.gtaa.common.infernal.InfernalMobs.register();
         com.omnicrox.gtaa.common.entity.GTAAEntities.register(bus);
         com.omnicrox.gtaa.common.network.GTAANetwork.register();
         com.omnicrox.gtaa.common.item.StructureUpgrader.registerEvents();
+        com.omnicrox.gtaa.common.status.MachineTracker.register();
         if (net.minecraftforge.fml.ModList.get().isLoaded("botania")) com.omnicrox.gtaa.common.compat.BotaniaCompat.init();
         if (net.minecraftforge.fml.ModList.get().isLoaded("botanicadds")) com.omnicrox.gtaa.common.compat.BotanicAdditionsCompat.init(bus);
         net.minecraftforge.fml.ModLoadingContext.get().registerConfig(net.minecraftforge.fml.config.ModConfig.Type.COMMON,
@@ -54,6 +56,8 @@ public class GTAA {
                 com.omnicrox.gtaa.config.GTAACommonConfig.SPEC, "gtapexadditions-common.toml");
         net.minecraftforge.fml.ModLoadingContext.get().registerConfig(net.minecraftforge.fml.config.ModConfig.Type.CLIENT,
                 com.omnicrox.gtaa.config.GTAAClientConfig.SPEC, "gtapexadditions-client.toml");
+        net.minecraftforge.fml.ModLoadingContext.get().registerConfig(net.minecraftforge.fml.config.ModConfig.Type.SERVER,
+                com.omnicrox.gtaa.config.GTAAServerConfig.SPEC, "gtapexadditions-server.toml");
         if (net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient()) {
             com.gregtechceu.gtceu.client.renderer.machine.DynamicRenderManager.register(id("antimatter_core"),
                     com.omnicrox.gtaa.client.AntimatterCoreRender.TYPE);
@@ -91,6 +95,9 @@ public class GTAA {
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
+        com.omnicrox.gtaa.config.MachineToggles.load();
+        if (net.minecraftforge.fml.ModList.get().isLoaded("computercraft"))
+            event.enqueueWork(com.omnicrox.gtaa.integration.cc.OverviewScreenPeripheral::register);
         event.enqueueWork(com.omnicrox.gtaa.common.compat.HnnPredictionLogic::register);
         event.enqueueWork(() -> {
             net.minecraft.world.level.block.DispenserBlock.registerBehavior(com.omnicrox.gtaa.common.data.GTAAItems.TIME_IN_A_BOTTLE.get(),

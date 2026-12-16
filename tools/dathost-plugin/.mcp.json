@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "dathost": {
+      "command": "python",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/servers/dathost_mcp.py"]
+    }
+  }
+}

@@ -58,7 +58,7 @@ From the controller's tooltip:
 |---|---|
 | <ItemLink id="gtceu:cupronickel_coil_block" /> | 11520 |
 | **Ultimate Molecular Casing** | 10926 |
-| <ItemLink id="gtna:infinite_spacetime_energy_boundary_casing" /> | 6493 |
+| <ItemLink id="gtapexadditions:infinite_spacetime_energy_boundary_casing" /> | 6493 |
 | **Quantum Glass** | 864 |
 | **Teleportation Casing** | 841 |
 

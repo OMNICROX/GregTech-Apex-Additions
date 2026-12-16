@@ -65,7 +65,7 @@ From the controller's tooltip:
 | <ItemLink id="gtceu:heatproof_machine_casing" /> | 937 |
 | <ItemLink id="gtceu:cupronickel_coil_block" /> | 864 |
 | **Thermal Containment Casing** | 780 |
-| <ItemLink id="gtna:radiant_naquadah_alloy_casing" /> | 428 |
+| <ItemLink id="gtapexadditions:radiant_naquadah_alloy_casing" /> | 428 |
 | <ItemLink id="gtapexadditions:borosilicate_glass" /> | 332 |
 | **Black Plutonium Item Pipe Casing** | 308 |
 | **Blast Smelter Heat Containment Coil** | 280 |

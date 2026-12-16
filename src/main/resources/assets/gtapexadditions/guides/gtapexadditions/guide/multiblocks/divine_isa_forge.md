@@ -55,20 +55,20 @@ From the controller's tooltip:
 
 | Block | Count |
 |---|---|
-| <ItemLink id="gtna:molecular_casing" /> | 3874 |
+| <ItemLink id="gtapexadditions:molecular_casing" /> | 3874 |
 | <ItemLink id="gtapexadditions:borosilicate_glass" /> | 3158 |
 | <ItemLink id="gtna:high_strength_concrete" /> | 3123 |
 | <ItemLink id="gtna:dyson_receiver_casing" /> | 2164 |
 | <ItemLink id="gtca:isa_mill_gearbox" /> | 912 |
-| <ItemLink id="gtna:infinite_spacetime_energy_boundary_casing" /> | 691 |
+| <ItemLink id="gtapexadditions:infinite_spacetime_energy_boundary_casing" /> | 691 |
 | <ItemLink id="gtna:dyson_control_casing" /> | 618 |
 | <ItemLink id="gtna:infinity_frame" /> | 376 |
 | **Teleportation Casing** | 338 |
 | <ItemLink id="gtna:hollow_casing" /> | 116 |
 | **Force Field Glass** | 64 |
-| <ItemLink id="gtna:stabilisation_field_generator_tier_8" /> | 64 |
-| <ItemLink id="gtna:spacetime_compression_field_generator_tier_8" /> | 41 |
-| <ItemLink id="gtna:time_acceleration_field_generator_tier_8" /> | 4 |
+| <ItemLink id="gtapexadditions:stabilisation_field_generator_tier_8" /> | 64 |
+| <ItemLink id="gtapexadditions:spacetime_compression_field_generator_tier_8" /> | 41 |
+| <ItemLink id="gtapexadditions:time_acceleration_field_generator_tier_8" /> | 4 |
 
 Hatches in the preview (examples: any tier that fits the spot works; the hatch button in the 3D view shows where they can go): <ItemLink id="gtceu:ulv_output_hatch" /> x1, <ItemLink id="gtceu:ulv_input_hatch" /> x1, <ItemLink id="gtceu:ulv_energy_input_hatch" /> x1, <ItemLink id="gtmthings:ulv_huge_item_export_bus" /> x1, <ItemLink id="gtceu:ulv_input_bus" /> x1, <ItemLink id="gtceu:iv_muffler_hatch" /> x1
 

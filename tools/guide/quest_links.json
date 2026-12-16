@@ -104,7 +104,7 @@
 [
 "dimensions/nether.md",
 "1BEA380F562122A4",
-"Into the Nether",
+"13. Into the Nether",
 "Tier 0.5 - Steam Age"
 ],
 [
@@ -212,7 +212,7 @@
 [
 "dimensions/the-end.md",
 "2C879007BD79DC7F",
-"The End",
+"5. The End",
 "Tier 4 - EV"
 ],
 [
@@ -272,7 +272,7 @@
 [
 "gregtech/boilers-and-steam.md",
 "38128FAF517ED63A",
-"Steam Into Power",
+"6. Steam Into Power",
 "Tier 1 - LV"
 ],
 [
@@ -296,19 +296,19 @@
 [
 "gregtech/circuits.md",
 "0CD01D4A1AF0D729",
-"OpV Universal Circuit",
+"11. OpV Universal Circuit",
 "Tier 12 - UXV"
 ],
 [
 "gregtech/circuits.md",
 "1507F3452A8DAC64",
-"Quantum Mainframe",
+"6. Quantum Mainframe",
 "Tier 6 - LuV"
 ],
 [
 "gregtech/circuits.md",
 "17669CA0EBA30B03",
-"Optical Assembly",
+"6. Optical Assembly",
 "Tier 9 - UHV"
 ],
 [
@@ -320,7 +320,7 @@
 [
 "gregtech/circuits.md",
 "1F46D19512C78E67",
-"Basic Electronic Circuit",
+"19. Basic Electronic Circuit",
 "Tier 0.5 - Steam Age"
 ],
 [
@@ -332,19 +332,19 @@
 [
 "gregtech/circuits.md",
 "2A02A3C68248D51E",
-"Microprocessor",
+"4. Microprocessor",
 "Tier 3 - HV"
 ],
 [
 "gregtech/circuits.md",
 "36F648EE5AC76526",
-"Microprocessor Mainframe",
+"7. Microprocessor Mainframe",
 "Tier 4 - EV"
 ],
 [
 "gregtech/circuits.md",
 "3F423F0167DEC69F",
-"Optical Mainframe",
+"10. Optical Mainframe",
 "Tier 10 - UEV"
 ],
 [
@@ -356,13 +356,13 @@
 [
 "gregtech/circuits.md",
 "481F2373E5B7E65E",
-"Advanced Integrated Circuit",
+"2. Advanced Integrated Circuit",
 "Tier 3 - HV"
 ],
 [
 "gregtech/circuits.md",
 "5175F610B7C2C2B0",
-"Exotic Mainframe",
+"6. Exotic Mainframe",
 "Tier 11 - UIV"
 ],
 [
@@ -374,13 +374,13 @@
 [
 "gregtech/circuits.md",
 "5B0C1F6E3C099004",
-"Wetware Mainframe",
+"6. Wetware Mainframe",
 "Tier 8 - UV"
 ],
 [
 "gregtech/circuits.md",
 "5EF7EB95839BAEAA",
-"MAX Universal Circuit",
+"11. MAX Universal Circuit",
 "Tier 13 - OpV"
 ],
 [
@@ -392,13 +392,13 @@
 [
 "gregtech/circuits.md",
 "61136ED80B3C510A",
-"Mass-Produced Circuits",
+"5. Mass-Produced Circuits",
 "Tier 1 - LV"
 ],
 [
 "gregtech/circuits.md",
 "6B5F22FB7766B796",
-"Crystal Mainframe",
+"3. Crystal Mainframe",
 "Tier 7 - ZPM"
 ],
 [
@@ -416,7 +416,7 @@
 [
 "gregtech/circuits.md",
 "7E5CA35C9D23731A",
-"Good Electronic Circuit",
+"2. Good Electronic Circuit",
 "Tier 2 - MV"
 ],
 [
@@ -428,7 +428,7 @@
 [
 "gregtech/cleanroom.md",
 "65DFA1E47A5DE093",
-"Cleanroom",
+"3. Cleanroom",
 "Tier 3 - HV"
 ],
 [
@@ -440,7 +440,7 @@
 [
 "gregtech/ebf-and-coils.md",
 "0116C52B2F76769A",
-"Electric Blast Furnace",
+"20. Electric Blast Furnace",
 "Tier 1 - LV"
 ],
 [
@@ -452,13 +452,13 @@
 [
 "gregtech/ebf-and-coils.md",
 "0F297ECA9F2BA990",
-"Nichrome Coils",
+"3. Nichrome Coils",
 "Tier 4 - EV"
 ],
 [
 "gregtech/ebf-and-coils.md",
 "156EC5914C56EBE7",
-"Stainless Steel",
+"10. Stainless Steel",
 "Tier 2 - MV"
 ],
 [
@@ -476,31 +476,31 @@
 [
 "gregtech/ebf-and-coils.md",
 "53CA5ADEF4FFDC2D",
-"Cupronickel Coils",
+"19. Cupronickel Coils",
 "Tier 1 - LV"
 ],
 [
 "gregtech/ebf-and-coils.md",
 "75C8E59308A65961",
-"Naquadah Coils",
+"4. Naquadah Coils",
 "Tier 6 - LuV"
 ],
 [
 "gregtech/ebf-and-coils.md",
 "7870AF3E3C00E3A2",
-"Tritanium Coils",
+"2. Tritanium Coils",
 "Tier 8 - UV"
 ],
 [
 "gregtech/ebf-and-coils.md",
 "79B95D2DDA485860",
-"Kanthal Coils",
+"8. Kanthal Coils",
 "Tier 3 - HV"
 ],
 [
 "gregtech/ebf-and-coils.md",
 "7C764C7102119213",
-"RTM Alloy Coils",
+"4. RTM Alloy Coils",
 "Tier 5 - IV"
 ],
 [
@@ -547,15 +547,15 @@
 ],
 [
 "gregtech/glass-tiers.md",
-"659319F590308838",
-"Hexanite and Universium Glass",
-"Tier 13 - OpV"
+"5CBB1AFBB287905E",
+"Transcendent Glass",
+"Tier 12 - UXV"
 ],
 [
 "gregtech/glass-tiers.md",
-"71131891B960C89D",
-"Transcendent Glass",
-"Tier 11 - UIV"
+"659319F590308838",
+"Hexanite and Universium Glass",
+"Tier 13 - OpV"
 ],
 [
 "gregtech/glass-tiers.md",
@@ -571,15 +571,15 @@
 ],
 [
 "gregtech/multiblock-basics.md",
-"1C6E37C8E25D75C3",
-"ME Buses and Hatches",
-"Tier 3 - HV"
-],
-[
-"gregtech/multiblock-basics.md",
 "25DA726CF65BBC6E",
 "ME Hatches for GregTech",
 "AE2 and Automation"
+],
+[
+"gregtech/multiblock-basics.md",
+"27A8C583408BBF88",
+"ME Buses and Hatches",
+"Tier 4 - EV"
 ],
 [
 "gregtech/multiblock-basics.md",
@@ -602,13 +602,13 @@
 [
 "gregtech/oc/oc-index.md",
 "09D3570B423FFDBC",
-"UIV Energy Hatch",
+"4. UIV Energy Hatch",
 "Tier 11 - UIV"
 ],
 [
 "gregtech/oc/oc-index.md",
 "43A1992C07DEC6FD",
-"UEV Energy Hatch",
+"4. UEV Energy Hatch",
 "Tier 10 - UEV"
 ],
 [
@@ -644,13 +644,13 @@
 [
 "gregtech/oc/tier-skipping.md",
 "5202DDF807CC9C78",
-"MV Energy Hatch",
+"9. MV Energy Hatch",
 "Tier 2 - MV"
 ],
 [
 "gregtech/oc/tier-skipping.md",
 "54146F9CE2D62137",
-"HV Energy Hatch",
+"6. HV Energy Hatch",
 "Tier 3 - HV"
 ],
 [
@@ -662,7 +662,7 @@
 [
 "gregtech/oc/tier-skipping.md",
 "70BF6AE206D59B2F",
-"Powering the EBF",
+"21. Powering the EBF",
 "Tier 1 - LV"
 ],
 [
@@ -674,13 +674,13 @@
 [
 "gregtech/ore-processing.md",
 "0F623F3849B53B67",
-"Macerator",
+"9. Macerator",
 "Tier 1 - LV"
 ],
 [
 "gregtech/ore-processing.md",
 "2C9EE65E5132DFC7",
-"Doubling Your Ore",
+"5. Doubling Your Ore",
 "Tier 0.5 - Steam Age"
 ],
 [
@@ -692,7 +692,7 @@
 [
 "gregtech/ore-processing.md",
 "5CEE957BC41498DB",
-"Ore Washer",
+"10. Ore Washer",
 "Tier 1 - LV"
 ],
 [
@@ -704,7 +704,7 @@
 [
 "gregtech/ore-processing.md",
 "690D41F27017971D",
-"Centrifuge",
+"12. Centrifuge",
 "Tier 1 - LV"
 ],
 [
@@ -722,7 +722,7 @@
 [
 "gregtech/ore-processing.md",
 "7990B3AA204C961A",
-"Thermal Centrifuge",
+"11. Thermal Centrifuge",
 "Tier 1 - LV"
 ],
 [
@@ -734,25 +734,25 @@
 [
 "gregtech/ore-veins.md",
 "36ADDFCA5951ECE4",
-"How Ores Work Here",
+"3. How Ores Work Here",
 "Tier 0 - Stone Age"
 ],
 [
 "gregtech/pipes.md",
 "6B86EC0315CC1789",
-"Item Pipes",
+"Energy Conduits",
 "Tier 1 - LV"
 ],
 [
 "gregtech/power/batteries.md",
 "1C9282C5C8C062F7",
-"Battery Buffer",
+"7. Battery Buffer",
 "Tier 1 - LV"
 ],
 [
 "gregtech/power/batteries.md",
 "1D00CD3B85A58385",
-"Batteries",
+"8. Batteries",
 "Tier 1 - LV"
 ],
 [
@@ -776,7 +776,7 @@
 [
 "gregtech/power/cables.md",
 "39885B3A2873D505",
-"Tin Cable",
+"15. Tin Cable",
 "Tier 0.5 - Steam Age"
 ],
 [
@@ -824,7 +824,7 @@
 [
 "gregtech/programmed-circuits.md",
 "12D72A16D7211EC4",
-"Chemical Reactor",
+"16. Chemical Reactor",
 "Tier 1 - LV"
 ],
 [
@@ -848,7 +848,7 @@
 [
 "gregtech/singleblocks.md",
 "306D120352961847",
-"Steam Macerator",
+"1. Steam Macerator",
 "Tier 0.5 - Steam Age"
 ],
 [
@@ -866,7 +866,7 @@
 [
 "gregtech/tools.md",
 "575AAA1C7BD5B815",
-"GregTech Tools",
+"1. GregTech Tools",
 "Tier 0 - Stone Age"
 ],
 [
@@ -878,25 +878,25 @@
 [
 "gtmultis/alloy_blast_smelter.md",
 "2E187C9F4A160184",
-"Alloy Blast Smelter",
+"4. Alloy Blast Smelter",
 "Tier 4 - EV"
 ],
 [
 "gtmultis/assembly_line.md",
 "4C0004B8AC067C32",
-"Assembly Line",
+"7. Assembly Line",
 "Tier 5 - IV"
 ],
 [
 "gtmultis/assembly_line.md",
 "734D5E2C8E00EF74",
-"LuV Components",
+"1. LuV Components",
 "Tier 6 - LuV"
 ],
 [
 "gtmultis/coke_oven.md",
 "655C44DA4C464D73",
-"Coke Oven",
+"7. Coke Oven",
 "Tier 0 - Stone Age"
 ],
 [
@@ -908,7 +908,7 @@
 [
 "gtmultis/distillation_tower.md",
 "114B377496C3DCC0",
-"Distillation Tower",
+"9. Distillation Tower",
 "Tier 3 - HV"
 ],
 [
@@ -938,7 +938,7 @@
 [
 "gtmultis/large_chemical_reactor.md",
 "6EFD43406980BC16",
-"Large Chemical Reactor",
+"11. Large Chemical Reactor",
 "Tier 3 - HV"
 ],
 [
@@ -968,7 +968,7 @@
 [
 "gtmultis/primitive_blast_furnace.md",
 "49B1EB40F8824DCB",
-"Primitive Blast Furnace",
+"7. Primitive Blast Furnace",
 "Tier 0.5 - Steam Age"
 ],
 [
@@ -1022,7 +1022,7 @@
 [
 "gtmultis/vacuum_freezer.md",
 "26339FB63FAAB754",
-"Vacuum Freezer",
+"7. Vacuum Freezer",
 "Tier 3 - HV"
 ],
 [
@@ -1112,7 +1112,7 @@
 [
 "lines/antimatter.md",
 "35FC487AA45AE867",
-"Antimatter",
+"11. Antimatter",
 "Tier 10 - UEV"
 ],
 [
@@ -1142,7 +1142,7 @@
 [
 "lines/avaritia.md",
 "6B0D0878EB8A38AB",
-"Infinity",
+"8. Infinity",
 "Tier 8 - UV"
 ],
 [
@@ -1261,6 +1261,12 @@
 ],
 [
 "lines/dyson-sphere.md",
+"52EA3D8917A433A0",
+"Gravitational Lens",
+"Tier 12 - UXV"
+],
+[
+"lines/dyson-sphere.md",
 "5A39EA30C9F68189",
 "Antimatter Fuel Rods",
 "Tier 13 - OpV"
@@ -1276,12 +1282,6 @@
 "74241057CA9D8FF3",
 "Small Launch Vehicle",
 "Tier 12 - UXV"
-],
-[
-"lines/dyson-sphere.md",
-"7BA5EB86B7C1CFE9",
-"Gravitational Lens",
-"Tier 11 - UIV"
 ],
 [
 "lines/dyson-sphere.md",
@@ -1304,7 +1304,7 @@
 [
 "lines/fusion.md",
 "044343F05C24DBD2",
-"Fusion Reactor MK II",
+"4. Fusion Reactor MK II",
 "Tier 7 - ZPM"
 ],
 [
@@ -1322,7 +1322,7 @@
 [
 "lines/fusion.md",
 "237E890482CC80F9",
-"Fusion Reactor MK IV",
+"5. Fusion Reactor MK IV",
 "Tier 9 - UHV"
 ],
 [
@@ -1340,13 +1340,13 @@
 [
 "lines/fusion.md",
 "6E0398DFD3102574",
-"Fusion Reactor MK III",
+"7. Fusion Reactor MK III",
 "Tier 8 - UV"
 ],
 [
 "lines/fusion.md",
 "6FB228B99E29D490",
-"Fusion Reactor MK I",
+"7. Fusion Reactor MK I",
 "Tier 6 - LuV"
 ],
 [
@@ -1436,7 +1436,7 @@
 [
 "lines/naquadah.md",
 "3BD0D67257077D93",
-"Naquadah",
+"3. Naquadah",
 "Tier 6 - LuV"
 ],
 [
@@ -1466,7 +1466,7 @@
 [
 "lines/platinum.md",
 "1D2446BA57863A19",
-"The Platinum Group",
+"3. The Platinum Group",
 "Tier 5 - IV"
 ],
 [
@@ -1502,31 +1502,31 @@
 [
 "lines/rubber-and-plastics.md",
 "230498FADB1E1FD2",
-"Silicone Rubber",
+"4. Silicone Rubber",
 "Tier 2 - MV"
 ],
 [
 "lines/rubber-and-plastics.md",
 "4D9E85AE454FB9F7",
-"PTFE",
+"10. PTFE",
 "Tier 3 - HV"
 ],
 [
 "lines/rubber-and-plastics.md",
 "4E6256B6B8706386",
-"Rubber",
+"14. Rubber",
 "Tier 0.5 - Steam Age"
 ],
 [
 "lines/rubber-and-plastics.md",
 "50C21D150019CDBE",
-"Polybenzimidazole",
+"6. Polybenzimidazole",
 "Tier 5 - IV"
 ],
 [
 "lines/rubber-and-plastics.md",
 "567788FABAA163E3",
-"Polyethylene",
+"6. Polyethylene",
 "Tier 2 - MV"
 ],
 [
@@ -1538,7 +1538,7 @@
 [
 "lines/titanium.md",
 "754AA07F53A94122",
-"Titanium",
+"13. Titanium",
 "Tier 3 - HV"
 ],
 [
@@ -1556,7 +1556,7 @@
 [
 "lines/tungsten.md",
 "3C085A433E8E021F",
-"Tungstensteel",
+"6. Tungstensteel",
 "Tier 4 - EV"
 ],
 [
@@ -1646,7 +1646,7 @@
 [
 "multiblocks/antimatter_generator.md",
 "1AF40F6B81871464",
-"Antimatter Power",
+"12. Antimatter Power",
 "Tier 10 - UEV"
 ],
 [
@@ -1807,9 +1807,9 @@
 ],
 [
 "multiblocks/crystal_builder.md",
-"06DD2C4F14BE33E5",
+"489D249B1E9DFB20",
 "Crystal Builder",
-"Tier 11 - UIV"
+"Tier 12 - UXV"
 ],
 [
 "multiblocks/crystalline_infinitier.md",
@@ -1825,9 +1825,9 @@
 ],
 [
 "multiblocks/draconic_fusion_crafting.md",
-"11A79203189146E0",
+"7BAE88CB5EA0E029",
 "Draconic Fusion Crafting",
-"Tier 8 - UV"
+"Tier 6 - LuV"
 ],
 [
 "multiblocks/eden_garden.md",
@@ -1927,9 +1927,9 @@
 ],
 [
 "multiblocks/horizontal_compressor.md",
-"4E857AA87EC31730",
+"023A1EA33ACA848A",
 "Horizontal Compressor",
-"Tier 11 - UIV"
+"Tier 12 - UXV"
 ],
 [
 "multiblocks/industrial_rock_breaker.md",
@@ -1939,9 +1939,9 @@
 ],
 [
 "multiblocks/integrated_assembly_facility.md",
-"5DAD9929D876FB0C",
+"3A9CFA53A1253282",
 "Integrated Assembly Facility",
-"Tier 11 - UIV"
+"Tier 12 - UXV"
 ],
 [
 "multiblocks/integrated_assembly_matrix.md",
@@ -2119,14 +2119,14 @@
 ],
 [
 "multiblocks/phase_change_cube.md",
-"3D9321743AB2CF37",
+"69D2514A3E92F85B",
 "Phase Change Cube",
-"Tier 11 - UIV"
+"Tier 12 - UXV"
 ],
 [
 "multiblocks/plasma_forge_prototype_mk2.md",
 "0439F9201D209211",
-"DTPF Prototype MK-II",
+"8. DTPF Prototype MK-II",
 "Tier 10 - UEV"
 ],
 [
@@ -2282,7 +2282,7 @@
 [
 "multiblocks/space_elevator.md",
 "450D96AB634E7D8F",
-"Space Elevator",
+"3. Space Elevator",
 "Tier 9 - UHV"
 ],
 [
@@ -2294,7 +2294,7 @@
 [
 "multiblocks/space_elevator.md",
 "5EB8113C323CFBD5",
-"UIV Emitter and Sensor",
+"2. UIV Emitter and Sensor",
 "Tier 11 - UIV"
 ],
 [
@@ -2312,7 +2312,7 @@
 [
 "multiblocks/space_elevator.md",
 "69625471E6F4B8E6",
-"Space Assembler Module",
+"4. Space Assembler Module",
 "Tier 9 - UHV"
 ],
 [
@@ -2372,13 +2372,13 @@
 [
 "progression/00-steam.md",
 "7E151282B75B046F",
-"Steam Power",
+"13. Steam Power",
 "Tier 0 - Stone Age"
 ],
 [
 "progression/01-lv.md",
 "59173BF27618B570",
-"Electricity",
+"20. Electricity",
 "Tier 0.5 - Steam Age"
 ],
 [
@@ -2396,7 +2396,7 @@
 [
 "progression/03-hv.md",
 "03A7330D720089B0",
-"On to HV",
+"12. On to HV",
 "Tier 2 - MV"
 ],
 [

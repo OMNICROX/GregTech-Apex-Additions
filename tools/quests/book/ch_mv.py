@@ -319,8 +319,9 @@ q('ae2_autocraft', '&e&lAutocrafting', ['ae2:pattern_provider', 'ae2:molecular_a
 q('ae2_cells_mv', '4k and 16k Cells', ['ae2:item_storage_cell_4k', 'ae2:item_storage_cell_16k'], [
     '&bMV.&r Four and sixteen times the space of a 1k cell, still 63 item types each.',
 ], ['ae2_controller'], kind='opt')
-q('ae2_interface', 'Interfaces and P2P', ['ae2:interface', 'ae2:me_p2p_tunnel'], [
+q('ae2_interface', 'Interfaces, P2P and Storage Buses', ['ae2:interface', 'ae2:me_p2p_tunnel', 'ae2:storage_bus'], [
     '&bMV.&r Interfaces keep a machine stocked or link two networks; P2P tunnels carry channels, items, fluids and EU through one cable.',
+    'A storage bus (made with an interface) on a drawer or a super chest lets the network use it without moving anything.',
 ], ['ae2_controller'], kind='opt')
 
 

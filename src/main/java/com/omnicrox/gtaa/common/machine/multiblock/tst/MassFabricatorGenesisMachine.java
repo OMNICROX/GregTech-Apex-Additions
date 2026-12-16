@@ -34,8 +34,11 @@ public class MassFabricatorGenesisMachine extends WorkableElectricMultiblockMach
 
     public static ModifierFunction recipeModifier(@NotNull MetaMachine machine, @NotNull GTRecipe recipe) {
         if (!(machine instanceof MassFabricatorGenesisMachine m)) return ModifierFunction.NULL;
-        int max = m.totalParallel();
-        ModifierFunction par = ApexModifiers.parallel(x -> max, x -> 1.0, 1.0).getModifier(machine, recipe);
+        // UU-Matter: the hatches' parallels. The Matter Fabricator modes: 64 more and a quarter of the time.
+        boolean uu = recipe.recipeType == com.omnicrox.gtaa.common.data.GTAARecipeTypes.MASS_FABRICATOR_GENESIS;
+        int max = uu ? m.totalParallel() : (int) Math.min(Integer.MAX_VALUE, 64L + m.totalParallel());
+        double time = uu ? 1.0 : 0.25;
+        ModifierFunction par = ApexModifiers.parallel(x -> max, x -> time, 1.0).getModifier(machine, recipe);
         if (par == ModifierFunction.NULL) return par;
         return par.andThen(GTRecipeModifiers.OC_PERFECT_SUBTICK.getModifier(machine, par.apply(recipe)));
     }

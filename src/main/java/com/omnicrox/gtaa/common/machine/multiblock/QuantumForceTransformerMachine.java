@@ -66,8 +66,30 @@ public class QuantumForceTransformerMachine extends WorkableElectricMultiblockMa
     }
 
     @Override
+    protected com.gregtechceu.gtceu.api.machine.trait.RecipeLogic createRecipeLogic(Object... args) {
+        return new com.omnicrox.gtaa.common.machine.multiblock.gtnl.VoidableRecipeLogic(this);
+    }
+
+    @Override
     public ManagedFieldHolder getFieldHolder() {
         return MANAGED_FIELD_HOLDER;
+    }
+
+    /** Like {@link #tiered}, with several accepted blocks per tier (GTAA's own block first, shown in previews). */
+    public static TraceabilityPredicate tieredAny(String ctx, Supplier<Block[][]> tiers, String what) {
+        return new TraceabilityPredicate(s -> {
+            Block[][] arr = tiers.get();
+            Block here = s.getBlockState().getBlock();
+            int tier = 0;
+            for (int i = 0; i < arr.length; i++) for (Block b : arr[i]) if (b == here) tier = i + 1;
+            if (tier == 0) return false;
+            Object current = s.getMatchContext().getOrPut(ctx, tier);
+            if (!current.equals(tier)) {
+                s.setError(new PatternStringError(what + " must all be the same tier"));
+                return false;
+            }
+            return true;
+        }, () -> Arrays.stream(tiers.get()).map(t -> BlockInfo.fromBlockState(t[0].defaultBlockState())).toArray(BlockInfo[]::new));
     }
 
     public static TraceabilityPredicate tiered(String ctx, Supplier<Block[]> blocks, String what) {
@@ -251,9 +273,9 @@ public class QuantumForceTransformerMachine extends WorkableElectricMultiblockMa
             if (doNeptunium && !drain(plasma(GTMaterials.Neptunium, amount))) failed = true;
             if (doFermium && !drain(plasma(GTMaterials.Fermium, amount))) failed = true;
             if (failed) {
-                // GT++: running out of plasma voids the run
+                // GT++: running out of plasma voids the run (GTCEu's interruptRecipe would still hand out the outputs)
                 doNeptunium = doFermium = false;
-                getRecipeLogic().interruptRecipe();
+                ((com.omnicrox.gtaa.common.machine.multiblock.gtnl.VoidableRecipeLogic) getRecipeLogic()).voidRun(false);
                 return false;
             }
         }

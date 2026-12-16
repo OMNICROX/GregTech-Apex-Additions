@@ -61,7 +61,7 @@ From the controller's tooltip:
 | Block | Count |
 |---|---|
 | <ItemLink id="gtna:pressure_containment_casing" /> | 461 |
-| <ItemLink id="gtna:radiant_naquadah_alloy_casing" /> | 361 |
+| <ItemLink id="gtapexadditions:radiant_naquadah_alloy_casing" /> | 361 |
 | **Advanced Iridium Plated Machine Casing** | 156 |
 | **Shielded Accelerator Casing** | 96 |
 | <ItemLink id="gtceu:high_power_casing" /> | 96 |

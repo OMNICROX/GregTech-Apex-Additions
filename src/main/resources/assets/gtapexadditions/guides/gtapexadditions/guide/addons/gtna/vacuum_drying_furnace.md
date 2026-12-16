@@ -56,7 +56,7 @@ From the controller's tooltip:
 | Block | Count |
 |---|---|
 | <ItemLink id="gtceu:cupronickel_coil_block" /> | 24 |
-| <ItemLink id="gtna:red_steel_casing" /> | 10 |
+| <ItemLink id="gtapexadditions:red_steel_casing" /> | 10 |
 
 Hatches in the preview (examples: any tier that fits the spot works; the hatch button in the 3D view shows where they can go): <ItemLink id="gtceu:ulv_input_bus" /> x1, <ItemLink id="gtceu:cleaning_maintenance_hatch" /> x1, <ItemLink id="gtceu:ulv_input_hatch" /> x1, <ItemLink id="gtceu:iv_muffler_hatch" /> x1, <ItemLink id="gtmthings:ulv_huge_item_export_bus" /> x1, <ItemLink id="gtceu:ulv_energy_input_hatch" /> x1, <ItemLink id="gtceu:ulv_output_hatch" /> x1
 

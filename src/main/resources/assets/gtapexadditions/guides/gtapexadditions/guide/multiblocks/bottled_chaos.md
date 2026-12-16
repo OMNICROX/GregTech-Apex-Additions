@@ -99,7 +99,7 @@ From the controller's tooltip:
 | **Advanced Iridium Plated Machine Casing** | 2382 |
 | **Iridium-Reinforced Neutronium Casing** | 1392 |
 | <ItemLink id="gtapexadditions:borosilicate_glass" /> | 1342 |
-| <ItemLink id="gtna:radiant_naquadah_alloy_casing" /> | 1115 |
+| <ItemLink id="gtapexadditions:radiant_naquadah_alloy_casing" /> | 1115 |
 | **Neutronium Load-Bearing Casing** | 1057 |
 | **Containment Field Machine Casing** | 813 |
 | **Neutronium Reinforced Borosilicate Glass Block** | 676 |

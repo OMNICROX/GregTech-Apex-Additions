@@ -58,8 +58,8 @@ From the controller's tooltip:
 | Block | Count |
 |---|---|
 | <ItemLink id="gtna:neutronium_stable_casing" /> | 505 |
-| <ItemLink id="gtna:radiant_naquadah_alloy_casing" /> | 345 |
-| <ItemLink id="gtna:molecular_casing" /> | 313 |
+| <ItemLink id="gtapexadditions:radiant_naquadah_alloy_casing" /> | 345 |
+| <ItemLink id="gtapexadditions:molecular_casing" /> | 313 |
 | <ItemLink id="gtna:pressure_containment_casing" /> | 212 |
 | **Antifreeze Heatproof Machine Casing** | 168 |
 | **Ultra High Strength Concrete Floor** | 108 |

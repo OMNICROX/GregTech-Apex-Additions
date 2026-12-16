@@ -1,0 +1,7 @@
+{
+  "name": "dathost-minecraft",
+  "version": "0.1.0",
+  "description": "Lets Claude read the console and logs of a DatHost Minecraft server, send commands, start/stop it and manage its files.",
+  "author": { "name": "OMNICROX" },
+  "keywords": ["dathost", "minecraft", "server", "console"]
+}

@@ -185,12 +185,13 @@ public final class GTAABlockTooltips {
         return new Described(null, "", "");
     }
 
-    private static Block[] FIELD = new Block[0];
+    private static Block[][] FIELD = new Block[0][];
 
     /** Tier of a field generator in the Crystalline Infinitier / Micro SpaceTime Fabricatorio, 0 for other blocks. */
     private static int fieldTier(Block block) {
-        if (FIELD.length == 0) FIELD = com.omnicrox.gtaa.common.machine.multiblock.tst.CrystallineInfinitierMachine.fieldBlocks();
-        for (int i = 0; i < FIELD.length; i++) if (FIELD[i] == block && block != net.minecraft.world.level.block.Blocks.BEDROCK) return i + 1;
+        if (FIELD.length == 0) FIELD = com.omnicrox.gtaa.common.machine.multiblock.tst.CrystallineInfinitierMachine.fieldTiers();
+        if (block == net.minecraft.world.level.block.Blocks.BEDROCK) return 0;
+        for (int i = 0; i < FIELD.length; i++) for (Block b : FIELD[i]) if (b == block) return i + 1;
         return 0;
     }
 

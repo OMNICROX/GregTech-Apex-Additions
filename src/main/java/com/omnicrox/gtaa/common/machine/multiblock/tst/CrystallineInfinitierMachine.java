@@ -49,13 +49,22 @@ public class CrystallineInfinitierMachine extends WorkableElectricMultiblockMach
         return MANAGED_FIELD_HOLDER;
     }
 
-    /** Index + 1 is the field tier. */
+    /** Index + 1 is the field tier; each tier lists the blocks it accepts (GTAA's own Field Generator first). */
+    public static Block[][] fieldTiers() {
+        List<Block[]> out = new ArrayList<>();
+        List<Block> one = new ArrayList<>();
+        add(one, "gtna:containment_field_generator");
+        out.add(one.toArray(Block[]::new));
+        one.clear();
+        add(one, "gtapexadditions:ultimate_containment_field_generator");
+        out.add(one.toArray(Block[]::new));
+        for (int i = 0; i <= 8; i++) out.add(com.omnicrox.gtaa.common.data.GTAACasings.fieldGenerator(1, i));
+        return out.toArray(Block[][]::new);
+    }
+
+    /** The block shown for each tier (index + 1 is the field tier). */
     public static Block[] fieldBlocks() {
-        List<Block> out = new ArrayList<>();
-        add(out, "gtna:containment_field_generator");
-        add(out, "gtapexadditions:ultimate_containment_field_generator");
-        for (int i = 0; i <= 8; i++) add(out, "gtna:stabilisation_field_generator_tier_" + i);
-        return out.toArray(Block[]::new);
+        return java.util.Arrays.stream(fieldTiers()).map(t -> t[0]).toArray(Block[]::new);
     }
 
     private static void add(List<Block> out, String id) {
@@ -64,7 +73,7 @@ public class CrystallineInfinitierMachine extends WorkableElectricMultiblockMach
     }
 
     public static TraceabilityPredicate fieldGenerators() {
-        return QuantumForceTransformerMachine.tiered(CTX, CrystallineInfinitierMachine::fieldBlocks, "Field generators");
+        return QuantumForceTransformerMachine.tieredAny(CTX, CrystallineInfinitierMachine::fieldTiers, "Field generators");
     }
 
     @Override
@@ -88,12 +97,14 @@ public class CrystallineInfinitierMachine extends WorkableElectricMultiblockMach
 
     public static ModifierFunction recipeModifier(@NotNull MetaMachine machine, @NotNull GTRecipe recipe) {
         if (!(machine instanceof CrystallineInfinitierMachine m)) return ModifierFunction.NULL;
-        int parallels = ParallelLogic.getParallelAmount(machine, recipe, m.maxParallel());
+        int cap = com.omnicrox.gtaa.common.machine.multiblock.PowerCap.of(machine, recipe, m.maxParallel(), 1.0 / Math.max(1, m.fieldTier));
+        if (cap <= 0) return ModifierFunction.NULL;
+        int parallels = ParallelLogic.getParallelAmount(machine, recipe, cap);
         if (parallels <= 0) return ModifierFunction.NULL;
         double speed = m.getRecipeType() == GTRecipeTypes.CHEMICAL_BATH_RECIPES ? 1.0 / 16 : 1.0 / 4;
         ModifierFunction base = ModifierFunction.builder()
                 .modifyAllContents(ContentModifier.multiplier(parallels)).parallels(parallels)
-                .durationMultiplier(speed).eutMultiplier(1.0 / Math.max(1, m.fieldTier)).build();
+                .durationMultiplier(speed).eutMultiplier((double) parallels / Math.max(1, m.fieldTier)).build();
         GTRecipe scaled = base.apply(recipe);
         if (scaled == null) return ModifierFunction.NULL;
         var oc = m.fieldTier >= 3 ? GTRecipeModifiers.OC_PERFECT_SUBTICK : GTRecipeModifiers.OC_NON_PERFECT_SUBTICK;

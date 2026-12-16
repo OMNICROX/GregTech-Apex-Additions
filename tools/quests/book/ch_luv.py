@@ -235,10 +235,10 @@ also2('compact_fusion', 'compact_coil')
 
 
 # ================================================================ AE2 in the LuV tree (2026-12-01)
-q('ae2_pattern_buffer', '&dME Pattern Buffer', ['gtceu:me_pattern_buffer', 'gtceu:me_pattern_buffer_proxy'], [
+q('ae2_pattern_buffer', '&dME Pattern Buffer', ['gtceu:me_pattern_buffer'], [
     '&dLuV&r, from the Assembly Line: a pattern provider and input bus in one hatch. Each pattern keeps its own ingredients apart, so one multiblock runs many recipes without mixing them.',
-    'The proxy lets a second multiblock share the same buffer.',
-], ['start', 'hv/ae2_me_hatches'], kind='opt', guide='gregtech/multiblock-basics.md')
+    'The proxy (a ZPM recipe) lets a second multiblock share the same buffer.',
+], ['start', 'ev/ae2_me_hatches'], kind='opt', guide='gregtech/multiblock-basics.md')
 
 
 # ================================================================ Matter Manipulator in LuV (2026-12-01)

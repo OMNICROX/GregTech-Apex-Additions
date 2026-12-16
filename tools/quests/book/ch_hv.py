@@ -304,10 +304,10 @@ q('ilmenite', 'Ilmenite', ['gtceu:raw_ilmenite*16'], [
 
 
 # ================================================================ AE2 in the HV tree (2026-12-01)
-q('ae2_me_hatches', '&6ME Buses and Hatches', ['gtceu:me_input_bus', 'gtceu:me_output_bus', 'gtceu:me_input_hatch', 'gtceu:me_output_hatch'], [
-    '&6HV&r: GregTech\'s own ME parts. A multiblock with an ME input bus pulls what it needs straight from storage; ME output buses and hatches put the products back. No more pipes between your network and your multis.',
-    'The rest of AE2 that is not tied to another tier is HV too: crafting accelerators, 64k cells, the wireless access point, ExtendedAE\'s pattern providers.',
-], ['start', 'mv/ae2_autocraft'], kind='opt', guide='gregtech/multiblock-basics.md')
+q('ae2_me_hatches', '&6AE2 at HV', ['check'], [
+    '&6HV&r: the AE2 parts that are not tied to another tier: crafting accelerators, 64k cells, the wireless access point, ExtendedAE\'s pattern providers.',
+    'GregTech\'s own ME buses and hatches come at EV: they are built on EV buses and hatches.',
+], ['start', 'mv/ae2_autocraft'], kind='opt')
 q('ae2_wireless', 'Wireless Terminal', ['ae2:wireless_access_point', 'ae2wtlib:wireless_universal_terminal'], [
     '&6HV.&r A wireless access point and the universal terminal: crafting, patterns and your storage from anywhere in range.',
 ], ['ae2_me_hatches'], kind='opt')
