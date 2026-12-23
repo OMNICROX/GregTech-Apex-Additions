@@ -37,7 +37,7 @@ public final class PreviewInput {
         long now = System.nanoTime();
         REGIONS.removeIf(r -> now - r.time > FRESH_NS || r.preview == p);
         REGIONS.add(new Region(p, new Matrix4f(g.pose().last().pose()).invert(), now, PreviewPanel.W,
-                PreviewPanel.SLOTS_Y, (x, y, d) -> PreviewPanel.scroll(p, x, y, d)));
+                PreviewPanel.H, (x, y, d) -> PreviewPanel.scroll(p, x, y, d)));
     }
 
     /** a preview drawn with other chrome (the Apex Guide scene) */

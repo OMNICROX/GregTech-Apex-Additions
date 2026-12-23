@@ -80,9 +80,20 @@ public class StructureUpgrader extends Item {
 
     public static void registerEvents() {
         MinecraftForge.EVENT_BUS.register(StructureUpgrader.class);
+        if (net.minecraftforge.fml.ModList.get().isLoaded("ae2")) {
+            MinecraftForge.EVENT_BUS.addListener(MeOrder::onTick);
+            MinecraftForge.EVENT_BUS.addListener(MeOrder::onStopped);
+        }
     }
 
     static final boolean AE2 = net.minecraftforge.fml.ModList.get().isLoaded("ae2");
+    /** dev tests: the Structure tab data as without AE2 */
+    public static volatile boolean TEST_HIDE_AE2;
+
+    /** dev tests: the Configurator screen's extra data for this controller */
+    public static net.minecraft.nbt.CompoundTag extraForTest(ServerPlayer player, IMultiController controller) {
+        return extra(player, controller, controller.isFormed());
+    }
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
@@ -413,7 +424,7 @@ public class StructureUpgrader extends Item {
         // status first: what this machine can't run right now and why
         List<String> status = new ArrayList<>();
         int locked = advisor.powerLocked();
-        if (advisor.recipeCount() > 0) status.add(advisor.recipeCount() + " recipes in this machine" +
+        if (advisor.recipeCount() > 0) status.add(advisor.recipeCount() + (advisor.recipeCount() == 1 ? " recipe" : " recipes") + " in this machine" +
                 (advisor.maxVoltage() > 0 ? "; your energy hatches give up to " +
                         com.gregtechceu.gtceu.api.GTValues.VN[voltageTier(advisor.maxVoltage())] + "." : "."));
         if (locked > 0) status.add(locked + " of them need more power than that.");
@@ -521,6 +532,17 @@ public class StructureUpgrader extends Item {
                 spots.add(n);
             }
             st.put("spots", spots);
+            // AE2: "Order missing from ME" (shown only with AE2; usable only with a linked network that is online)
+            if (AE2 && !TEST_HIDE_AE2) {
+                net.minecraft.nbt.CompoundTag me = new net.minecraft.nbt.CompoundTag();
+                ItemStack meConf = configurator(player);
+                String why = !ConfiguratorME.linked(meConf) ? "Link the Configurator to an ME network first: sneak-use it on any ME block."
+                        : ConfiguratorME.grid(meConf, player.level()) == null ? "The linked ME network is offline, unloaded or in another dimension." : "";
+                me.putString("why", why);
+                var order = MeOrder.tag(player, m.getPos());
+                if (order != null) me.put("order", order);
+                st.put("me", me);
+            }
             t.put("scan", st);
         }
         return t;
@@ -860,6 +882,17 @@ public class StructureUpgrader extends Item {
         return 1;
     }
 
+    /** AE2: order every missing block of an unformed structure from the linked ME network (then shows the screen again) */
+    private static int meOrder(ServerPlayer player, BlockPos cpos) {
+        if (!AE2 || player.distanceToSqr(cpos.getCenter()) > 64 * 64) return 0;
+        if (!(MetaMachine.getMachine(player.level(), cpos) instanceof IMultiController c) || c.isFormed()) return 0;
+        StructureScan scan = StructureScan.of(c);
+        String msg = MeOrder.start(player, cpos, scan.needed());
+        if (!msg.isEmpty()) player.sendSystemMessage(Component.literal(msg).withStyle(ChatFormatting.RED));
+        prompt(player, c);
+        return msg.isEmpty() ? 1 : 0;
+    }
+
     /** staged multis: build stage N from the inventory and say what's still missing */
     private static int buildStage(ServerPlayer player, BlockPos cpos, int st) {
         if (!(MetaMachine.getMachine(player.level(), cpos) instanceof IMultiController c)) return 0;
@@ -1182,6 +1215,8 @@ public class StructureUpgrader extends Item {
                                 BlockPosArgument.getLoadedBlockPos(ctx, "controller"), "pasteall", 0)))
                         .then(Commands.literal("showscan").executes(ctx -> machineAction(ctx.getSource().getPlayerOrException(),
                                 BlockPosArgument.getLoadedBlockPos(ctx, "controller"), "showscan", 0)))
+                        .then(Commands.literal("meorder").executes(ctx -> meOrder(ctx.getSource().getPlayerOrException(),
+                                BlockPosArgument.getLoadedBlockPos(ctx, "controller"))))
                         .then(Commands.literal("fixwrong").executes(ctx -> machineAction(ctx.getSource().getPlayerOrException(),
                                 BlockPosArgument.getLoadedBlockPos(ctx, "controller"), "fixwrong", 0)))
                         .then(Commands.literal("part").then(Commands.argument("part", BlockPosArgument.blockPos())

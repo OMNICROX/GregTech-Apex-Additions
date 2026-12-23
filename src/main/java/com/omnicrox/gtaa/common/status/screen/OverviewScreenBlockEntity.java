@@ -2,13 +2,15 @@ package com.omnicrox.gtaa.common.status.screen;
 
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiController;
+import com.omnicrox.gtaa.common.status.Teams;
 import com.omnicrox.gtaa.common.data.GTAABlocks;
 import com.omnicrox.gtaa.common.network.GTAANetwork;
 import com.omnicrox.gtaa.common.status.MachineState;
 import com.omnicrox.gtaa.common.status.MachineStatus;
 import com.omnicrox.gtaa.common.status.MachineTracker;
 import com.omnicrox.gtaa.common.status.StatusPackets;
-import com.omnicrox.gtaa.common.status.Teams;
+import com.omnicrox.gtaa.common.status.control.ControlCenter;
+import com.omnicrox.gtaa.common.status.control.ControlUnitMachine;
 import com.omnicrox.gtaa.config.GTAACommonConfig;
 
 import net.minecraft.ChatFormatting;
@@ -80,7 +82,7 @@ public class OverviewScreenBlockEntity extends BlockEntity {
     /** the players a screen can be seen by (a seam for the dev test, which uses fake players) */
     public static java.util.function.Function<ServerLevel, List<? extends ServerPlayer>> viewers = ServerLevel::players;
     /** test counters */
-    public int dataBuilds, dataSends, highlights;
+    public int dataBuilds, dataSends, highlights, pagesOpened;
 
     public record Shown(ResourceLocation dim, BlockPos pos) {}
 
@@ -256,6 +258,13 @@ public class OverviewScreenBlockEntity extends BlockEntity {
         setChanged();
     }
 
+    /** 0 = small, 1 = normal, 2 = large */
+    public void setTextScale(int scale) {
+        settings.scale = scale;
+        forceRefresh();
+        sync();
+    }
+
     @Nullable
     public UUID team() {
         return owner == null ? null : Teams.networkOfPlayer(owner);
@@ -344,7 +353,8 @@ public class OverviewScreenBlockEntity extends BlockEntity {
                 BlockPos q = p.relative(d);
                 if (!level.isLoaded(q) || level.getBlockState(q).getBlock() instanceof OverviewScreenBlock) continue;
                 MetaMachine m = MetaMachine.getMachine(level, q);
-                if (m instanceof IMultiController && team.equals(Teams.networkOf(m))) return q;
+                // the screens of a Machine Control Unit show the team list, not the unit itself
+                if (m instanceof IMultiController && !(m instanceof ControlUnitMachine) && team.equals(Teams.networkOf(m))) return q;
             }
         }
         return null;
@@ -536,7 +546,7 @@ public class OverviewScreenBlockEntity extends BlockEntity {
 
     // ---------------------------------------------------------------- interaction (server)
 
-    /** a right-click on the face at a world point: a row -> highlight that machine, the header -> turn the page */
+    /** a right-click on the face at a world point: a row -> that machine's page (or a pointer to it), the header -> turn the page */
     public int click(ServerPlayer player, Vec3 hit) {
         if (!(level instanceof ServerLevel sl)) return ScreenLayout.HIT_NONE;
         ScreenFrame f = frame();
@@ -546,7 +556,7 @@ public class OverviewScreenBlockEntity extends BlockEntity {
         double px = (d.x * f.right().getStepX() + d.y * f.right().getStepY() + d.z * f.right().getStepZ()) * ppb;
         double py = -(d.x * f.up().getStepX() + d.y * f.up().getStepY() + d.z * f.up().getStepZ()) * ppb;
         if (shown.size() == 1 && lastData != null && lastData.contains("one")) {
-            highlight(player, shown.get(0));
+            clicked(player, shown.get(0));
             return 0;
         }
         int h = ScreenLayout.of(gw, gh, settings).hit(px, py);
@@ -557,8 +567,18 @@ public class OverviewScreenBlockEntity extends BlockEntity {
                 force = true;
                 refresh(sl, sl.getGameTime());
             }
-        } else if (h >= 0 && h < shown.size()) highlight(player, shown.get(h));
+        } else if (h >= 0 && h < shown.size()) clicked(player, shown.get(h));
         return h;
+    }
+
+    /** opens the machine's page in the control screen, or points to it (the setting, or the control screen is off) */
+    private void clicked(ServerPlayer player, Shown s) {
+        if (settings.clickPoints || !ControlCenter.allowed(player, worldPosition)) {
+            highlight(player, s);
+            return;
+        }
+        ControlCenter.open(player, worldPosition, net.minecraft.core.GlobalPos.of(ResourceKey.create(Registries.DIMENSION, s.dim()), s.pos()));
+        pagesOpened++;
     }
 
     private void highlight(ServerPlayer player, Shown s) {

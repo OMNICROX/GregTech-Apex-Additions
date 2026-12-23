@@ -182,7 +182,7 @@ public class GtnhPopup extends WidgetGroup {
         if (title != null) {
             Component t = title.get();
             var font = GtnhClient.font();
-            g.drawString(font, t, x + (w - font.width(t)) / 2, y + 6, titleColor, false);
+            g.drawString(font, t, x + (w - font.width(t)) / 2, y + 6, com.omnicrox.gtaa.client.status.GuiSkin.current().onWindow(titleColor), false);
         }
         super.drawInBackground(g, mouseX, mouseY, partialTicks);
         if (closeButton) {

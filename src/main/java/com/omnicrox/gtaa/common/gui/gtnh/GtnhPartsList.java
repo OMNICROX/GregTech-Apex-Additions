@@ -73,8 +73,9 @@ public class GtnhPartsList extends Widget {
             ListTag icons = new ListTag();
             int stacks = 0, slots = 0, tanks = 0;
             long fluid = 0;
+            Object circuit = m instanceof com.gregtechceu.gtceu.api.machine.feature.IHasCircuitSlot cs ? cs.getCircuitInventory() : null;
             for (MachineTrait t : m.getTraits()) {
-                if (t instanceof NotifiableItemStackHandler h && h.getHandlerIO() != IO.NONE) {
+                if (t instanceof NotifiableItemStackHandler h && h.getHandlerIO() != IO.NONE && h != circuit) {
                     for (int i = 0; i < h.getSlots(); i++) {
                         slots++;
                         ItemStack s = h.getStackInSlot(i);

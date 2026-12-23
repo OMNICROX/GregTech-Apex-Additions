@@ -13,7 +13,9 @@ public enum MachineState {
     LOW_VOLTAGE("Voltage too low", 0xFF5555, true),
     WAITING("Waiting", 0xFFAA00, false),
     OFF("Switched off", 0x5555FF, false),
-    UNFORMED("Structure incomplete", 0xFF5555, true);
+    UNFORMED("Structure incomplete", 0xFF5555, true),
+    /** a self-run machine stopped itself (IStatusSource): containment failed, ran out of fuel ... (keep last: ids are saved) */
+    STOPPED("Stopped", 0xFF5555, true);
 
     public final String label;
     public final int color;

@@ -38,6 +38,9 @@ public class GtnhButton extends Widget {
     /** a value picked in the screen (which upgrade, which fuel) that goes to the server with the click */
     protected IntSupplier payload;
     protected BiConsumer<ClickData, Integer> onServerPayload;
+    /** a text picked in the screen (a typed name, an imported colour) that goes to the server with the click */
+    protected Supplier<String> textPayload;
+    protected BiConsumer<ClickData, String> onServerText;
     protected Supplier<Component> label;
     protected float labelScale = 0.8f;
     protected int labelColor = 0xFFFFFF;
@@ -106,6 +109,13 @@ public class GtnhButton extends Widget {
     public GtnhButton onServer(IntSupplier clientPayload, BiConsumer<ClickData, Integer> action) {
         this.payload = clientPayload;
         this.onServerPayload = action;
+        return this;
+    }
+
+    /** like {@link #onServer(IntSupplier, BiConsumer)} with a text (at most 4000 characters) */
+    public GtnhButton onServerText(Supplier<String> clientPayload, BiConsumer<ClickData, String> action) {
+        this.textPayload = clientPayload;
+        this.onServerText = action;
         return this;
     }
 
@@ -201,6 +211,14 @@ public class GtnhButton extends Widget {
                 b.writeVarInt(value);
             });
         }
+        if (onServerText != null) {
+            String text = textPayload.get();
+            String sent = text == null ? "" : text.length() > 4000 ? text.substring(0, 4000) : text;
+            writeClientAction(4, b -> {
+                click.writeToBuf(b);
+                b.writeUtf(sent, 4000);
+            });
+        }
         GtnhClient.clickSound();
         return true;
     }
@@ -211,6 +229,10 @@ public class GtnhButton extends Widget {
         else if (id == 3 && onServerPayload != null) {
             ClickData c = ClickData.readFromBuf(buf);
             onServerPayload.accept(c, buf.readVarInt());
+        }
+        else if (id == 4 && onServerText != null) {
+            ClickData c = ClickData.readFromBuf(buf);
+            onServerText.accept(c, buf.readUtf(4000));
         }
         else super.handleClientAction(id, buf);
     }

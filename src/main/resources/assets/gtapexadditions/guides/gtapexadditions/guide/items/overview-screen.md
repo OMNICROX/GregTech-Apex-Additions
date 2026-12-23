@@ -48,13 +48,15 @@ Machines in unloaded chunks are not listed.
 
 ## Using it
 
-- **Right-click a row:** a light beam and an outline point to that machine for 30 seconds, even through walls.
+- **Right-click a machine:** its page in the [control screen](../multiblocks/machine_control_unit.md): what it does, what is wrong with it,
+  what is in its hatches and buses, and a switch to turn it on or off. "Find" there points to it with a light beam for
+  30 seconds, even through walls. The setting "Click" makes a right-click only point to the machine instead.
 - **Right-click the header:** the right half turns to the next page, the left half back.
 - **Sneak + right-click** with an empty hand or a screwdriver: the settings.
 - **Show one machine anywhere:** sneak + right-click its controller with the Multiblock Configurator, then sneak +
   right-click the screen with it. Or use "Bind to nearest controller" in the settings.
 
-Only your team can change the settings and locate its machines.
+Only your team can change the settings, open its machines' pages and locate them.
 
 ## Settings
 
@@ -67,6 +69,7 @@ Only your team can change the settings and locate its machines.
 | Text size | Small, Normal, Large |
 | Theme | Dark, GTNH grey, Transparent |
 | Redstone | On a problem, or off |
+| Click | Opens the machine's page, or only points to it |
 
 ## Redstone
 

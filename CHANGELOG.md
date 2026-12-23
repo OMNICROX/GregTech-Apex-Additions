@@ -2,6 +2,46 @@
 
 Versions are `main.update.bugfix`. Newest first.
 
+## 0.2.1
+
+### Added
+- **Machine Control Unit** (IV, 2 x 2 x 3, no power needed): a small multiblock with a live wall of four Overview Screens. It
+  switches your team's multiblocks on and off from afar: one by one, all machines of a type, or groups you make yourself.
+  A machine you switch off finishes its run first. Its Power page shows what your multiblocks use and make, with a graph of
+  the last hour and the biggest users. Common config `controlScreen`.
+- **Five screen styles** for the machine screens, the Multiblock Configurator and the Machine Overview: Vanilla Plus,
+  GregTech Steel, Apex Night, Phosphor Terminal and Blueprint. Switch them with the button in the bottom left corner
+  (client config `guiStyle`, `styleButton`).
+- **Overview Screen:** right-click a machine on it to open its page: status and what is wrong, a description, its hatches
+  and buses with their contents, and its switch. A setting brings back the old click that only points to the machine.
+  The Configurator's Machine Overview has a Control button that opens the same screen.
+- **What's wrong?** Press N while you look at a multiblock: the overview opens on it with a plain list of its problems
+  (structure, maintenance, power, full outputs, empty inputs).
+- **Order missing from ME:** the Configurator's Structure tab counts what a structure still needs, takes what you carry and
+  what the linked ME network has in stock, and sends the rest to autocrafting. "Place everything" then builds it from your
+  inventory and the network. Needs Applied Energistics 2.
+- **Big structure viewer:** the "+" on the Multiblock Structure page opens the machine full screen, with the whole block
+  list, a slider for each block group that has tiers, a layer slider, and what fits any block you right-click.
+
+### Changed
+- **High-tier pumps, fluid regulators, conveyors and robot arms are faster.** GregTech stopped speeding them up at LuV. From
+  ZPM on each tier is now 4x faster again, as in GT New Horizons: pumps and regulators from 262,144 mB/t (ZPM) to
+  1,073,741,824 mB/t (OpV), conveyors and robot arms from 32,768 to 134,217,728 items/s. Covers that are already placed keep
+  the rate they were set to: raise the number in their screen. Common config `covers.highTierSpeeds` (same value on server
+  and clients).
+
+### Fixed
+- **Worlds no longer fail to load with "Cannot create a fluidstack from a null fluid"** (GitHub issue #2). It happened when
+  another add-on's material had no plasma; the recipes that need that plasma are now left out.
+- **Multiblock Structure page:** big block counts no longer spill out of their slot (1.2k, 64k), and a long block list scrolls.
+- Compact Fusion Reactors that were switched off while heating up now stop after the run they already paid for.
+- A switched-off machine whose last run was lost (structure broken, run stopped) started new runs and took their inputs. It
+  now stays off.
+- A GregTech machine whose run was stopped partway handed out that run's outputs at once. A stopped run is now lost, as in
+  GT New Horizons.
+- A machine that ran out of power showed "Switched off" after a reload instead of "Not enough power".
+- GregTech's tooltips showed the wrong speed for most conveyors and robot arms (HV and up), and for ZPM pumps and up.
+
 ## 0.2.0
 
 ### Added

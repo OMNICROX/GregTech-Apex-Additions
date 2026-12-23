@@ -38,6 +38,9 @@ public final class RecipeLock {
         /** the recipe it runs, else the last one it finished */
         @Nullable
         ResourceLocation gtaa$lastRun();
+
+        /** GTCEu suspended it for lack of power (saved with the machine) */
+        boolean gtaa$powerFailed();
     }
 
     /** what "lock" would lock to right now */

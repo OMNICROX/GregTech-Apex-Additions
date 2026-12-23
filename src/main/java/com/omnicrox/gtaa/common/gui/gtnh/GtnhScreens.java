@@ -31,6 +31,11 @@ public final class GtnhScreens {
         });
     }
 
+    /** the casing look of a steam machine's screen: 1 bronze, 2 steel (no steel steam multiblocks in this version) */
+    public static int steamTier(com.gregtechceu.gtceu.api.machine.MetaMachine m) {
+        return 1;
+    }
+
     /** the GTNH-style screen for this machine, or null for GregTech Modern's */
     public static ModularUI screenFor(WorkableElectricMultiblockMachine m, Player player) {
         GTAAServerConfig.Screens mode = GTAAServerConfig.screens();

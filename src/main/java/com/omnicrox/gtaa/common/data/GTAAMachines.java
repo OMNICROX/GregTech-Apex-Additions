@@ -1444,5 +1444,6 @@ public class GTAAMachines {
         GTAAGTNLWirelessMachines.init();
         GTAAHeroFabricator.init();
         GTAAGTPPMachines.init();
+        GTAAControlUnit.init();
     }
 }

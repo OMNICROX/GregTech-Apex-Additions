@@ -69,9 +69,20 @@ public record MachineStatus(BlockPos pos, ResourceLocation dimension, String mac
                 maxV = w.isFormed() ? w.getMaxVoltage() : 0;
             } catch (Throwable ignored) {}
         }
+        IStatusSource.Report own = null;
+        if (machine instanceof IStatusSource src && (controller == null || controller.isFormed())) {
+            try {
+                own = src.statusReport();
+            } catch (Throwable ignored) {}
+        }
         if (controller != null && !controller.isFormed()) {
             state = MachineState.UNFORMED;
-            reason = Component.literal("Structure incomplete: use the Multiblock Configurator to see what's missing");
+            reason = Component.literal("Sneak-use a Configurator on it to see what's missing");
+        } else if (own != null) {
+            state = own.state();
+            reason = own.reason();
+            eut = own.eut();
+            if (machine instanceof IRecipeLogicMachine rlm && rlm.getRecipeLogic() != null) locked = RecipeLock.get(rlm.getRecipeLogic());
         } else if (machine instanceof IRecipeLogicMachine rlm && rlm.getRecipeLogic() != null) {
             RecipeLogic logic = rlm.getRecipeLogic();
             locked = RecipeLock.get(logic);
@@ -82,7 +93,7 @@ public record MachineStatus(BlockPos pos, ResourceLocation dimension, String mac
                     reason = Component.literal("Running");
                 }
                 case SUSPEND -> {
-                    if (entry != null && entry.powerFailed) {
+                    if ((entry != null && entry.powerFailed) || (logic instanceof RecipeLock.Holder h && h.gtaa$powerFailed())) {
                         state = MachineState.NO_POWER;
                         reason = Component.literal("Stopped: it ran out of power. Fix the power, then switch it back on.");
                     } else {
@@ -102,6 +113,9 @@ public record MachineStatus(BlockPos pos, ResourceLocation dimension, String mac
                         // a condition it can't meet (coil heat, cleanroom, dimension) stays "Waiting" with GTCEu's reason
                         state = classify(r, MachineState.WAITING);
                         reason = r;
+                    } else if (mufflerBlocked(machine)) { // GTCEu refuses every recipe then and says nothing
+                        state = MachineState.WAITING;
+                        reason = Component.literal("Muffler blocked: the block in front of it must be air");
                     } else {
                         state = MachineState.IDLE;
                         reason = Component.literal(locked != null ? "Waiting for the inputs of its locked recipe" : "Nothing to do");
@@ -113,11 +127,7 @@ public record MachineStatus(BlockPos pos, ResourceLocation dimension, String mac
                 progress = logic.getProgress();
                 duration = logic.getDuration();
                 parallels = Math.max(1, recipe.parallels) * Math.max(1, recipe.batchParallels);
-                try {
-                    var eio = RecipeHelper.getRealEUtWithIO(recipe);
-                    EnergyStack e = eio.stack();
-                    eut = eio.isOutput() ? -e.getTotalEU() : e.getTotalEU();
-                } catch (Throwable ignored) {}
+                eut = eut(recipe);
                 try {
                     for (ItemStack s : RecipeHelper.getInputItems(recipe)) if (in.size() < MAX_STACKS && !s.isEmpty()) in.add(s.copy());
                     for (ItemStack s : RecipeHelper.getOutputItems(recipe)) if (out.size() < MAX_STACKS && !s.isEmpty()) out.add(s.copy());
@@ -132,6 +142,29 @@ public record MachineStatus(BlockPos pos, ResourceLocation dimension, String mac
         ResourceLocation dim = machine.getLevel() == null ? new ResourceLocation("overworld") : machine.getLevel().dimension().location();
         return new MachineStatus(machine.getPos(), dim, id, item, name, state, reason, progress, duration, in, out, fin, fout,
                 eut, maxV, parallels, locked, entry == null ? new MachineTracker.Stats() : entry.stats.copy(machine));
+    }
+
+    /** EU per tick a recipe takes (positive) or makes (negative) */
+    private static long eut(GTRecipe recipe) {
+        try {
+            var eio = RecipeHelper.getRealEUtWithIO(recipe);
+            EnergyStack e = eio.stack();
+            return eio.isOutput() ? -e.getTotalEU() : e.getTotalEU();
+        } catch (Throwable t) {
+            return 0;
+        }
+    }
+
+    /** the same for what a running machine does now, without building a whole snapshot */
+    public static long eut(MetaMachine machine) {
+        if (machine instanceof IStatusSource src) {
+            try {
+                IStatusSource.Report r = src.statusReport();
+                if (r != null) return r.eut();
+            } catch (Throwable ignored) {}
+        }
+        GTRecipe recipe = machine instanceof IRecipeLogicMachine rlm && rlm.getRecipeLogic() != null ? rlm.getRecipeLogic().getLastRecipe() : null;
+        return recipe == null ? 0 : eut(recipe);
     }
 
     /** sorts a GTCEu reason into the cases the screens tell apart, by its translation keys */
@@ -247,5 +280,12 @@ public record MachineStatus(BlockPos pos, ResourceLocation dimension, String mac
             out.add(new FluidStack(fluid, Math.max(1, c.getInt("n"))));
         }
         return out;
+    }
+
+    private static boolean mufflerBlocked(MetaMachine machine) {
+        if (!(machine instanceof com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiController c) || !c.isFormed()) return false;
+        for (var part : c.getParts())
+            if (part instanceof com.gregtechceu.gtceu.api.machine.feature.multiblock.IMufflerMachine m && !m.isFrontFaceFree()) return true;
+        return false;
     }
 }

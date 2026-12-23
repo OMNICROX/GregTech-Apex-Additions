@@ -30,6 +30,14 @@ public class GtnhText extends Widget {
         return new GtnhText(x, y, w, h, () -> c);
     }
 
+    /** text on a popup / window (not on a terminal): dark text turns light in the dark GUI styles (GuiSkin.onWindow) */
+    public GtnhText onWindow() {
+        this.onWindow = true;
+        return this;
+    }
+
+    private boolean onWindow;
+
     public GtnhText color(int color) {
         this.color = color;
         return this;
@@ -68,7 +76,8 @@ public class GtnhText extends Widget {
         Component c = text.get();
         if (c == null) return;
         float s = fit ? GtnhClient.fitScale(c, getSizeWidth(), getSizeHeight(), scale) : scale;
-        GtnhClient.drawWrapped(g, c, getPositionX(), getPositionY(), getSizeWidth(), s, color, center, shadow);
+        int col = onWindow ? com.omnicrox.gtaa.client.status.GuiSkin.current().onWindow(color) : color;
+        GtnhClient.drawWrapped(g, c, getPositionX(), getPositionY(), getSizeWidth(), s, col, center, shadow);
     }
 
     @Override

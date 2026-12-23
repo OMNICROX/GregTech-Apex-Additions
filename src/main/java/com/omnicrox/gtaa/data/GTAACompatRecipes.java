@@ -440,18 +440,18 @@ public final class GTAACompatRecipes {
     private static void godforgeStarter(Consumer<FinishedRecipe> provider) {
         var mat = com.gregtechceu.gtceu.api.GTCEuAPI.materialManager.getMaterial("gtna:celestial_tungsten");
         if (mat == null || mat.isNull()) return;
-        var plasma = mat.getFluid(com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys.PLASMA, 144);
-        var molten = mat.getFluid(144);
+        var plasma = plasmaOf(mat, 144);
+        var molten = mat.hasFluid() && mat.getFluid() != null ? mat.getFluid(144) : net.minecraftforge.fluids.FluidStack.EMPTY;
         var dtpf = com.gregtechceu.gtceu.api.registry.GTRegistries.RECIPE_TYPES.get(
                 new net.minecraft.resources.ResourceLocation("gtna", "plasma_forge"));
-        if (dtpf != null && plasma != null && !plasma.isEmpty())
+        if (dtpf != null && !plasma.isEmpty())
             dtpf.recipeBuilder("gtapexadditions:godforge_starter/celestial_tungsten_plasma")
                     .inputItems(dust, mat)
                     .inputFluids(GTMaterials.Neutronium.getFluid(144))
                     .outputFluids(plasma)
                     .duration(1200).EUt(VA[UIV]).blastFurnaceTemp(10800)
                     .save(provider);
-        if (plasma != null && !plasma.isEmpty() && molten != null && !molten.isEmpty())
+        if (!plasma.isEmpty() && !molten.isEmpty())
             FUSION_RECIPES.recipeBuilder("gtapexadditions:godforge_starter/celestial_tungsten_plasma_fusion")
                     .inputFluids(molten)
                     .inputFluids(GTMaterials.Helium3.getFluid(500))
@@ -771,6 +771,15 @@ public final class GTAACompatRecipes {
         };
     }
 
+    /**
+     * The material's plasma, or an empty stack when it has none (which plasmas exist depends on the add-ons and their versions).
+     * GTCEu's own getFluid(key, amount) throws for a missing one, which stops every world from loading (public issue #2).
+     */
+    private static net.minecraftforge.fluids.FluidStack plasmaOf(com.gregtechceu.gtceu.api.data.chemical.material.Material m, int amount) {
+        var fluid = m.hasFluid() ? m.getFluid(com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys.PLASMA) : null;
+        return fluid == null ? net.minecraftforge.fluids.FluidStack.EMPTY : new net.minecraftforge.fluids.FluidStack(fluid, amount);
+    }
+
     /** GT5-Unofficial's Nuclear Star: 16 Gravi Stars in molten Infinity (UEV), or 64 Nether Stars in Infinity plasma (UIV) */
     private static void nuclearStar(Consumer<FinishedRecipe> provider) {
         var infinity = com.gregtechceu.gtceu.api.GTCEuAPI.materialManager.getMaterial("gtna:infinity");
@@ -784,8 +793,8 @@ public final class GTAACompatRecipes {
         var gtnaPlasma = net.minecraftforge.registries.ForgeRegistries.FLUIDS.getValue(new net.minecraft.resources.ResourceLocation("gtna", "infinity_plasma"));
         var plasma = gtnaPlasma != null && gtnaPlasma != net.minecraft.world.level.material.Fluids.EMPTY
                 ? new net.minecraftforge.fluids.FluidStack(gtnaPlasma, (int) (L * 2))
-                : infinity.getFluid(com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys.PLASMA, (int) (L * 2));
-        if (plasma != null && !plasma.isEmpty())
+                : plasmaOf(infinity, (int) (L * 2));
+        if (!plasma.isEmpty())
             AUTOCLAVE_RECIPES.recipeBuilder("gtapexadditions:nuclear_star_plasma")
                     .inputItems(Items.NETHER_STAR, 64)
                     .inputFluids(plasma)

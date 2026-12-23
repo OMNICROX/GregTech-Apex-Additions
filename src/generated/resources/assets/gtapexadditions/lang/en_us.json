@@ -215,6 +215,7 @@
   "block.gtapexadditions.luv_seed_synthesizer": "§dElite Seed Synthesizer II§r",
   "block.gtapexadditions.lv_seed_hatch": "§7LV§r Seed Hatch",
   "block.gtapexadditions.lv_seed_synthesizer": "Basic Seed Synthesizer §r",
+  "block.gtapexadditions.machine_control_unit": "Machine Control Unit",
   "block.gtapexadditions.machine_overview_screen": "Overview Screen",
   "block.gtapexadditions.magnetic_energy_reaction_furnace": "Magnetic Energy Reaction Furnace",
   "block.gtapexadditions.magnetic_flux_casing": "Magnetic Flux Casing",

@@ -28,6 +28,31 @@ public final class GtnhClient {
             gui.getModularUIGui().setHoverTooltip(lines, ItemStack.EMPTY, null, null);
     }
 
+    /** the client's level (null outside a world). Kept here so common classes never name ClientLevel: a dedicated
+     *  server would fail to verify them ("Attempted to load class ClientLevel for invalid dist") */
+    public static net.minecraft.world.level.Level level() {
+        return Minecraft.getInstance().level;
+    }
+
+    /** the client level's game time, 0 outside a world */
+    public static long gameTime() {
+        var l = Minecraft.getInstance().level;
+        return l == null ? 0 : l.getGameTime();
+    }
+
+    public static void setClipboard(String text) {
+        Minecraft.getInstance().keyboardHandler.setClipboard(text);
+    }
+
+    public static String clipboard() {
+        String s = Minecraft.getInstance().keyboardHandler.getClipboard();
+        return s == null ? "" : s;
+    }
+
+    public static boolean shiftDown() {
+        return net.minecraft.client.gui.screens.Screen.hasShiftDown();
+    }
+
     public static Font font() {
         return Minecraft.getInstance().font;
     }

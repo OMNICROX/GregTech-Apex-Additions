@@ -7,6 +7,7 @@ import com.gregtechceu.gtceu.api.gui.UITemplate;
 import com.gregtechceu.gtceu.api.machine.feature.IOverclockMachine;
 import com.gregtechceu.gtceu.api.machine.feature.IVoidable;
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableElectricMultiblockMachine;
+import com.gregtechceu.gtceu.api.machine.multiblock.WorkableMultiblockMachine;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 
 import com.lowdragmc.lowdraglib.gui.modular.ModularUI;
@@ -45,12 +46,17 @@ public class GtnhMachineUI {
         /** TecTech: grey panel, blue screen, TecTech logo, TecTech buttons */
         TT,
         /** Forge of the Gods (GT5U's GORGE theme): TecTech with the celestial buttons and the gorge logo */
-        GORGE
+        GORGE,
+        /** GT5U's steam multiblocks: bronze or steel panel, slots and logo (by the casings' tier) */
+        STEAM
     }
 
     public static final int W = 198, H = 203, TERMINAL_W = 190, TERMINAL_H = 94, GAP_Y = 98, INV_Y = 120;
 
-    public final WorkableElectricMultiblockMachine machine;
+    public final WorkableMultiblockMachine machine;
+    /** the same machine when it runs on EU (batch mode and the overclock panel need it), else null */
+    @org.jetbrains.annotations.Nullable
+    public final WorkableElectricMultiblockMachine electric;
     public final Player player;
     public final Style style;
     private final WidgetGroup root = new WidgetGroup(0, 0, W, H);
@@ -63,11 +69,32 @@ public class GtnhMachineUI {
     public final GtnhStatusStrip strip;
     private final java.util.Map<Integer, GtnhButton> keys = new java.util.LinkedHashMap<>();
 
-    public GtnhMachineUI(WorkableElectricMultiblockMachine machine, Player player, Style style) {
+    /** the panel, popup, slot and logo textures of this screen (steam: bronze or steel) */
+    private final IGuiTexture panelTex, popupTex, slotTex, logoTex;
+
+    public GtnhMachineUI(WorkableMultiblockMachine machine, Player player, Style style) {
         this.machine = machine;
+        this.electric = machine instanceof WorkableElectricMultiblockMachine e ? e : null;
         this.player = player;
         this.style = style;
-        root.addWidget(new ImageWidget(0, 0, W, H, GtnhTex.PANEL));
+        if (style == Style.STEAM) {
+            // the casings' tier (1 bronze, 2 steel) is worked out on the server: keep it in step with the screen
+            GtnhButton tier = GtnhButton.of(0, 0);
+            tier.sync(() -> GtnhScreens.steamTier(machine));
+            tier.setVisible(false);
+            root.addWidget(tier);
+            java.util.function.IntSupplier steel = tier::state;
+            panelTex = new SkinnedTexture("panel", GtnhTex.steam(GtnhTex.PANEL_BRONZE, GtnhTex.PANEL_STEEL, steel));
+            popupTex = new SkinnedTexture("popup", GtnhTex.steam(GtnhTex.PANEL_BRONZE, GtnhTex.PANEL_STEEL, steel));
+            slotTex = new SkinnedTexture("slot", GtnhTex.steam(GtnhTex.SLOT_BRONZE, GtnhTex.SLOT_STEEL, steel));
+            logoTex = GtnhTex.steam(GtnhTex.LOGO_BRONZE, GtnhTex.LOGO_STEEL, steel);
+        } else {
+            panelTex = GtnhTex.PANEL;
+            popupTex = GtnhTex.POPUP;
+            slotTex = GtnhTex.SLOT;
+            logoTex = style == Style.GORGE ? GtnhTex.LOGO_GORGE : style == Style.TT ? GtnhTex.LOGO_TT : GtnhTex.LOGO_GT;
+        }
+        root.addWidget(new ImageWidget(0, 0, W, H, panelTex));
         statusData = new GtnhData(() -> {
             net.minecraft.nbt.CompoundTag t = new net.minecraft.nbt.CompoundTag();
             t.put("s", com.omnicrox.gtaa.common.status.MachineStatus.of(machine).save());
@@ -87,7 +114,12 @@ public class GtnhMachineUI {
     }
 
     public boolean tt() {
-        return style != Style.GT;
+        return style == Style.TT || style == Style.GORGE;
+    }
+
+    /** the slot background of this screen (bronze / steel for steam machines) */
+    public IGuiTexture slotTexture() {
+        return slotTex;
     }
 
     /** the background of this style's 18 px buttons */
@@ -110,7 +142,6 @@ public class GtnhMachineUI {
     /** the terminal with the machine's own display text (server side, synced) and its clickable [buttons] */
     public GtnhMachineUI terminal(Consumer<List<Component>> text, BiConsumer<String, ClickData> click) {
         DraggableScrollableWidgetGroup screen = new DraggableScrollableWidgetGroup(4, 4, TERMINAL_W, TERMINAL_H - STRIP_H)
-                .setBackground(tt() ? GtnhTex.SCREEN_TT : GtnhTex.TERMINAL_GT)
                 .setYScrollBarWidth(2)
                 .setYBarStyle(null, new ColorRectTexture(tt() ? 0x8844AAFF : 0x88FFFFFF));
         ComponentPanelWidget panel = new ComponentPanelWidget(4, 4, text)
@@ -120,21 +151,27 @@ public class GtnhMachineUI {
         screen.addWidget(panel);
         // the terminal's background under the strip too
         root.addWidget(new ImageWidget(4, 4 + TERMINAL_H - STRIP_H, TERMINAL_W, STRIP_H, tt() ? GtnhTex.SCREEN_TT : GtnhTex.TERMINAL_GT));
+        root.addWidget(new ImageWidget(4, 4, TERMINAL_W, TERMINAL_H - STRIP_H, tt() ? GtnhTex.SCREEN_TT : GtnhTex.TERMINAL_GT));
+        if (logo) {
+            // dimmed logo in the terminal's bottom right corner, above the status strip and behind the text (long lines reach it)
+            int lx = 4 + TERMINAL_W - 6 - 18, ly = 4 + TERMINAL_H - STRIP_H - 4 - 18;
+            root.addWidget(new ImageWidget(lx, ly, 18, 18, logoTex));
+            root.addWidget(new ImageWidget(lx, ly, 18, 18, new ColorRectTexture(0x90000000)));
+        }
         root.addWidget(screen);
         root.addWidget(strip);
-        if (!logo) return this;
-        // logo in the terminal's bottom right corner, above the status strip
-        IGuiTexture logoTex = style == Style.GORGE ? GtnhTex.LOGO_GORGE : style == Style.TT ? GtnhTex.LOGO_TT : GtnhTex.LOGO_GT;
-        root.addWidget(new ImageWidget(4 + TERMINAL_W - 6 - 18, 4 + TERMINAL_H - STRIP_H - 4 - 18, 18, 18, logoTex));
         return this;
     }
 
     /** the machine's name on top (white), then its display text */
     public GtnhMachineUI terminal() {
+        var display = machine instanceof com.gregtechceu.gtceu.api.machine.feature.multiblock.IDisplayUIMachine d ? d : null;
         return terminal(list -> {
             list.add(Component.translatable(machine.getBlockState().getBlock().getDescriptionId()).withStyle(ChatFormatting.WHITE));
-            machine.addDisplayText(list);
-        }, machine::handleDisplayClick);
+            if (display != null) display.addDisplayText(list);
+        }, (id, click) -> {
+            if (display != null) display.handleDisplayClick(id, click);
+        });
     }
 
     /** the power switch in the button column (GT5U's default column) */
@@ -212,6 +249,7 @@ public class GtnhMachineUI {
 
     /** popups go on top of everything else, whenever they are added */
     public <T extends GtnhPopup> T popup(T p) {
+        if (style == Style.STEAM) p.panel(popupTex);
         late.add(p);
         return p;
     }
@@ -239,6 +277,7 @@ public class GtnhMachineUI {
     }
 
     public GtnhButton batchMode() {
+        WorkableElectricMultiblockMachine machine = electric;
         GtnhButton b = button();
         b.sync(() -> machine.isBatchEnabled() ? 1 : 0)
                 .pressed(() -> b.state() == 1)
@@ -326,11 +365,12 @@ public class GtnhMachineUI {
     }
 
     public GtnhButton muffle() {
-        GtnhButton b = GtnhButton.of(0, 0).background(null, null).noHighlight();
-        b.setSize(12, 12);
-        b.overlayInset(0)
+        // on a button of its own: the bare icon was black on a dark world
+        GtnhButton b = button();
+        b.setSize(14, 14);
+        b.overlayInset(1)
                 .sync(() -> machine.isMuffled() ? 1 : 0)
-                .overlay(() -> tt() ? GtnhTex.tt(b.state() == 1 ? "sound_off" : "sound_on") : GtnhTex.gt(b.state() == 1 ? "muffle_on" : "muffle_off"))
+                .overlay(() -> GtnhTex.tt(b.state() == 1 ? "sound_off" : "sound_on")) // TecTech's blue ones: GT5U's are black, unseen in the dark styles
                 .tooltip(() -> List.of(Component.literal(b.state() == 1 ? "Muffled: click to hear the machine" : "Click to muffle the machine")))
                 .onServer(c -> machine.setMuffled(!machine.isMuffled()));
         return b;
@@ -338,7 +378,7 @@ public class GtnhMachineUI {
 
     /** GTNH's power panel: the overclock tier (GTCEu's voltage limit for its overclocks) */
     public GtnhButton overclockPanel() {
-        IOverclockMachine oc = machine;
+        if (!(machine instanceof IOverclockMachine oc)) return null;
         GtnhPopup p = popup(new GtnhPopup((W - 120) / 2, 40, 120, 58)).title("Overclock tier", 0x404040);
         GtnhButton tier = GtnhButton.of(0, 0);
         tier.sync(oc::getOverclockTier);
@@ -366,9 +406,11 @@ public class GtnhMachineUI {
             key(org.lwjgl.glfw.GLFW.GLFW_KEY_V, v);
             gapLeft(v);
         }
-        GtnhButton b = batchMode();
-        key(org.lwjgl.glfw.GLFW.GLFW_KEY_B, b);
-        gapLeft(b);
+        if (electric != null) {
+            GtnhButton b = batchMode();
+            key(org.lwjgl.glfw.GLFW.GLFW_KEY_B, b);
+            gapLeft(b);
+        }
         if (machine.getRecipeTypes().length > 1) {
             GtnhButton m = modeSwitch();
             key(org.lwjgl.glfw.GLFW.GLFW_KEY_M, m);
@@ -410,7 +452,7 @@ public class GtnhMachineUI {
                     var s = strip.status();
                     if (b.state() == 1) {
                         String what = s == null || s.locked() == null ? "?" :
-                                com.omnicrox.gtaa.common.status.RecipeLock.describe(net.minecraft.client.Minecraft.getInstance().level, s.locked());
+                                com.omnicrox.gtaa.common.status.RecipeLock.describe(GtnhClient.level(), s.locked());
                         l.add(Component.literal("Recipe locked: ").append(Component.literal(what).withStyle(ChatFormatting.AQUA)));
                         l.add(Component.literal("Only this recipe runs, and the recipe search is skipped").withStyle(ChatFormatting.GRAY));
                         l.add(Component.literal("Click to unlock").withStyle(ChatFormatting.DARK_GRAY));
@@ -461,7 +503,7 @@ public class GtnhMachineUI {
         for (int i = 0; i <= 32; i++) {
             final int n = i;
             GtnhButton c = GtnhButton.of(4 + (i % 9) * 18, 20 + (i / 9) * 18);
-            c.background(GtnhTex.SLOT, GtnhTex.SLOT)
+            c.background(slotTex, slotTex)
                     .pressed(() -> b.state() == n)
                     .overlay(() -> n == 0 ? GtnhTex.gt("cross") : circuitTexture(n))
                     .tooltip(n == 0 ? "No circuit" : "Circuit " + n)
@@ -510,22 +552,23 @@ public class GtnhMachineUI {
             root.addWidget(new ImageWidget(W - 4 - 18, columnY, 18, 6, GtnhTex.HEAT_SINK));
         }
         com.gregtechceu.gtceu.api.gui.widget.SlotWidget slot = new com.gregtechceu.gtceu.api.gui.widget.SlotWidget(handler, index, 0, 0, true, true);
-        slot.setBackgroundTexture(tt() ? new com.lowdragmc.lowdraglib.gui.texture.GuiTextureGroup(GtnhTex.SLOT, GtnhTex.SLOT_MESH) : GtnhTex.SLOT);
+        slot.setBackgroundTexture(tt() ? new com.lowdragmc.lowdraglib.gui.texture.GuiTextureGroup(slotTex, GtnhTex.SLOT_MESH) : slotTex);
         return column(slot);
     }
 
     // ---------------- build ----------------
 
     public ModularUI build() {
-        if (inventory) root.addWidget(UITemplate.bindPlayerInventory(player.getInventory(), GtnhTex.SLOT, 7, INV_Y + 1, true));
+        if (inventory) root.addWidget(UITemplate.bindPlayerInventory(player.getInventory(), slotTex, 7, INV_Y + 1, true));
         if (muffle) {
             GtnhButton m = muffle();
             if (outsideY > 4) m.setSelfPosition(W + 5, outsideY + 2);
             else m.setSelfPosition(W + 1, 0);
             root.addWidget(m);
         }
+        root.addWidget(new GtnhStyleDeco(strip)); // the style's trimmings (drawing only, same on both sides)
         root.addWidget(new GtnhKeys(keys));
         for (Widget w : late) root.addWidget(w);
-        return new ModularUI(W, H, machine, player).widget(root);
+        return new ModularUI(W, H, (com.lowdragmc.lowdraglib.gui.modular.IUIHolder) machine, player).widget(root);
     }
 }

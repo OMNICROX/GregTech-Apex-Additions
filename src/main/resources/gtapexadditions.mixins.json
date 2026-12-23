@@ -17,7 +17,10 @@
     "MachineTrackMixin",
     "StructureTrackMixin",
     "GtnhScreenMixin",
-    "ChancedOutputCountMixin"
+    "ChancedOutputCountMixin",
+    "PumpRateMixin",
+    "FluidRegulatorRateMixin",
+    "ConveyorRateMixin"
   ],
   "injectors": {
     "defaultRequire": 0

@@ -108,7 +108,8 @@ public class OverviewScreenBlock extends BaseEntityBlock {
     @Override
     public void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moving) {
         super.onPlace(state, level, pos, old, moving);
-        if (!level.isClientSide && !old.is(this)) ScreenGroups.rebuild(level, pos, state, null);
+        // placed, or turned where it stands
+        if (!level.isClientSide && !ScreenGroups.same(old, state)) ScreenGroups.rebuild(level, pos, state, null);
     }
 
     @Override
@@ -205,7 +206,7 @@ public class OverviewScreenBlock extends BaseEntityBlock {
         tip.add(Component.literal("Shows your team's multiblocks: state, why they stopped, progress").withStyle(ChatFormatting.GRAY));
         tip.add(Component.literal("Screens side by side join into one display (up to " + maxW() + " x " + maxH() + ")").withStyle(ChatFormatting.GRAY));
         tip.add(Component.literal("Against a controller it shows that machine large; elsewhere the team list").withStyle(ChatFormatting.GRAY));
-        tip.add(Component.literal("Right-click a row: point to that machine for 30 s").withStyle(ChatFormatting.DARK_AQUA));
+        tip.add(Component.literal("Right-click a machine: its page, with details, on / off and power").withStyle(ChatFormatting.DARK_AQUA));
         tip.add(Component.literal("Right-click the header: next / previous page").withStyle(ChatFormatting.DARK_AQUA));
         tip.add(Component.literal("Sneak + right-click (empty hand or screwdriver): settings").withStyle(ChatFormatting.DARK_AQUA));
         tip.add(Component.literal("Multiblock Configurator: sneak + right-click a controller, then the screen, to show that one")

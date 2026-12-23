@@ -40,6 +40,8 @@ import java.util.TreeMap;
  * recipe: "<id>;items=ns:item*n+ns:item*n;fluids=ns:fluid*mB;circuit=n" or ";auto=<recipe id part>" and the output is logged
  * for 20 s. ";swap=ns:block>ns:block+..." replaces preview blocks before placing; ";mode=<n>" picks the n-th recipe type,
  * ";modeat=<tick>:<n>" switches to it later.
+ * ";rotor=<material>" puts a turbine rotor of that material in a GTNH turbine's controller slot; ";rotors=<material>[*n]" puts n (12)
+ * rotors in the input bus. ";fluids=" fills the input hatches' tanks in part order (spilling over into the next hatch).
  * ";set=field:value+..." sets controller fields by reflection; ";slot=ns:item" fills the controller slot; ";refill" sets the ";fluids=" again every 20 ticks (generators);
  * ";ordered=<recipe id part>" feeds an assembly line recipe input i into bus/hatch i; laser target hatches are kept full too.
  * ";shape=<n>" builds the n-th preview shape (n-th repetition count) instead of the first.
@@ -98,10 +100,12 @@ public final class FormTest {
                     int size = 40;
                     if (GTRegistries.MACHINES.get(new ResourceLocation(SPECS.get(i)[0])) instanceof MultiblockMachineDefinition md0) {
                         var sh = md0.getMatchingShapes();
-                        if (!sh.isEmpty()) {
-                            var b = sh.get(0).getBlocks();
-                            size = Math.max(b.length, Math.max(b[0].length, b[0][0].length)) + 8;
+                        int longest = 0;          // any preview shape can be the one that is built
+                        for (var one : sh) {
+                            var b = one.getBlocks();
+                            longest = Math.max(longest, Math.max(b.length, Math.max(b[0].length, b[0][0].length)));
                         }
+                        if (longest > 0) size = longest + 8;
                     }
                     int x0 = 20000 + SPACING * i;
                     for (int cx = (x0 - 16) >> 4; cx <= (x0 + size) >> 4; cx++)
@@ -238,10 +242,8 @@ public final class FormTest {
                         log("  {} t{} {} {}/{} parallels {} eut {} out={}", SPECS.get(i)[0], t, m.getRecipeLogic().getStatus(),
                                 m.getRecipeLogic().getProgress(), m.getRecipeLogic().getMaxProgress(), last == null ? 0 : last.parallels,
                                 last == null ? 0 : last.getInputEUt(), outputs(m));
-                        if (last != null && System.getenv("GTAA_FORMTEST_STATUS") != null)
-                            log("    status outputs {} / recipe outputs {}", com.omnicrox.gtaa.common.status.MachineStatus.of(m).outputs().stream()
-                                    .map(st -> st + " " + st.getTag()).toList(), com.gregtechceu.gtceu.api.recipe.RecipeHelper.getOutputItems(last).stream()
-                                    .map(st -> st + " " + st.getTag()).toList());
+                        var st = com.omnicrox.gtaa.common.status.MachineStatus.of(m);
+                        if (st != null) log("  {} t{} shown as {}: {} ({} EU/t)", SPECS.get(i)[0], t, st.state(), st.reason().getString(), st.eut());
                     }
                 }
             } else if (t == END + 1) {
@@ -349,6 +351,26 @@ public final class FormTest {
                     log("  slot failed: {}", e.toString());
                 }
             }
+            if (kv[0].equals("rotor") && m instanceof com.omnicrox.gtaa.common.gui.gtnh.GtnhControllerSlot cs) {
+                // ";rotor=<material>": a GregTech turbine rotor of that material in the controller slot (GTNH turbines)
+                var stack = com.gregtechceu.gtceu.common.data.GTItems.TURBINE_ROTOR.asStack();
+                var mat = com.gregtechceu.gtceu.api.GTCEuAPI.materialManager.getMaterial(kv[1]);
+                com.gregtechceu.gtceu.common.item.TurbineRotorBehaviour.getBehaviour(stack).setPartMaterial(stack, mat);
+                cs.gtnhControllerSlot().setStackInSlot(0, stack);
+                log("  controller rotor = {} ({})", stack, mat);
+            }
+            if (kv[0].equals("rotors") && in != null) {
+                // ";rotors=<material>[*n]": n (12) GregTech turbine rotors into the input bus (XL Turbo turbines take them in)
+                String[] a = kv[1].split("\\*");
+                var mat = com.gregtechceu.gtceu.api.GTCEuAPI.materialManager.getMaterial(a[0]);
+                int n = a.length > 1 ? Integer.parseInt(a[1]) : 12;
+                for (int r = 0; r < n && r < in.getInventory().getSlots(); r++) {
+                    var stack = com.gregtechceu.gtceu.common.data.GTItems.TURBINE_ROTOR.asStack();
+                    com.gregtechceu.gtceu.common.item.TurbineRotorBehaviour.getBehaviour(stack).setPartMaterial(stack, mat);
+                    in.getInventory().setStackInSlot(r, stack);
+                }
+                log("  {}: {} {} rotors in the input bus", spec[0], n, mat);
+            }
             if (kv[0].equals("ordered")) feedOrdered(m, spec[0], kv.length > 1 ? kv[1] : "");
             if (kv[0].equals("circuit") && in != null) in.getCircuitInventory().storage.setStackInSlot(0, IntCircuitBehaviour.stack(Integer.parseInt(kv[1])));
             if (kv[0].equals("items") && in != null) {
@@ -364,17 +386,9 @@ public final class FormTest {
                     }
                 }
             }
-            if (kv[0].equals("fluids") && fin != null) {
-                int tank = 0;
-                for (String f : kv[1].split("\\+")) {
-                    String[] a = f.split("\\*");
-                    var fl = ForgeRegistries.FLUIDS.getValue(new ResourceLocation(a[0]));
-                    var storages = fin.tank.getStorages();
-                    if (tank < storages.length) storages[tank++].setFluid(new net.minecraftforge.fluids.FluidStack(fl, Integer.parseInt(a[1])));
-                }
-            }
+            if (kv[0].equals("fluids") && fin != null) feedFluidsOnly(m, new String[] { spec[0], spec[k] });
         }
-        if (in == null) log("  {}: no input bus (parts {})", spec[0], m.getParts().stream().map(p -> p.self().getDefinition().getId().getPath()).toList());
+        if (in == null) log("  {}: no input bus", spec[0]);
         if (fin == null) log("  {}: no input hatch", spec[0]);
         log("  {}: inputs {}", spec[0], inputs(m));
         power(m);
@@ -431,17 +445,25 @@ public final class FormTest {
             }
     }
 
+    /** the fluids go into the input hatches' tanks in part order, spilling over into the next hatch (multi-fluid generators) */
     private static void feedFluidsOnly(WorkableMultiblockMachine m, String[] spec) {
+        List<net.minecraftforge.fluids.FluidStack> want = new ArrayList<>();
+        for (String f : spec[1].substring(7).split("\\+")) {
+            String[] a = f.split("\\*");
+            want.add(new net.minecraftforge.fluids.FluidStack(ForgeRegistries.FLUIDS.getValue(new ResourceLocation(a[0])), Integer.parseInt(a[1])));
+        }
+        int next = 0;
         for (IMultiPart p : m.getParts())
-            if (p instanceof FluidHatchPartMachine h && h.tank.getHandlerIO() == IO.IN && !h.getClass().getSimpleName().contains("AirIntake")) {
-                int tank = 0;
-                for (String f : spec[1].substring(7).split("\\+")) {
-                    String[] a = f.split("\\*");
-                    var fl = ForgeRegistries.FLUIDS.getValue(new ResourceLocation(a[0]));
-                    var storages = h.tank.getStorages();
-                    if (tank < storages.length) storages[tank++].setFluid(new net.minecraftforge.fluids.FluidStack(fl, Integer.parseInt(a[1])));
+            if (p instanceof FluidHatchPartMachine h && h.tank.getHandlerIO() == IO.IN && !h.getClass().getSimpleName().contains("AirIntake")
+                    && !h.getClass().getSimpleName().contains("Steam")) {
+                var storages = h.tank.getStorages();
+                for (int tank = 0; tank < storages.length && next < want.size(); tank++) {
+                    var st = want.get(next++).copy();
+                    st.setAmount((int) Math.min(st.getAmount(), storages[tank].getCapacity()));
+                    storages[tank].setFluid(st);
                 }
-                return;
+                h.tank.onContentsChanged();
+                if (next >= want.size()) return;
             }
     }
 
@@ -500,7 +522,7 @@ public final class FormTest {
         return sum.toString();
     }
 
-    private static void power(WorkableMultiblockMachine m) {
+    static void power(WorkableMultiblockMachine m) {
         for (IMultiPart p : m.getParts())
             if (p instanceof EnergyHatchPartMachine e && e.energyContainer.getHandlerIO() == IO.IN)
                 e.energyContainer.setEnergyStored(e.energyContainer.getEnergyCapacity());
@@ -520,8 +542,10 @@ public final class FormTest {
         return to.hasProperty(prop) ? to.setValue(prop, from.getValue(prop)) : to;
     }
 
+    private static int meInHatches;
     static BlockPos place(ServerLevel level, BlockInfo[][][] blocks, BlockPos at, Block controllerBlock, Map<Block, Block> swap) {
         BlockPos controller = null;
+        meInHatches = 0;
         for (int x = 0; x < blocks.length; x++)
             for (int y = 0; y < blocks[x].length; y++)
                 for (int z = 0; z < blocks[x][y].length; z++) {
@@ -547,6 +571,14 @@ public final class FormTest {
                     else if (path.contains("data_access_hatch") && System.getenv("GTAA_FORMTEST_CREATIVE_DATA") != null)
                         state = com.gregtechceu.gtceu.common.data.machines.GTResearchMachines.CREATIVE_DATA_ACCESS_HATCH.getBlock().defaultBlockState();
                     else if (path.contains("maintenance_hatch")) state = GTMachines.AUTO_MAINTENANCE_HATCH.getBlock().defaultBlockState();
+                    else if (path.endsWith("input_hatch") && !path.contains("steam") && !path.contains("energy") && System.getenv("GTAA_FORMTEST_MEIN") != null) {
+                        // ME input parts; GTAA_FORMTEST_MEIN=one keeps only the first input hatch and fills the rest with GTAA_FORMTEST_MEIN_FILL
+                        if ("one".equals(System.getenv("GTAA_FORMTEST_MEIN")) && meInHatches++ > 0)
+                            state = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(System.getenv("GTAA_FORMTEST_MEIN_FILL"))).defaultBlockState();
+                        else state = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("gtceu", "me_input_hatch")).defaultBlockState();
+                    }
+                    else if ((path.endsWith("input_bus") || path.endsWith("item_import_bus")) && !path.contains("steam") && System.getenv("GTAA_FORMTEST_MEIN") != null)
+                        state = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("gtceu", "me_input_bus")).defaultBlockState();
                     else if (path.endsWith("input_hatch") && !path.contains("steam") && !path.contains("energy")) state = (System.getenv("GTAA_FORMTEST_HATCH9") != null
                             ? GTMachines.FLUID_IMPORT_HATCH_9X : GTMachines.FLUID_IMPORT_HATCH_4X)[GTValues.UV].getBlock().defaultBlockState();
                     else if ((path.endsWith("input_bus") || path.endsWith("item_import_bus")) && !path.contains("steam")) state = GTMachines.ITEM_IMPORT_BUS[GTValues.UV].getBlock().defaultBlockState();

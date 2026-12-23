@@ -106,6 +106,24 @@ public class CompactFusionMachine extends FusionReactorMachine {
                 capableStartup(mk) * Math.min(MAX_ENERGY_HATCHES, hatches) / MAX_ENERGY_HATCHES, 0, 0, 0, 0);
     }
 
+    /**
+     * GTCEu's FusionReactorMachine.onWorking calls setWaiting while it pays a run's start heat. GTCEu turns a pending
+     * switch-off ("suspend after finish") into SUSPEND there and forgets it, but the run goes on and the next one starts:
+     * a reactor switched off while heating up kept running. Found by the 0.3.0 sweep ("off" column: compact_fusion_mk5
+     * made a second run while switched off). The switch-off is put back so the paid run ends and the reactor stops.
+     */
+    @Override
+    public boolean onWorking() {
+        var logic = getRecipeLogic();
+        boolean switchedOff = logic.isSuspendAfterFinish();
+        boolean ok = super.onWorking();
+        if (switchedOff && !logic.isSuspendAfterFinish() && logic.isSuspend()) {
+            logic.setStatus(com.gregtechceu.gtceu.api.machine.trait.RecipeLogic.Status.WORKING);
+            logic.setSuspendAfterFinish(true);
+        }
+        return ok;
+    }
+
     public static ModifierFunction recipeModifier(@NotNull MetaMachine machine, @NotNull GTRecipe recipe) {
         if (!(machine instanceof CompactFusionMachine cf)) return ModifierFunction.NULL;
         // startup / heat checks and energy draw from GTCEu (also rejects recipes above this voltage)

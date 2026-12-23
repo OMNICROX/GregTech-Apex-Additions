@@ -102,11 +102,21 @@ public final class MultiblockPreview {
     /** -1 = as designed, otherwise the tier index for every tier family */
     public int tier = -1;
     public boolean hatches = true;
+    /** true = the layer slider shows everything up to its layer (building order), false = only that layer */
+    public boolean layerUpTo;
+    /** tiers picked for single block groups (big viewer); a group without an entry follows {@link #tier} */
+    private final Map<List<List<Block>>, Integer> groupTier = new HashMap<>();
+    /** the block groups on screen that come in several tiers */
+    private List<List<List<Block>>> groups = List.of();
     /** BlockRenderer6343's camera: horizontal angle, vertical angle (degrees) and distance */
     public float rotH = 50, rotV = 20, distance = 10;
     public boolean highlightHatches;
+    /** first row of the "blocks needed" list shown on the preview page (the list scrolls when it has more rows) */
+    public int partsRow;
     public BlockPos selected;
     private boolean cameraSet;
+    /** big viewer: start as close as the whole structure still fits */
+    public boolean fill;
     private final Set<BlockPos> hatchSpots = new HashSet<>();
     private BlockPos hovered;
 
@@ -185,7 +195,7 @@ public final class MultiblockPreview {
             need = Math.max(need, depth + Math.abs(c.dot(up)) / tanV);
             need = Math.max(need, depth + Math.abs(c.dot(right)) / tanH);
         }
-        distance = (float) Math.max(distance, need);
+        distance = (float) (fill ? need : Math.max(distance, need));
     }
 
     /** middle-drag: move the look-at point in the screen plane (BlockRenderer6343) */
@@ -248,14 +258,56 @@ public final class MultiblockPreview {
                 if (app != null) return BlockInfo.fromBlockState(app);
             } catch (Throwable ignored) {}
         }
-        if (tier >= 0) {
+        if (swapped()) {
             for (List<List<Block>> fam : families()) {
                 if (tierable != null && !tierable.contains(fam)) continue;
-                if (tierIn(fam, b) >= 0) return BlockInfo.fromBlockState(fam.get(Math.min(tier, fam.size() - 1)).get(0).defaultBlockState());
+                if (tierIn(fam, b) < 0) continue;
+                int t = groupTier(fam);
+                return t < 0 ? info : BlockInfo.fromBlockState(fam.get(Math.min(t, fam.size() - 1)).get(0).defaultBlockState());
             }
         }
         return info;
     }
+
+    /** some block is shown in another tier than the preview's own */
+    private boolean swapped() {
+        return tier >= 0 || groupTier.values().stream().anyMatch(t -> t >= 0);
+    }
+
+    /** the block groups of this shape that come in several tiers (coils, field generators, casings ...) */
+    public List<List<List<Block>>> groups() {
+        return groups;
+    }
+
+    /** -1 = as designed */
+    public int groupTier(List<List<Block>> group) {
+        return groupTier.getOrDefault(group, tier);
+    }
+
+    public void setGroupTier(List<List<Block>> group, int t) {
+        t = Math.max(-1, Math.min(group.size() - 1, t));
+        if (t == groupTier(group)) return;
+        groupTier.put(group, t);
+        markDirty();
+    }
+
+    /** one tier for every group (the small page's slider) */
+    public void setTier(int t) {
+        tier = Math.max(-1, Math.min(maxTier - 1, t));
+        groupTier.clear();
+        markDirty();
+    }
+
+    /** "Heating Coil", "Spacetime Compression Field Generator": the words all tiers' names share, or the first name */
+    public static String groupName(List<List<Block>> group) {
+        String[] first = group.get(0).get(0).getName().getString().split(" ");
+        Set<String> common = new LinkedHashSet<>(List.of(first));
+        for (List<Block> t : group) common.retainAll(Set.of(java.util.Arrays.stream(t.get(0).getName().getString().split(" ")).distinct().toArray(String[]::new)));
+        common.removeIf(w -> w.length() < 2 || w.startsWith("("));
+        return common.isEmpty() ? group.get(0).get(0).getName().getString() : String.join(" ", common);
+    }
+
+    private final Map<Integer, Map<BlockPos, TraceabilityPredicate>> learned = new HashMap<>();
 
     private void build() {
         dirty = false;
@@ -341,19 +393,21 @@ public final class MultiblockPreview {
             } catch (Throwable ignored) {}
         }
         // form it, so the hatches take the casing look and we learn what every spot accepts
-        if (controller != null && hatches && tier < 0) {
+        if (controller != null && hatches && !swapped()) {
             try {
                 if (controller.checkPattern() && controller.getPattern() != null &&
                         controller.getPattern().checkPatternAt(controller.getMultiblockState(), true)) {
                     controller.onStructureFormed();
                     Map<BlockPos, TraceabilityPredicate> p = controller.getMultiblockState().getMatchContext().get("predicates");
-                    if (p != null) predicates = new HashMap<>(p);
+                    if (p != null) learned.put(page, predicates = new HashMap<>(p));
                 }
             } catch (Throwable ignored) {}
         }
+        // another tier on screen: the spots still accept what the same shape taught us before
+        if (predicates.isEmpty()) predicates = learned.getOrDefault(page, Map.of());
         // the tier slider only covers blocks the pattern really takes in several tiers
-        if (tierable == null && !predicates.isEmpty()) {
-            tierable = new HashSet<>();
+        if (!predicates.isEmpty()) {
+            if (tierable == null) tierable = new HashSet<>();
             for (var e : predicates.entrySet()) {
                 BlockInfo info = placed.get(e.getKey());
                 if (info == null) continue;
@@ -376,10 +430,16 @@ public final class MultiblockPreview {
             }
         }
         maxTier = 0;
-        for (BlockInfo info : placed.values())
-            for (List<List<Block>> f : fams)
-                if ((tierable == null || tierable.contains(f)) && tierIn(f, info.getBlockState().getBlock()) >= 0)
-                    maxTier = Math.max(maxTier, f.size());
+        Set<Block> kinds = new HashSet<>();
+        for (BlockInfo info : placed.values()) kinds.add(info.getBlockState().getBlock());
+        List<List<List<Block>>> found = new ArrayList<>();
+        for (List<List<Block>> f : fams) {
+            if (tierable != null && !tierable.contains(f) || kinds.stream().noneMatch(b -> tierIn(f, b) >= 0)) continue;
+            // two lists can hold the same block (families come from several sources): one slider per block
+            if (found.stream().noneMatch(o -> kinds.stream().anyMatch(b -> tierIn(f, b) >= 0 && tierIn(o, b) >= 0))) found.add(f);
+            maxTier = Math.max(maxTier, f.size());
+        }
+        groups = List.copyOf(found);
         boxCenter.set((mnX + mxX + 1) / 2f, (mnY + mxY + 1) / 2f, (mnZ + mxZ + 1) / 2f);
         boxMin.set(mnX, mnY, mnZ);
         boxMax.set(mxX + 1, mxY + 1, mxZ + 1);
@@ -445,6 +505,27 @@ public final class MultiblockPreview {
     /** blocks taken out of the scene world while one layer is shown, so their neighbours don't hide its faces */
     private final Map<BlockPos, BlockInfo> hiddenForLayer = new HashMap<>();
 
+    private boolean inLayer(BlockPos p) {
+        int l = p.getY() - minY + 1;
+        return layer == 0 || (layerUpTo ? l <= layer : l == layer);
+    }
+
+    public void setLayerUpTo(boolean upTo) {
+        if (upTo == layerUpTo) return;
+        layerUpTo = upTo;
+        if (layer != 0) applyLayer();
+    }
+
+    /** the blocks of the layer(s) on screen, for "what do I need for this layer" */
+    public List<ItemStack> layerParts() {
+        if (layer == 0) return currentParts();
+        List<BlockInfo> in = new ArrayList<>();
+        for (var e : placed.entrySet()) if (inLayer(e.getKey())) in.add(e.getValue());
+        List<ItemStack> list = count(in, def.get().self());
+        boolean ctrl = in.stream().anyMatch(i -> i.getBlockState().getBlock() == def.get().self());
+        return ctrl ? list : list.subList(1, list.size());
+    }
+
     private void applyLayer() {
         if (renderer == null || world == null) return;
         // put back what the previous layer view took out, then take out everything outside this layer:
@@ -455,11 +536,11 @@ public final class MultiblockPreview {
         hiddenForLayer.clear();
         if (layer != 0) {
             for (BlockPos p : placed.keySet()) {
-                if (p.getY() != minY + layer - 1) hiddenForLayer.put(p, world.removeBlock(p));
+                if (!inLayer(p)) hiddenForLayer.put(p, world.removeBlock(p));
             }
         }
         List<BlockPos> shown = new ArrayList<>();
-        for (BlockPos p : placed.keySet()) if (layer == 0 || p.getY() == minY + layer - 1) shown.add(p);
+        for (BlockPos p : placed.keySet()) if (inLayer(p)) shown.add(p);
         renderer.renderedBlocksMap.clear();
         renderer.addRenderedBlocks(shown, null);
         if (renderer.isUseCache()) renderer.needCompileCache();

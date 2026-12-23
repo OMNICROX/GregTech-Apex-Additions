@@ -30,6 +30,8 @@ public final class ScreenSettings {
     public int scale = 1;
     public int theme;
     public boolean redstone = true;
+    /** a click on a machine: false = opens its page in the control screen, true = only points to it */
+    public boolean clickPoints;
     @Nullable
     public ResourceLocation boundDim;
     @Nullable
@@ -46,6 +48,7 @@ public final class ScreenSettings {
         t.putByte("scale", (byte) scale);
         t.putByte("theme", (byte) theme);
         t.putBoolean("redstone", redstone);
+        t.putBoolean("points", clickPoints);
         if (boundDim != null && boundPos != null) {
             t.putString("bdim", boundDim.toString());
             t.putLong("bpos", boundPos.asLong());
@@ -65,6 +68,7 @@ public final class ScreenSettings {
         s.scale = t.contains("scale") ? clamp(t.getByte("scale"), 2) : 1;
         s.theme = clamp(t.getByte("theme"), THEMES.length - 1);
         s.redstone = !t.contains("redstone") || t.getBoolean("redstone");
+        s.clickPoints = t.getBoolean("points");
         if (t.contains("bdim")) {
             s.boundDim = ResourceLocation.tryParse(t.getString("bdim"));
             s.boundPos = BlockPos.of(t.getLong("bpos"));

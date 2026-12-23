@@ -42,12 +42,17 @@ public class GTAA {
         bus.addGenericListener(MachineDefinition.class, this::registerMachines);
         bus.addListener(this::commonSetup);
         bus.addListener(com.omnicrox.gtaa.client.CompatPacks::onAddPackFinders);
+        if (net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient()) {
+            bus.addListener(com.omnicrox.gtaa.client.status.WhatsWrongKey::onRegisterKeys);
+            net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(com.omnicrox.gtaa.client.status.WhatsWrongKey::onTick);
+        }
         com.omnicrox.gtaa.common.item.AngelRingItem.registerEvents();
         com.omnicrox.gtaa.common.infernal.InfernalMobs.register();
         com.omnicrox.gtaa.common.entity.GTAAEntities.register(bus);
         com.omnicrox.gtaa.common.network.GTAANetwork.register();
         com.omnicrox.gtaa.common.item.StructureUpgrader.registerEvents();
         com.omnicrox.gtaa.common.status.MachineTracker.register();
+        com.omnicrox.gtaa.common.status.control.PowerUse.register();
         if (net.minecraftforge.fml.ModList.get().isLoaded("botania")) com.omnicrox.gtaa.common.compat.BotaniaCompat.init();
         if (net.minecraftforge.fml.ModList.get().isLoaded("botanicadds")) com.omnicrox.gtaa.common.compat.BotanicAdditionsCompat.init(bus);
         net.minecraftforge.fml.ModLoadingContext.get().registerConfig(net.minecraftforge.fml.config.ModConfig.Type.COMMON,

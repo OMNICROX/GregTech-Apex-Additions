@@ -25,7 +25,7 @@ public class OverviewSettingsScreen extends Screen {
     private static final int BG = 0xF20D1124, PANEL = 0xFF161C36, PANEL_HI = 0xFF1F2748, EDGE = 0xFF2C3766,
             GOLD = 0xFFE8B440, GOLD_DIM = 0xFF8A6A26, CYAN = 0xFF6EE0F6, CREAM = 0xFFEEE8D8, MUTED = 0xFF8C93B8,
             GREEN = 0xFF6FE08A, GREEN_BG = 0xFF173A26, RED = 0xFFFF6B6B;
-    private static final int W = 300, ROW = 22;
+    private static final int W = 300, ROW = 17;
 
     private OverviewScreenPackets.Open data;
     private ScreenSettings s;
@@ -53,7 +53,7 @@ public class OverviewSettingsScreen extends Screen {
 
     @Override
     protected void init() {
-        h = 46 + 10 * ROW + 40;
+        h = 38 + 9 * ROW + 72;
         left = (width - W) / 2;
         top = Math.max(4, (height - h) / 2);
     }
@@ -109,6 +109,9 @@ public class OverviewSettingsScreen extends Screen {
         y = cycle(g, mx, my, y, "Redstone", s.redstone ? "On a problem" : "Off", () -> s.redstone = !s.redstone, () -> s.redstone = !s.redstone,
                 "Signal 15 from the back while a listed machine has a problem (out of power, output full, ...)");
 
+        y = cycle(g, mx, my, y, "Click", s.clickPoints ? "Points to the machine" : "Opens the machine's page", () -> s.clickPoints = !s.clickPoints,
+                () -> s.clickPoints = !s.clickPoints, "What a right-click on a machine does: its page (details, on / off, power) or only a beam to it");
+
         // binding
         y += 4;
         g.fill(left + 8, y, left + W - 8, y + 1, EDGE);
@@ -140,15 +143,15 @@ public class OverviewSettingsScreen extends Screen {
     }
 
     private int cycle(GuiGraphics g, int mx, int my, int y, String label, String value, Runnable next, Runnable prev, String tip) {
-        g.drawString(font, label, left + 10, y + 5, CREAM, false);
+        g.drawString(font, label, left + 10, y + 3, CREAM, false);
         int bx = left + 110, bw = W - 120;
         boolean over = in(mx, my, bx, y, bw, ROW - 4);
         g.fill(bx, y, bx + bw, y + ROW - 4, over && data.canEdit() ? PANEL_HI : PANEL);
         g.renderOutline(bx, y, bw, ROW - 4, over ? GOLD : EDGE);
         String v = font.plainSubstrByWidth(value, bw - 30);
-        g.drawString(font, v, bx + (bw - font.width(v)) / 2, y + 5, data.canEdit() ? GOLD : MUTED, false);
-        g.drawString(font, "◀", bx + 4, y + 5, MUTED, false);
-        g.drawString(font, "▶", bx + bw - 10, y + 5, MUTED, false);
+        g.drawString(font, v, bx + (bw - font.width(v)) / 2, y + 3, data.canEdit() ? GOLD : MUTED, false);
+        g.drawString(font, "◀", bx + 4, y + 3, MUTED, false);
+        g.drawString(font, "▶", bx + bw - 10, y + 3, MUTED, false);
         hits.add(new Hit(bx, y, bw / 3, ROW - 4, () -> {
             if (!data.canEdit()) return;
             prev.run();

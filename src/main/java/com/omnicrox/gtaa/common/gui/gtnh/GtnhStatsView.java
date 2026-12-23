@@ -45,17 +45,17 @@ public class GtnhStatsView extends Widget {
         };
         int ly = y;
         for (String[] l : lines) {
-            g.drawString(font, l[0], x, ly, labelColor, false);
-            g.drawString(font, l[1], x + w - font.width(l[1]), ly, valueColor, false);
+            g.drawString(font, l[0], x, ly, com.omnicrox.gtaa.client.status.GuiSkin.current().onWindow(labelColor), false);
+            g.drawString(font, l[1], x + w - font.width(l[1]), ly, com.omnicrox.gtaa.client.status.GuiSkin.current().onWindow(valueColor), false);
             ly += 10;
         }
         ly += 3;
-        g.drawString(font, "Running time, by minute", x, ly, labelColor, false);
+        g.drawString(font, "Running time, by minute", x, ly, com.omnicrox.gtaa.client.status.GuiSkin.current().onWindow(labelColor), false);
         ly += 10;
         com.omnicrox.gtaa.client.status.StatusDraw.graph(g, x, ly, w, 16, st.uptimeHistory, 0x3FBF3F);
         if (mx >= x && mx < x + w && my >= ly && my < ly + 16) hoverTip = List.of(Component.literal("Oldest minute on the left, this minute on the right"));
         ly += 20;
-        g.drawString(font, "Items made, by minute", x, ly, labelColor, false);
+        g.drawString(font, "Items made, by minute", x, ly, com.omnicrox.gtaa.client.status.GuiSkin.current().onWindow(labelColor), false);
         ly += 10;
         float[] items = new float[st.itemHistory.length];
         long max = 1;

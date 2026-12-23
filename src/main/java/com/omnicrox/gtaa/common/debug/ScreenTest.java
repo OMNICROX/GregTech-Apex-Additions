@@ -159,9 +159,13 @@ public final class ScreenTest {
             int hit = B.click(VIEWERS.get(0), at(B, lay.colX(0) + 30, lay.rowY(0) + 6));
             int hitHeader = B.click(VIEWERS.get(0), at(B, lay.w - 10, 6));
             int hitA = A.click(VIEWERS.get(0), at(A, 50, 50));
-            check(hit == 0 && B.highlights == 1, "click on B's row 0 -> row {} ({} highlight)", hit, B.highlights);
+            check(hit == 0 && B.pagesOpened == 1 && B.highlights == 0, "click on B's row 0 -> row {} ({} pages opened)", hit, B.pagesOpened);
+            B.settings.clickPoints = true;
+            B.click(VIEWERS.get(0), at(B, lay.colX(0) + 30, lay.rowY(0) + 6));
+            B.settings.clickPoints = false;
+            check(B.highlights == 1 && B.pagesOpened == 1, "with \"only point\" the click points ({} highlight)", B.highlights);
             check(hitHeader == ScreenLayout.HIT_NEXT_PAGE, "click on B's header right half -> next page ({})", hitHeader);
-            check(hitA == 0 && A.highlights == 1, "click on A -> its machine ({} highlight)", A.highlights);
+            check(hitA == 0 && A.pagesOpened == 1, "click on A -> its machine ({} pages opened)", A.pagesOpened);
             check(B.problem() == false, "no redstone while the machine is fine");
         }
         if (t == 420) {

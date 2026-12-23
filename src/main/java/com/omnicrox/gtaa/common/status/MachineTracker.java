@@ -6,7 +6,6 @@ import com.gregtechceu.gtceu.api.machine.trait.RecipeLogic;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.RecipeHelper;
 
-
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -46,6 +45,8 @@ public final class MachineTracker {
     private static final Map<UUID, Set<MetaMachine>> BY_TEAM = new ConcurrentHashMap<>();
     private static final Map<UUID, Integer> VERSION = new ConcurrentHashMap<>();
     private static final Set<Entry> DIRTY = ConcurrentHashMap.newKeySet();
+    /** machines that run from their own tick (IStatusSource): looked at every second, no event tells us they changed */
+    private static final Set<Entry> SELF_RUN = ConcurrentHashMap.newKeySet();
     /** alerts are worth sending only after a problem lasted this long (ticks) */
     private static final int ALERT_DELAY = 100, ALERT_REPEAT = 1200;
 
@@ -84,6 +85,11 @@ public final class MachineTracker {
         return b.toString();
     }
 
+    /** how many controllers are tracked (the /gtaa report counts them in single player) */
+    public static int count() {
+        return ENTRIES.size();
+    }
+
     @Nullable
     public static Entry entry(MetaMachine machine) {
         return ENTRIES.get(machine);
@@ -93,10 +99,12 @@ public final class MachineTracker {
 
     public static void load(MetaMachine machine) {
         if (machine.isRemote() || !(machine instanceof IMultiController)) return;
+        if (machine instanceof com.omnicrox.gtaa.common.status.control.ControlUnitMachine) return; // it lists the others, not itself
         Entry e = ENTRIES.computeIfAbsent(machine, Entry::new);
         e.team = Teams.networkOf(machine);
         if (e.team != null) BY_TEAM.computeIfAbsent(e.team, k -> ConcurrentHashMap.newKeySet()).add(machine);
         e.stats.start(now());
+        if (machine instanceof IStatusSource) SELF_RUN.add(e);
         mark(e);
     }
 
@@ -105,6 +113,7 @@ public final class MachineTracker {
         Entry e = ENTRIES.remove(machine);
         if (e == null) return;
         DIRTY.remove(e);
+        SELF_RUN.remove(e);
         if (e.team != null) {
             Set<MetaMachine> s = BY_TEAM.get(e.team);
             if (s != null) s.remove(machine);
@@ -177,6 +186,11 @@ public final class MachineTracker {
         return team == null ? 0 : VERSION.getOrDefault(team, 0);
     }
 
+    /** every team that has (or had) a loaded controller */
+    public static Set<UUID> teams() {
+        return BY_TEAM.keySet();
+    }
+
     /** the team's loaded controllers (a copy) */
     public static List<MetaMachine> machines(@Nullable UUID team) {
         if (team == null) return List.of();
@@ -185,6 +199,18 @@ public final class MachineTracker {
         List<MetaMachine> out = new ArrayList<>();
         for (MetaMachine m : s) if (!m.isInValid()) out.add(m);
         return out;
+    }
+
+    /** the team's machine whose problem started last, or null when nothing of theirs has a problem */
+    @Nullable
+    public static MetaMachine latestProblem(@Nullable UUID team) {
+        if (team == null) return null;
+        Entry best = null;
+        for (Entry e : ENTRIES.values()) {
+            if (!team.equals(e.team) || !e.state.problem || e.machine.isInValid()) continue;
+            if (best == null || e.problemSince > best.problemSince) best = e;
+        }
+        return best == null ? null : best.machine;
     }
 
     public static List<MachineStatus> statuses(@Nullable UUID team) {
@@ -208,6 +234,7 @@ public final class MachineTracker {
     public static void onTick(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || event.getServer().getTickCount() % 20 != 0) return;
         long now = event.getServer().getTickCount();
+        DIRTY.addAll(SELF_RUN);
         if (!DIRTY.isEmpty()) {
             List<Entry> work = new ArrayList<>(DIRTY);
             DIRTY.clear();

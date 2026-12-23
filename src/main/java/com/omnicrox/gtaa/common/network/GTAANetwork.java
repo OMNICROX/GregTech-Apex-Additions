@@ -34,6 +34,8 @@ public final class GTAANetwork {
                 PersonalSpacePacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         com.omnicrox.gtaa.common.status.StatusPackets.register(CHANNEL, 4);
         com.omnicrox.gtaa.common.status.screen.OverviewScreenPackets.register(CHANNEL, 9);
+        com.omnicrox.gtaa.common.status.StatusPackets.registerLate(CHANNEL, 12);
+        com.omnicrox.gtaa.common.status.control.ControlPackets.register(CHANNEL, 70); // 70, 71
     }
 
     /** opens the Personal Space setup screen (floors and times to pick from) */

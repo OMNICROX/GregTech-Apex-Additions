@@ -28,18 +28,24 @@ import java.util.Optional;
 @net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid = com.omnicrox.gtaa.GTAA.MOD_ID, value = net.minecraftforge.api.distmarker.Dist.CLIENT)
 public final class PreviewPanel {
 
-    public static final int W = 170, H = 216;
-    public static final int SX = 0, SY = 12, SW = 170, SH = 138;
+    public static final int W = 170, H = 192; // fits EMI's recipe window (WideRecipeLayout.MAX_H); was 216
+    public static final int SX = 0, SY = 12, SW = 170, SH = 114;
     static final int UNDER = SY + SH + 2, ROW = 13;
     static final int SLIDER_W = 121, SLIDER_H = 12, BTN_W = 20, BTN_H = 12, BTN_RIGHT = 148, BTN_GAP = 22;
     public static final int SLOTS_Y = UNDER + 2 * ROW + 2;
+    /** the "blocks needed" grid: 9 x 2 slots in view, rows scroll; scroll bar in the 8 px right of the slots */
+    static final int PART_COLS = 9, PART_ROWS = 2, PARTS_H = PART_ROWS * 18;
+    static final int BAR_X = PART_COLS * 18 + 2, BAR_W = W - BAR_X - 1;
+
+    /** the "big viewer" button in the title row */
+    static final int BIG_X = W - 11;
 
     private PreviewPanel() {}
 
     private static final java.util.Set<String> LOGGED = new java.util.HashSet<>();
 
     // ---------------- per-frame mouse state (one preview is handled at a time) ----------------
-    enum Target { NONE, ROTATE, ZOOM, PAN, TIER, LAYER }
+    enum Target { NONE, ROTATE, ZOOM, PAN, TIER, LAYER, PARTS }
 
     private static MultiblockPreview owner;
     private static Target target = Target.NONE;
@@ -120,7 +126,8 @@ public final class PreviewPanel {
         handleMouse(p, mc, mx, my);
 
         String name = p.def.getItem().getDescription().getString();
-        g.drawString(font, font.plainSubstrByWidth(name, 150), 1, 2, 0xFF303030, false);
+        g.drawString(font, font.plainSubstrByWidth(name, BIG_X - 4), 1, 2, 0xFF303030, false);
+        drawSmall(g, BIG_X, 0, "+", imx, imy);
         g.fill(SX, SY, SX + SW, SY + SH, 0x30000000);
         g.renderOutline(SX, SY, SW, SH, 0xFF555555);
         if (p.error() != null) {
@@ -169,37 +176,50 @@ public final class PreviewPanel {
             g.drawString(font, sh, SX + SW - 4 - font.width(sh), SY + 3, 0xFFFFFFFF, true);
         }
 
-        // the blocks this shape / tier needs (re-counted whenever the shape or tier changes)
+        // the blocks this shape / tier needs (re-counted whenever the shape or tier changes); 9 x 2 in view, the rest
+        // scrolls by row (wheel over the slots, or drag the bar on the right)
         List<ItemStack> parts = p.currentParts();
         hoveredPart = ItemStack.EMPTY;
-        int n = Math.min(18, parts.size());
+        int maxRow = maxPartsRow(parts.size());
+        p.partsRow = Math.max(0, Math.min(maxRow, p.partsRow));
+        int first = p.partsRow * PART_COLS, n = Math.min(PART_COLS * PART_ROWS, parts.size() - first);
         for (int i = 0; i < n; i++) {
-            int ix = 1 + (i % 9) * 18, iy = SLOTS_Y + 1 + (i / 9) * 18;
-            ItemStack st = parts.get(i);
-            if (i == 17 && parts.size() > 18) st = parts.get(17 + (int) ((System.currentTimeMillis() / 1000) % (parts.size() - 17)));
+            int ix = 1 + (i % PART_COLS) * 18, iy = SLOTS_Y + 1 + (i / PART_COLS) * 18;
+            ItemStack st = parts.get(first + i);
             g.fill(ix - 1, iy - 1, ix + 17, iy + 17, 0xFF8B8B8B);
             g.fill(ix - 1, iy - 1, ix + 17, iy, 0xFF373737);
             g.fill(ix - 1, iy - 1, ix, iy + 17, 0xFF373737);
             g.fill(ix, iy + 16, ix + 17, iy + 17, 0xFFFFFFFF);
             g.fill(ix + 16, iy, ix + 17, iy + 17, 0xFFFFFFFF);
             g.renderItem(st, ix, iy);
-            g.renderItemDecorations(font, st, ix, iy);
+            PartCounts.decorations(g, font, st, ix, iy);
             if (in(mx, my, ix, iy, 16, 16)) {
                 hoveredPart = st;
                 g.fill(ix, iy, ix + 16, iy + 16, 0x80FFFFFF);
             }
         }
+        boolean overBar = maxRow > 0 && in(mx, my, BAR_X, SLOTS_Y, BAR_W, PARTS_H);
+        if (maxRow > 0) drawPartsBar(g, p.partsRow, maxRow, rows(parts.size()), overBar || target == Target.PARTS);
 
         // tooltips
         List<Component> tip = null;
         if (!hoveredPart.isEmpty()) {
             tip = new ArrayList<>(net.minecraft.client.gui.screens.Screen.getTooltipFromItem(mc, hoveredPart));
-            if (hoveredPart.getCount() > 1) tip.add(Component.literal("Needed: " + hoveredPart.getCount()).withStyle(ChatFormatting.YELLOW));
+            if (hoveredPart.getCount() > 1)
+                tip.add(Component.literal("Needed: " + PartCounts.exact(hoveredPart.getCount())).withStyle(ChatFormatting.YELLOW));
             if (SHOW_RECIPES != null) tip.add(Component.literal("Click: recipes, right-click: uses").withStyle(ChatFormatting.DARK_GRAY));
+        }
+        else if (overBar) {
+            int last = Math.min(parts.size(), first + PART_COLS * PART_ROWS);
+            tip = List.of(Component.literal("Blocks " + (first + 1) + "-" + last + " of " + parts.size()),
+                    Component.literal("Scroll over the blocks or drag here to see the rest").withStyle(ChatFormatting.GRAY));
         }
         else if (!hoveredCandidate.isEmpty()) tip = List.of(hoveredCandidate.getHoverName());
         else if (hovered != null && target == Target.NONE) tip = p.tooltip(hovered);
-        if (in(mx, my, btnX(0), btnY(0), BTN_W, BTN_H)) tip = List.of(Component.literal("Toggle hatch position highlight"));
+        if (in(mx, my, BIG_X, 0, 10, BTN_H)) tip = List.of(Component.literal("Open the big viewer"),
+                Component.literal(p.groups().size() > 1 ? "Every block group's tier on its own, layers, the whole block list" :
+                        "Full screen, layers, the whole block list").withStyle(ChatFormatting.GRAY));
+        else if (in(mx, my, btnX(0), btnY(0), BTN_W, BTN_H)) tip = List.of(Component.literal("Toggle hatch position highlight"));
         else if (in(mx, my, btnX(1), btnY(1), BTN_W, BTN_H)) tip = List.of(Component.literal("Reset the view"));
         else if (in(mx, my, btnX(2), btnY(2), BTN_W, BTN_H)) tip = help();
         else if (p.pages() > 1 && in(mx, my, btnX(3), btnY(3), BTN_W, BTN_H))
@@ -214,6 +234,33 @@ public final class PreviewPanel {
         pendingX = (int) Math.floor(gx);
         pendingY = (int) Math.floor(gy);
         pendingFrame = FRAME[0];
+    }
+
+    static int rows(int parts) {
+        return (parts + PART_COLS - 1) / PART_COLS;
+    }
+
+    /** last first-row the list can scroll to (0 = everything fits) */
+    static int maxPartsRow(int parts) {
+        return Math.max(0, rows(parts) - PART_ROWS);
+    }
+
+    /** slim vanilla-style scroll bar next to the slots: dark track, light thumb sized to the part in view */
+    private static void drawPartsBar(GuiGraphics g, int row, int maxRow, int totalRows, boolean hot) {
+        int x0 = BAR_X, x1 = BAR_X + BAR_W, y0 = SLOTS_Y, y1 = SLOTS_Y + PARTS_H;
+        g.fill(x0, y0, x1, y1, 0xFF373737);
+        int thumbH = Math.max(6, PARTS_H * PART_ROWS / Math.max(1, totalRows));
+        int ty = y0 + (int) Math.round((double) (PARTS_H - thumbH) * row / maxRow);
+        g.fill(x0, ty, x1, ty + thumbH, hot ? 0xFFFFFFFF : 0xFFC6C6C6);
+        g.fill(x0 + 1, ty + thumbH - 1, x1, ty + thumbH, 0xFF8B8B8B);
+    }
+
+    /** bar drag: the row under the mouse */
+    private static void setPartsRow(MultiblockPreview p, double my) {
+        int maxRow = maxPartsRow(p.currentParts().size());
+        if (maxRow == 0) return;
+        double frac = (my - SLOTS_Y) / PARTS_H;
+        p.partsRow = (int) Math.max(0, Math.min(maxRow, Math.floor(frac * (maxRow + 1))));
     }
 
     private static List<Component> pendingTip;
@@ -271,7 +318,9 @@ public final class PreviewPanel {
         l.add(Component.literal("Middle-drag: move").withStyle(ChatFormatting.GRAY));
         l.add(Component.literal("Right-click a block: what that spot accepts").withStyle(ChatFormatting.GRAY));
         l.add(Component.literal("Tier / Layer: drag, or scroll over them").withStyle(ChatFormatting.GRAY));
+        l.add(Component.literal("+ : full-screen viewer").withStyle(ChatFormatting.GRAY));
         l.add(Component.literal("H: highlight where hatches can go").withStyle(ChatFormatting.GRAY));
+        l.add(Component.literal("Block list: scroll it when it has more than 2 rows").withStyle(ChatFormatting.GRAY));
         return l;
     }
 
@@ -329,6 +378,10 @@ public final class PreviewPanel {
                 if (!down[0]) target = Target.NONE;
                 else setSlider(p, target, mx);
             }
+            case PARTS -> {
+                if (!down[0]) target = Target.NONE;
+                else setPartsRow(p, my);
+            }
             default -> {}
         }
         System.arraycopy(down, 0, wasDown, 0, 3);
@@ -337,6 +390,11 @@ public final class PreviewPanel {
     }
 
     private static void leftPress(MultiblockPreview p, double mx, double my, boolean inScene) {
+        if (in(mx, my, BIG_X, 0, 10, BTN_H)) {
+            click();
+            Minecraft.getInstance().tell(() -> BigPreviewScreen.open(p.def));
+            return;
+        }
         if (in(mx, my, btnX(0), btnY(0), BTN_W, BTN_H)) {
             p.highlightHatches = !p.highlightHatches;
             click();
@@ -351,6 +409,7 @@ public final class PreviewPanel {
         if (p.pages() > 1 && in(mx, my, btnX(3), btnY(3), BTN_W, BTN_H)) {
             p.page = Math.floorMod(p.page + (mx < btnX(3) + 10 ? -1 : 1), p.pages());
             p.layer = 0;
+            p.partsRow = 0;
             p.markDirty();
             click();
             return;
@@ -367,6 +426,11 @@ public final class PreviewPanel {
         if (in(mx, my, 0, UNDER + ROW * row, SLIDER_W, SLIDER_H)) {
             target = Target.LAYER;
             setSlider(p, target, mx);
+            return;
+        }
+        if (maxPartsRow(p.currentParts().size()) > 0 && in(mx, my, BAR_X, SLOTS_Y, BAR_W, PARTS_H)) {
+            target = Target.PARTS;
+            setPartsRow(p, my);
             return;
         }
         if (inScene) target = Target.ROTATE;
@@ -388,8 +452,7 @@ public final class PreviewPanel {
     private static void setTier(MultiblockPreview p, int t) {
         t = Math.max(-1, Math.min(p.maxTier() - 1, t));
         if (t == p.tier) return;
-        p.tier = t;
-        p.markDirty();
+        p.setTier(t);
     }
 
     /** scroll over the page (local coordinates); true = used */
@@ -409,6 +472,13 @@ public final class PreviewPanel {
         }
         if (in(mx, my, 0, UNDER + ROW * row, SLIDER_W, SLIDER_H)) {
             p.setLayer(p.layer + step);
+            return true;
+        }
+        // over the block list: one row per notch; when it all fits, the viewer gets the wheel (scrolls its page)
+        if (in(mx, my, 0, SLOTS_Y, W, PARTS_H)) {
+            int maxRow = maxPartsRow(p.currentParts().size());
+            if (maxRow == 0) return false;
+            p.partsRow = Math.max(0, Math.min(maxRow, p.partsRow - step));
             return true;
         }
         return in(mx, my, 0, 0, W, SLOTS_Y);

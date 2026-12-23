@@ -31,7 +31,11 @@ import java.util.Map;
 public final class StructureScan {
 
     /** one problem spot: missing = nothing there yet; want = what the build would put there */
-    public record Spot(BlockPos pos, boolean missing, ItemStack want) {}
+    public record Spot(BlockPos pos, boolean missing, ItemStack want, net.minecraft.world.level.block.state.BlockState wantState) {
+        public Spot(BlockPos pos, boolean missing, ItemStack want) {
+            this(pos, missing, want, want.getItem() instanceof BlockItem bi ? bi.getBlock().defaultBlockState() : null);
+        }
+    }
 
     public final List<Spot> spots = new ArrayList<>();
     public int checked;
@@ -80,7 +84,7 @@ public final class StructureScan {
                             } catch (Throwable t) {
                                 ok = true;
                             }
-                            if (!ok) scan.spots.add(new Spot(pos.immutable(), false, firstCandidate(all(pred))));
+                            if (!ok) scan.spots.add(spot(pos.immutable(), false, all(pred)));
                             continue;
                         }
                         // empty: does the spot accept air?
@@ -91,7 +95,7 @@ public final class StructureScan {
                             airOk = false;
                         }
                         if (airOk) continue;
-                        scan.spots.add(new Spot(pos.immutable(), true, firstCandidate(pick(pred, global, layer))));
+                        scan.spots.add(spot(pos.immutable(), true, pick(pred, global, layer)));
                     }
                 }
                 z++;
@@ -143,6 +147,22 @@ public final class StructureScan {
         } catch (Throwable t) {
             return List.of();
         }
+    }
+
+    /** the spot with the block the build would place (its block state as the pattern gives it, for ghost blocks) */
+    private static Spot spot(BlockPos pos, boolean missing, List<BlockInfo> infos) {
+        ItemStack want = firstCandidate(infos);
+        net.minecraft.world.level.block.state.BlockState state = null;
+        if (!want.isEmpty())
+            for (BlockInfo info : infos) {
+                if (info == null || info.getBlockState() == null) continue;
+                if (info.getBlockState().getBlock().asItem() == want.getItem()) {
+                    state = info.getBlockState();
+                    break;
+                }
+            }
+        if (state == null && want.getItem() instanceof BlockItem bi) state = bi.getBlock().defaultBlockState();
+        return new Spot(pos, missing, want, state);
     }
 
     /** the first placeable block of the list, casings before machines */

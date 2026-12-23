@@ -35,8 +35,8 @@ public class GtnhData extends Widget {
 
     /** ticks since the last update reached the client */
     public long age() {
-        var mc = net.minecraft.client.Minecraft.getInstance();
-        return mc.level == null ? 0 : mc.level.getGameTime() - receivedAt;
+        long now = GtnhClient.gameTime();
+        return now == 0 ? 0 : now - receivedAt;
     }
 
     private CompoundTag compute() {
@@ -85,8 +85,7 @@ public class GtnhData extends Widget {
 
     private void stamp() {
         try {
-            var mc = net.minecraft.client.Minecraft.getInstance();
-            receivedAt = mc.level == null ? 0 : mc.level.getGameTime();
+            receivedAt = GtnhClient.gameTime();
         } catch (Throwable ignored) {}
     }
 }

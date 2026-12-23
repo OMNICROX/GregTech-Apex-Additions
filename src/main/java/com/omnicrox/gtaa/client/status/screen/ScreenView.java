@@ -173,6 +173,11 @@ public final class ScreenView {
         headerRun = running + " running";
         headerProb = problems + (problems == 1 ? " problem" : " problems");
         pageText = pages > 1 ? (page + 1) + "/" + pages + " ◀▶" : "";
+        // a narrow screen: shorter words, so the header never runs over the edge
+        int room = layout.w - 2 * ScreenLayout.MARGIN - 6 - (pageText.isEmpty() ? 0 : font.width(pageText) + 8);
+        if (layout.w > 120 && headerWidth(font) > room) header = Integer.toString(total);
+        if (layout.w > 120 && headerWidth(font) > room) headerRun = Integer.toString(running);
+        if (layout.w > 120 && headerWidth(font) > room) headerProb = Integer.toString(problems);
         int colW = layout.colW;
         int nameW = Math.max(20, (int) ((colW - 21) * (s.coords ? 0.55 : 0.45)));
         this.nameW = nameW;
@@ -187,6 +192,10 @@ public final class ScreenView {
             r.reasonFit = r.reason.isEmpty() || r.reason.equals(r.state.label) ? "" : fit(font, r.reason, rest);
             r.lastSecs = Integer.MIN_VALUE;
         }
+    }
+
+    private int headerWidth(net.minecraft.client.gui.Font font) {
+        return font.width(header) + 8 + font.width(headerRun) + (problems > 0 || layout.w > 200 ? 8 + font.width(headerProb) : 0);
     }
 
     private static int[] colours(List<net.minecraftforge.fluids.FluidStack> fl) {

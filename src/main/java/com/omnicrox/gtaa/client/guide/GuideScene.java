@@ -86,6 +86,8 @@ final class GuideScene {
     /** per-scene toggles that GuideNH keeps on the scene, not the structure */
     static final class GuideState {
         boolean showBlocks, logged;
+        /** first row of the block list in view (the list scrolls when it is taller than the scene) */
+        int blocksRow;
         // mouse state is per scene: a page with two scenes must not have them reset each other's drags
         Target target = Target.NONE;
         final boolean[] wasDown = new boolean[3];
@@ -103,7 +105,7 @@ final class GuideScene {
         Vector4f lm = new Vector4f((float) gx, (float) gy, 0, 1).mul(inv);
         double mx = lm.x, my = lm.y;
         int imx = (int) Math.floor(mx), imy = (int) Math.floor(my);
-        PreviewInput.drawn(p, g, w + BAR, totalHeight(p, h), (lx, ly, delta) -> scroll(p, w, h, lx, ly, delta));
+        PreviewInput.drawn(p, g, w + BAR, totalHeight(p, h), (lx, ly, delta) -> scroll(p, st, w, h, lx, ly, delta));
         handleMouse(p, st, mc, w, h, mx, my);
 
         // viewport (GuideNH: near-black panel with a thin border)
@@ -147,18 +149,31 @@ final class GuideScene {
             List<ItemStack> parts = p.currentParts();
             g.fill(1, 1, w - 1, h - 1, 0xE0101014);
             g.drawString(font, "Blocks needed", 5, 5, ApexTheme.TEXT_TITLE, false);
-            int cols = Math.max(1, (w - 10) / 20);
-            for (int i = 0; i < parts.size(); i++) {
+            // used to stop at the scene's bottom edge; now it scrolls by row (wheel over the list)
+            int cols = blockCols(w), visible = blockRows(h), total = (parts.size() + cols - 1) / cols;
+            int maxRow = Math.max(0, total - visible);
+            st.blocksRow = Math.max(0, Math.min(maxRow, st.blocksRow));
+            int first = st.blocksRow * cols, n = Math.min(visible * cols, parts.size() - first);
+            for (int i = 0; i < n; i++) {
                 int ix = 5 + (i % cols) * 20, iy = 17 + (i / cols) * 20;
-                if (iy + 16 > h - 2) break;
-                ItemStack s = parts.get(i);
+                ItemStack s = parts.get(first + i);
                 g.renderItem(s, ix, iy);
-                g.renderItemDecorations(font, s, ix, iy);
+                com.omnicrox.gtaa.client.preview.PartCounts.decorations(g, font, s, ix, iy);
                 if (in(mx, my, ix, iy, 16, 16)) {
                     List<Component> l = new ArrayList<>(net.minecraft.client.gui.screens.Screen.getTooltipFromItem(mc, s));
-                    l.add(Component.literal("Needed: " + s.getCount()).withStyle(ChatFormatting.YELLOW));
+                    l.add(Component.literal("Needed: " + com.omnicrox.gtaa.client.preview.PartCounts.exact(s.getCount()))
+                            .withStyle(ChatFormatting.YELLOW));
                     tip = l;
                 }
+            }
+            if (maxRow > 0) {
+                String more = (first + 1) + "-" + (first + n) + " of " + parts.size();
+                g.drawString(font, more, w - 9 - font.width(more), 5, ApexTheme.TEXT_MUTED, false);
+                int top = 17, bottom = 17 + visible * 20 - 4, trackH = bottom - top;
+                int thumbH = Math.max(6, trackH * visible / total);
+                int ty = top + (int) Math.round((double) (trackH - thumbH) * st.blocksRow / maxRow);
+                g.fill(w - 6, top, w - 3, bottom, 0xFF242430);
+                g.fill(w - 6, ty, w - 3, ty + thumbH, 0xFF1E8EB8);
             }
         }
 
@@ -297,8 +312,23 @@ final class GuideScene {
         }
     }
 
-    /** mouse wheel in local coordinates: zoom over the viewport, step over a slider; true = used */
-    static boolean scroll(MultiblockPreview p, int w, int h, double mx, double my, double delta) {
+    /** block list grid in a scene w wide, h tall: columns, and rows that fit under its title */
+    private static int blockCols(int w) {
+        return Math.max(1, (w - 14) / 20);   // 14: margins + the scroll bar
+    }
+
+    private static int blockRows(int h) {
+        return Math.max(1, (h - 2 - 17 + 4) / 20);
+    }
+
+    /** mouse wheel in local coordinates: zoom over the viewport (or scroll the block list), step over a slider */
+    static boolean scroll(MultiblockPreview p, GuideState st, int w, int h, double mx, double my, double delta) {
+        if (st.showBlocks && in(mx, my, 0, 0, w, h)) {
+            int cols = blockCols(w), total = (p.currentParts().size() + cols - 1) / cols;
+            int maxRow = Math.max(0, total - blockRows(h));
+            st.blocksRow = Math.max(0, Math.min(maxRow, st.blocksRow + (delta > 0 ? -1 : 1)));
+            return true;
+        }
         if (in(mx, my, 0, 0, w, h)) {
             zoom(p, delta);
             return true;

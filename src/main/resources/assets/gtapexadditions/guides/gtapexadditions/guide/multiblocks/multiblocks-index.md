@@ -21,6 +21,7 @@ To see one in 3D, press **U** on its controller in JEI (see [Seeing multiblocks]
 | [Industrial Wire Factory](industrial_wire_factory.md) | IV | Processing |
 | [Zhuhai - Fishing Port](fishing_port.md) | IV | Farming |
 | [Architecture Fabricator](architecture_fabricator.md) | IV | Automation |
+| [Machine Control Unit](machine_control_unit.md) | IV | Automation |
 | [Library of Ruina](library_of_ruina.md) | IV | Farming |
 | [Bloody Hell](bloody_hell.md) | IV | Magic |
 | [Alfheim Teleportation Array](alfheim_teleportation_array.md) | IV | Magic |

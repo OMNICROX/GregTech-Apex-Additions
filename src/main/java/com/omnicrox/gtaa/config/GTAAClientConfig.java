@@ -15,6 +15,8 @@ public final class GTAAClientConfig {
     public static final ForgeConfigSpec.BooleanValue GTNH_STEAM_AGE;
     public static final ForgeConfigSpec.BooleanValue ALERTS, ALERT_SOUND, RECIPE_PANEL, SHORT_NUMBERS, SCREEN_SHORTCUTS;
     public static final ForgeConfigSpec.IntValue OVERVIEW_TEXT_DISTANCE, OVERVIEW_DRAW_DISTANCE;
+    public static final ForgeConfigSpec.EnumValue<GuiStyle> GUI_STYLE;
+    public static final ForgeConfigSpec.BooleanValue STYLE_BUTTON;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -63,6 +65,11 @@ public final class GTAAClientConfig {
         OVERVIEW_DRAW_DISTANCE = b.comment("Overview Screens draw their content up to this many blocks away; further away only the",
                 "glowing panel").defineInRange("overviewScreenDrawDistance", 64, 8, 256);
         b.pop();
+        GUI_STYLE = b.comment("The look of the machine screens, the Multiblock Configurator and the Machine Overview:",
+                "VANILLA_PLUS (Minecraft's grey windows), GREGTECH_STEEL (GT: New Horizons), APEX_NIGHT (dark, Apex colours),",
+                "PHOSPHOR (green terminal) or BLUEPRINT. The GUI Style button in those screens' bottom left corner switches it too.")
+                .defineEnum("guiStyle", GuiStyle.VANILLA_PLUS);
+        STYLE_BUTTON = b.comment("Show the GUI Style button in the bottom left corner of those screens").define("styleButton", true);
         SPEC = b.build();
     }
 

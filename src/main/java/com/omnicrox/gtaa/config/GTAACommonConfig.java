@@ -38,10 +38,12 @@ public final class GTAACommonConfig {
     public static final ForgeConfigSpec.DoubleValue TIME_BOTTLE_VOLUME;
     public static final ForgeConfigSpec.IntValue ETERNITY_BOTTLE_HOURS;
     public static final ForgeConfigSpec.BooleanValue TIME_BOTTLE_DISPENSER;
+    public static final ForgeConfigSpec.BooleanValue CONTROL_SCREEN;
     public static final ForgeConfigSpec.IntValue SCREEN_MAX_WIDTH;
     public static final ForgeConfigSpec.IntValue SCREEN_MAX_HEIGHT;
     public static final ForgeConfigSpec.IntValue SCREEN_UPDATE_RANGE;
     public static final ForgeConfigSpec.IntValue SCREEN_REFRESH_TICKS;
+    public static final ForgeConfigSpec.BooleanValue HIGH_TIER_COVER_SPEEDS;
 
     static {
         ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
@@ -159,6 +161,10 @@ public final class GTAACommonConfig {
                 "while this is off (give it with /give); turning it off keeps the worlds on disk but the portals stop working.")
                 .define("enabled", false);
         b.pop();
+        CONTROL_SCREEN = b.comment("The control screen (Machine Control Unit, a click on an Overview Screen, the Machine Overview's Control",
+                "button): details, remote on / off, machine groups and the power page. Off: the unit does nothing, a click",
+                "on an Overview Screen only points to the machine, and no power history is kept.")
+                .define("controlScreen", true);
         b.push("overviewScreen");
         SCREEN_MAX_WIDTH = b.comment("Overview Screens side by side join into one display up to this many blocks wide.")
                 .defineInRange("maxWidth", 8, 1, 16);
@@ -171,7 +177,22 @@ public final class GTAACommonConfig {
                 "something changed.")
                 .defineInRange("refreshTicks", 20, 5, 200);
         b.pop();
+        b.push("covers");
+        HIGH_TIER_COVER_SPEEDS = b.comment("GTCEu's pumps, fluid regulators, conveyors and robot arms stop getting faster at LuV. true: ZPM and up go on",
+                "getting 4x faster per tier, as in GT New Horizons. false: GTCEu's limits. Needs a restart; use the same",
+                "value on server and clients.")
+                .define("highTierSpeeds", true);
+        b.pop();
         SPEC = b.build();
+    }
+
+    /** pumps, regulators, conveyors and robot arms above LuV are 4x faster per tier (true before the config is loaded) */
+    public static boolean highTierCoverSpeeds() {
+        try {
+            return HIGH_TIER_COVER_SPEEDS.get();
+        } catch (IllegalStateException e) {
+            return true;
+        }
     }
 
     private GTAACommonConfig() {}

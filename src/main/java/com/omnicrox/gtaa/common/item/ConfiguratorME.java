@@ -2,6 +2,7 @@ package com.omnicrox.gtaa.common.item;
 
 import appeng.api.config.Actionable;
 import appeng.api.networking.GridHelper;
+import appeng.api.networking.IGrid;
 import appeng.api.networking.IGridNode;
 import appeng.api.networking.security.IActionSource;
 import appeng.api.stacks.AEItemKey;
@@ -85,6 +86,20 @@ public final class ConfiguratorME {
     /** the linked network's storage, or null when unlinked, unloaded, in another dimension or unpowered */
     @Nullable
     public static MEStorage storage(ItemStack stack, @Nullable Level playerLevel) {
+        IGrid grid = grid(stack, playerLevel);
+        return grid == null ? null : grid.getStorageService().getInventory();
+    }
+
+    /** the linked network, or null when unlinked, unloaded, in another dimension or unpowered */
+    @Nullable
+    public static IGrid grid(ItemStack stack, @Nullable Level playerLevel) {
+        IGridNode node = node(stack, playerLevel);
+        return node == null ? null : node.getGrid();
+    }
+
+    /** the linked ME block's grid node (AE2's crafting calculation looks patterns up through it) */
+    @Nullable
+    public static IGridNode node(ItemStack stack, @Nullable Level playerLevel) {
         if (!linked(stack)) return null;
         CompoundTag t = stack.getTag().getCompound(TAG);
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
@@ -99,7 +114,7 @@ public final class ConfiguratorME {
         IGridNode node = host.getGridNode(null);
         if (node == null) for (Direction d : Direction.values()) if ((node = host.getGridNode(d)) != null) break;
         if (node == null || !node.isActive()) return null;
-        return node.getGrid().getStorageService().getInventory();
+        return node;
     }
 
     /** why the link isn't usable right now (for the screen), or "" when it works */

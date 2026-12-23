@@ -27,6 +27,16 @@ public final class StatusDraw {
 
     private StatusDraw() {}
 
+    /** an item's tooltip as a description: without its name and without the guide's "Hold [G]" line, which only works on an item */
+    public static java.util.List<Component> description(ItemStack stack) {
+        var tip = new java.util.ArrayList<>(stack.getTooltipLines(net.minecraft.client.Minecraft.getInstance().player,
+                net.minecraft.world.item.TooltipFlag.Default.NORMAL));
+        if (!tip.isEmpty()) tip.remove(0);
+        tip.removeIf(c -> c.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t
+                && t.getKey().equals("apexguide.guidebook.HoldToShow"));
+        return tip;
+    }
+
     public static Font font() {
         return Minecraft.getInstance().font;
     }
