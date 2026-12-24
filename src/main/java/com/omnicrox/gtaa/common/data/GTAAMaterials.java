@@ -61,7 +61,7 @@ public class GTAAMaterials {
     }
 
     // for the Beam Crafter's recipes (GT++ / GT New Horizons materials this pack did not have)
-    public static Material NEPTUNIUM_238, DEEP_EARTH_REACTOR_FUEL, ABYSSAL_ALLOY, INACTIVE_COSMIC_SOLDER, BOUNDLESS_COSMIC_SOLDER;
+    public static Material NEPTUNIUM_238, DEEP_EARTH_REACTOR_FUEL, ABYSSAL_ALLOY, INACTIVE_COSMIC_SOLDER, BOUNDLESS_COSMIC_SOLDER, STABALLOY;
     // gtnhlanth's shielding alloy and the gases of its mask chain
     public static Material PERMALLOY, MU_METAL, SILANE, FLUOROFORM, FLUOROFORM_OXYGEN_MIX, NITROGEN_PLASMA_SILANE_MIX;
 
@@ -80,6 +80,16 @@ public class GTAAMaterials {
                 .flags(MaterialFlags.DISABLE_DECOMPOSITION, MaterialFlags.GENERATE_PLATE)
                 .blastTemp(9000, com.gregtechceu.gtceu.api.data.chemical.material.properties.BlastProperty.GasTier.HIGHEST,
                         com.gregtechceu.gtceu.api.GTValues.VA[com.gregtechceu.gtceu.api.GTValues.UHV], 1200)
+                .buildAndRegister();
+        // GT++ MaterialsAlloy STABALLOY: what the Staballoy Construct drops (same id and forms as in GTAA 0.3.0)
+        STABALLOY = new Material.Builder(GTAA.id("staballoy")).langValue("Staballoy").ingot()
+                .liquid(new FluidBuilder().temperature(3723)).color(0x444B42)
+                .iconSet(com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialIconSet.METALLIC)
+                .components(GTMaterials.Uranium238, 9, GTMaterials.Titanium, 1)
+                .flags(MaterialFlags.DISABLE_ALLOY_PROPERTY, MaterialFlags.DISABLE_DECOMPOSITION, MaterialFlags.GENERATE_PLATE, MaterialFlags.GENERATE_DENSE,
+                        MaterialFlags.GENERATE_ROD, MaterialFlags.GENERATE_LONG_ROD, MaterialFlags.GENERATE_BOLT_SCREW, MaterialFlags.GENERATE_GEAR,
+                        MaterialFlags.GENERATE_SMALL_GEAR, MaterialFlags.GENERATE_RING, MaterialFlags.GENERATE_FRAME, MaterialFlags.GENERATE_FOIL)
+                .blastTemp(3723, com.gregtechceu.gtceu.api.data.chemical.material.properties.BlastProperty.GasTier.LOW, 480, 750)
                 .buildAndRegister();
         PERMALLOY = new Material.Builder(GTAA.id("permalloy")).langValue("Permalloy").dust().color(0xC8D7D2)
                 .iconSet(com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialIconSet.METALLIC)

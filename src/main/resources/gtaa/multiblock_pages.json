@@ -1,0 +1,1091 @@
+{
+ "tabs": [
+  {
+   "key": "steam",
+   "title": "Steam",
+   "icon": "gtceu:steam_grinder"
+  },
+  {
+   "key": "ores",
+   "title": "Ores",
+   "icon": "gtapexadditions:ore_processing_factory"
+  },
+  {
+   "key": "smelting",
+   "title": "Smelting",
+   "icon": "gtceu:electric_blast_furnace"
+  },
+  {
+   "key": "shaping",
+   "title": "Metalworking",
+   "icon": "gtapexadditions:industrial_wire_factory"
+  },
+  {
+   "key": "chemistry",
+   "title": "Chemistry",
+   "icon": "gtceu:large_chemical_reactor"
+  },
+  {
+   "key": "assembly",
+   "title": "Assembly",
+   "icon": "gtceu:assembly_line"
+  },
+  {
+   "key": "power",
+   "title": "Power",
+   "icon": "gtceu:steam_large_turbine"
+  },
+  {
+   "key": "atomic",
+   "title": "Fusion",
+   "icon": "gtceu:luv_fusion_reactor"
+  },
+  {
+   "key": "farming",
+   "title": "Farming",
+   "icon": "gtapexadditions:mystical_cultivation_array"
+  },
+  {
+   "key": "space",
+   "title": "Space",
+   "icon": "gtapexadditions:space_elevator"
+  },
+  {
+   "key": "endgame",
+   "title": "Endgame",
+   "icon": "gtapexadditions:miracle_top"
+  },
+  {
+   "key": "other",
+   "title": "Utility",
+   "icon": "gtceu:cleanroom"
+  }
+ ],
+ "types": {
+  "alloy_blast_smelter": "smelting",
+  "alloy_smelter": "smelting",
+  "arc_furnace": "smelting",
+  "assembler": "assembly",
+  "assembly_line": "assembly",
+  "autoclave": "chemistry",
+  "bacterial_vat": "farming",
+  "bender": "shaping",
+  "brewery": "chemistry",
+  "cable_coater": "assembly",
+  "canner": "chemistry",
+  "cell_regulator": "ores",
+  "centrifuge": "chemistry",
+  "chemical_bath": "chemistry",
+  "chemical_plant": "chemistry",
+  "chemical_reactor": "chemistry",
+  "circuit_assembler": "assembly",
+  "coke_oven": "smelting",
+  "coking_factory": "smelting",
+  "combustion_generator": "power",
+  "component_assembly_line": "assembly",
+  "compressor": "shaping",
+  "cracker": "chemistry",
+  "cutter": "shaping",
+  "cyclotron": "atomic",
+  "decay_hastener": "atomic",
+  "desulfurizer": "chemistry",
+  "digester": "ores",
+  "dissolution_tank": "ores",
+  "distillation_tower": "chemistry",
+  "distillery": "chemistry",
+  "electric_blast_furnace": "smelting",
+  "electric_furnace": "smelting",
+  "electric_implosion": "shaping",
+  "electrolyzer": "chemistry",
+  "electromagnetic_separator": "shaping",
+  "epic_coke_oven_t123": "smelting",
+  "extractor": "shaping",
+  "extruder": "shaping",
+  "fermenter": "chemistry",
+  "fishing_pond": "farming",
+  "flotation_cell": "ores",
+  "fluid_heater": "chemistry",
+  "fluid_solidifier": "shaping",
+  "forge_hammer": "shaping",
+  "forming_press": "shaping",
+  "fusion_reactor": "atomic",
+  "gas_turbine": "power",
+  "heat_exchanger": "power",
+  "hp_steam_turbine": "power",
+  "implosion_compressor": "shaping",
+  "industrial_3d_copying": "shaping",
+  "industrial_coke_oven": "smelting",
+  "industrial_rock_breaker": "ores",
+  "industrial_rock_crusher": "ores",
+  "isa_factory": "chemistry",
+  "large_boiler": "power",
+  "large_chemical_reactor": "chemistry",
+  "laser_engraver": "assembly",
+  "lathe": "shaping",
+  "macerator": "ores",
+  "mass_fabrication": "atomic",
+  "matter_fabricator": "atomic",
+  "mega_bricked_steelmaking": "smelting",
+  "milling": "ores",
+  "mixer": "chemistry",
+  "multiblock_dehydrator": "chemistry",
+  "nano_forge": "assembly",
+  "naquadah_reactor": "power",
+  "neutron_activator": "atomic",
+  "neutronium_compression": "shaping",
+  "ore_processing": "ores",
+  "ore_washer": "ores",
+  "packer": "assembly",
+  "pcb_factory": "assembly",
+  "petrochemical_plant": "chemistry",
+  "plasma_generator": "power",
+  "platinum_group_processing": "ores",
+  "polarizer": "shaping",
+  "precise_assembler": "assembly",
+  "primitive_blast_furnace": "smelting",
+  "primitive_brick_kiln": "smelting",
+  "purification_plant": "chemistry",
+  "pyrolyse_oven": "smelting",
+  "rare_earth_centrifuging": "ores",
+  "replicator": "atomic",
+  "research_station": "assembly",
+  "rock_breaker": "ores",
+  "rocket_engine_fuel": "power",
+  "semi_fluid_fuels": "power",
+  "sifter": "ores",
+  "sinopec": "chemistry",
+  "smelting_mixing_furnace": "smelting",
+  "steam_turbine": "power",
+  "supercritical_steam_turbine": "power",
+  "tangshan_steelworks": "smelting",
+  "thermal_centrifuge": "ores",
+  "tree_growth_simulator": "farming",
+  "vacuum_freezer": "smelting",
+  "vacuum_furnace": "smelting",
+  "void_miner": "ores",
+  "wiremill": "shaping",
+  "wood_distillation": "chemistry",
+  "woodcutter": "farming"
+ },
+ "machines": {
+  "gtapexadditions:advanced_hyper_naquadah_reactor": {
+   "tab": "power",
+   "tier": 14,
+   "text": "Naquadah Reactor: Burns Naquadah Fuel with a catalyst for a fixed EU/t per parallel"
+  },
+  "gtapexadditions:aetron_pressor": {
+   "tab": "shaping",
+   "tier": 10,
+   "text": "Extruder: 8 Parallels, 500% Speed, 60% EU Usage"
+  },
+  "gtapexadditions:alfheim_teleportation_array": {
+   "tab": "endgame",
+   "text": "Runs Botania portal, mana infusion and rune altar recipes",
+   "tier": 5
+  },
+  "gtapexadditions:antimatter_forge": {
+   "tab": "atomic",
+   "tier": 10,
+   "text": "Antimatter Forge, SSASS: makes Semi-Stable Antimatter"
+  },
+  "gtapexadditions:antimatter_generator": {
+   "tab": "atomic",
+   "tier": 10,
+   "text": "Antimatter Generator, SLAM: burns Semi-Stable Antimatter for power"
+  },
+  "gtapexadditions:architecture_fabricator": {
+   "tab": "assembly",
+   "tier": 5
+  },
+  "gtapexadditions:beam_crafter": {
+   "tab": "atomic",
+   "tier": 9,
+   "text": "Particle Assembler: makes items from particle beams"
+  },
+  "gtapexadditions:beam_mirror": {
+   "tab": "atomic",
+   "tier": 10,
+   "text": "Turns a particle beam"
+  },
+  "gtapexadditions:beam_splitter": {
+   "tab": "atomic",
+   "tier": 9,
+   "text": "Shares one beam between four outputs"
+  },
+  "gtapexadditions:beam_stabilizer": {
+   "tab": "atomic",
+   "tier": 10,
+   "text": "Keeps a beam steady"
+  },
+  "gtapexadditions:bec_containment_field": {
+   "tab": "atomic",
+   "tier": 12,
+   "text": "BEC Storage, Entangled Condensate Storage: Contained condensate is exposed to all Observation Arrays on its network"
+  },
+  "gtapexadditions:bec_entanglement_apparatus": {
+   "tab": "atomic",
+   "tier": 12,
+   "text": "BEC Generator, Condensate Entangler, Input Hatch: Converts fluids into Entangled Condensate"
+  },
+  "gtapexadditions:bec_maxwell_gate": {
+   "tab": "atomic",
+   "tier": 12,
+   "text": "BEC Diode, Storage Bus: Controls the visibility and flow of condensate in the network"
+  },
+  "gtapexadditions:bec_observation_array": {
+   "tab": "atomic",
+   "tier": 12,
+   "text": "BEC Assembler, Observation Array: Supplies nanites, power and condensate to Bose-Einstein Condensate Teleportation Nodes"
+  },
+  "gtapexadditions:bec_teleportation_node": {
+   "tab": "atomic",
+   "tier": 12,
+   "text": "BEC I/O Node, Input Bus, Output Bus: Teleports items into and out of the Bose-Einstein Condensate Observation Array"
+  },
+  "gtapexadditions:black_hole_compressor": {
+   "tab": "shaping",
+   "tier": 9,
+   "text": "Compressor, Neutronium Compressor: Uses the immense power of the event horizon to compress things"
+  },
+  "gtapexadditions:blood_soul_sacrificial_array": {
+   "tab": "endgame",
+   "tier": 8,
+   "text": "Does the work of a Blood Altar, Alchemy Table and Alchemy Array at once. Needs Blood Magic."
+  },
+  "gtapexadditions:bloody_hell": {
+   "tab": "endgame",
+   "text": "Runs Blood Magic altar, alchemy table and alchemy array recipes",
+   "tier": 5
+  },
+  "gtapexadditions:bottled_chaos": {
+   "tab": "endgame",
+   "tier": 9,
+   "text": "Modularized Machine - Production Chain Processor: Runs whole production chains: raw input in, product out, intermediates stay inside"
+  },
+  "gtapexadditions:bottled_chaos_prototype": {
+   "tab": "endgame",
+   "tier": 8,
+   "text": "Modularized Machine - Production Chain Processor: The small Bottled Chaos: recipes up to UV, no core blocks"
+  },
+  "gtapexadditions:chemical_complex": {
+   "tab": "chemistry",
+   "tier": 10,
+   "text": "Large Chemical Reactor: 8 Parallels, 500% Speed, 60% EU Usage"
+  },
+  "gtapexadditions:circuit_assembly_line": {
+   "tab": "assembly",
+   "tier": 6,
+   "text": "Circuit Assembler: Circuit Assembly Line mode:"
+  },
+  "gtapexadditions:compact_fusion_mk1": {
+   "tab": "atomic",
+   "tier": 7,
+   "text": "Fusion Reactor: 64 + (Machine Tier - Recipe Tier) * 64 Parallels"
+  },
+  "gtapexadditions:compact_fusion_mk2": {
+   "tab": "atomic",
+   "tier": 7,
+   "text": "Fusion Reactor: 64 + (Machine Tier - Recipe Tier) * 64 Parallels"
+  },
+  "gtapexadditions:compact_fusion_mk3": {
+   "tab": "atomic",
+   "tier": 8,
+   "text": "Fusion Reactor: 64 + (Machine Tier - Recipe Tier) * 64 Parallels"
+  },
+  "gtapexadditions:compact_fusion_mk4": {
+   "tab": "atomic",
+   "tier": 10,
+   "text": "Fusion Reactor: 64 + (Machine Tier - Recipe Tier) * 64 Parallels"
+  },
+  "gtapexadditions:compact_fusion_mk5": {
+   "tab": "atomic",
+   "tier": 14,
+   "text": "Fusion Reactor: 64 + (Machine Tier - Recipe Tier) * 64 Parallels"
+  },
+  "gtapexadditions:component_assembly_line": {
+   "tab": "assembly",
+   "tier": 5,
+   "text": "Component Assembler: Assembles basic components (motors, pumps, etc.) in large batches"
+  },
+  "gtapexadditions:compound_distillation_fractionator": {
+   "tab": "chemistry",
+   "tier": 10,
+   "text": "Distillation Tower / Distillery: 8 Parallels, 500% Speed, 60% EU Usage"
+  },
+  "gtapexadditions:compound_extreme_cooling_unit": {
+   "tab": "smelting",
+   "tier": 10,
+   "text": "Vacuum Freezer: 8 Parallels, 500% Speed, 60% EU Usage"
+  },
+  "gtapexadditions:cracker_hub": {
+   "tab": "chemistry",
+   "tier": 10,
+   "text": "Cracker: 8 Parallels, 500% Speed, 60% EU Usage"
+  },
+  "gtapexadditions:crystal_builder": {
+   "tab": "chemistry",
+   "tier": 11,
+   "text": "Autoclave: 8 Parallels, 500% Speed, 60% EU Usage"
+  },
+  "gtapexadditions:crystalline_infinitier": {
+   "tab": "chemistry",
+   "tier": 9,
+   "text": "Autoclave and Chemical Bath recipes with field generator parallels"
+  },
+  "gtapexadditions:divine_isa_forge": {
+   "tab": "endgame",
+   "tier": 12,
+   "text": "Laodeng's Ultimate Creation - Divine Isa Machine (IsaMill & Space Assembler): Isa Lord Certified"
+  },
+  "gtapexadditions:draconic_fusion_crafting": {
+   "tab": "endgame",
+   "tier": 6,
+   "text": "Runs Draconic Evolution fusion crafting recipes"
+  },
+  "gtapexadditions:dyson_sphere_launch_site": {
+   "tab": "space",
+   "tier": 11,
+   "text": "Dyson Sphere Program: Launch Site: Launches Dyson Sphere components into orbit to build a Dyson Sphere"
+  },
+  "gtapexadditions:dyson_sphere_ray_receiving_station": {
+   "tab": "space",
+   "tier": 11,
+   "text": "Dyson Sphere Program: Ray Receiving Station: Receives the high-energy rays sent back by your Dyson Sphere of this star system"
+  },
+  "gtapexadditions:eden_garden": {
+   "tab": "farming",
+   "tier": 7,
+   "text": "Crop Farm: grows any number of seeds without Weed-EX or fertilizer"
+  },
+  "gtapexadditions:electric_implosion_compressor": {
+   "tab": "shaping",
+   "tier": 8,
+   "text": "Implosion Compressor: Runs every Implosion Compressor recipe without explosives"
+  },
+  "gtapexadditions:elven_workshop": {
+   "tab": "endgame",
+   "tier": 4,
+   "text": "Runs Botania by the stack: mana infusion, runes and terrasteel. Needs Botania."
+  },
+  "gtapexadditions:engraving_laser_plant": {
+   "tab": "assembly",
+   "tier": 10,
+   "text": "Laser Engraver: 8 Parallels, 500% Speed, 60% EU Usage"
+  },
+  "gtapexadditions:exothermic_hearth": {
+   "tab": "smelting",
+   "tier": 7,
+   "text": "Blast Furnace, ExH, MEBF, MBF: Parallels: 256"
+  },
+  "gtapexadditions:extreme_craft_center": {
+   "tab": "assembly",
+   "tier": 5,
+   "text": "Runs Extreme Crafting Table recipes automatically"
+  },
+  "gtapexadditions:extreme_electric_furnace": {
+   "tab": "smelting",
+   "tier": 10,
+   "text": "Alloy Smelter: 8 Parallels, 500% Speed, 60% EU Usage"
+  },
+  "gtapexadditions:extreme_entity_crusher": {
+   "tab": "farming",
+   "tier": 2,
+   "text": "Mob Farm: A Hostile Neural Networks Data Model in its model slot picks the mob"
+  },
+  "gtapexadditions:eye_of_harmony_injector": {
+   "tab": "endgame",
+   "tier": 12,
+   "text": "Feeds hydrogen, helium and raw stellar plasma into an Eye of Harmony"
+  },
+  "gtapexadditions:field_forge_press": {
+   "tab": "shaping",
+   "tier": 10,
+   "text": "Forge Hammer: 8 Parallels, 500% Speed, 60% EU Usage"
+  },
+  "gtapexadditions:fishing_port": {
+   "tab": "farming",
+   "tier": 5
+  },
+  "gtapexadditions:fuel_refining_complex": {
+   "tab": "atomic",
+   "tier": 9,
+   "text": "Fuel Refinery: Refines gasolines, rocket fuels, nuclear liquid fuels and LFTR salts"
+  },
+  "gtapexadditions:gemini_containment_system": {
+   "tab": "assembly",
+   "tier": 10,
+   "text": "Packer: 8 Parallels, 500% Speed, 60% EU Usage"
+  },
+  "gtapexadditions:giant_electrochemical_workstation": {
+   "tab": "chemistry",
+   "tier": 10,
+   "text": "Electrolyzer: 8 Parallels, 500% Speed, 60% EU Usage"
+  },
+  "gtapexadditions:heavy_rolling": {
+   "tab": "shaping",
+   "tier": 10,
+   "text": "Bender: 8 Parallels, 500% Speed, 60% EU Usage"
+  },
+  "gtapexadditions:hero_fabricator": {
+   "tab": "assembly",
+   "tier": 2,
+   "text": "Builds hero suits from GregTech parts"
+  },
+  "gtapexadditions:high_energy_laser_lathe": {
+   "tab": "shaping",
+   "tier": 10,
+   "text": "Lathe: 8 Parallels, 500% Speed, 60% EU Usage"
+  },
+  "gtapexadditions:horizontal_compressor": {
+   "tab": "shaping",
+   "tier": 11,
+   "text": "Compressor: 8 Parallels, 500% Speed, 60% EU Usage"
+  },
+  "gtapexadditions:hyper_naquadah_reactor": {
+   "tab": "power",
+   "tier": 10,
+   "text": "Naquadah Reactor: Burns Naquadah Fuel with a catalyst for a fixed EU/t per parallel"
+  },
+  "gtapexadditions:industrial_packager": {
+   "tab": "assembly",
+   "tier": 5
+  },
+  "gtapexadditions:industrial_rock_breaker": {
+   "tab": "ores",
+   "tier": 2,
+   "text": "Rock Breaker: Use a Programmed Circuit to pick the block:"
+  },
+  "gtapexadditions:industrial_wire_factory": {
+   "tab": "shaping",
+   "tier": 5
+  },
+  "gtapexadditions:integrated_assembly_facility": {
+   "tab": "assembly",
+   "tier": 11,
+   "text": "Assembler / Component Assembly Line: 8 Parallels, 500% Speed, 60% EU Usage"
+  },
+  "gtapexadditions:integrated_assembly_matrix": {
+   "tab": "assembly",
+   "tier": 8,
+   "text": "Assembly Line: The built-in integrated logistics system allows you to no longer worry about external logistics design."
+  },
+  "gtapexadditions:kerr_newman_homogenizer": {
+   "tab": "chemistry",
+   "tier": 11,
+   "text": "Mixer: 8 Parallels, 500% Speed, 60% EU Usage"
+  },
+  "gtapexadditions:large_hadron_collider": {
+   "tab": "atomic",
+   "tier": 11,
+   "text": "Particle Collider: collides two beams"
+  },
+  "gtapexadditions:large_naquadah_reactor": {
+   "tab": "power",
+   "tier": 5,
+   "text": "Naquadah Reactor: Generates power from Liquid Nuclear Fuel or Liquid Naquadah Fuel"
+  },
+  "gtapexadditions:laser_meteor_miner": {
+   "tab": "space",
+   "text": "Meteor Miner: Mines the Blood Magic meteor called down by the Mark of the Falling Tower:",
+   "tier": 6
+  },
+  "gtapexadditions:library_of_ruina": {
+   "tab": "endgame",
+   "text": "Copies enchanted books and levels them up",
+   "tier": 5
+  },
+  "gtapexadditions:lightning_spire": {
+   "tab": "power",
+   "tier": 6,
+   "text": "Lightning Generator: catches lightning for power"
+  },
+  "gtapexadditions:linac": {
+   "tab": "atomic",
+   "tier": 7,
+   "text": "Particle Accelerator: speeds up a beam in a straight line"
+  },
+  "gtapexadditions:maceration_stack": {
+   "tab": "ores",
+   "tier": 4
+  },
+  "gtapexadditions:machine_control_unit": {
+   "tab": "other",
+   "tier": 5,
+   "text": "Switches the team's multiblocks on and off from afar, with details and a power page"
+  },
+  "gtapexadditions:magnetic_energy_reaction_furnace": {
+   "tab": "smelting",
+   "tier": 10,
+   "text": "Arc Furnace: 8 Parallels, 500% Speed, 60% EU Usage"
+  },
+  "gtapexadditions:mass_fabricator_genesis": {
+   "tab": "atomic",
+   "tier": 11,
+   "text": "Mass Fabricator: Matter Fabricator recipes, faster and with more parallels"
+  },
+  "gtapexadditions:matter_fabricator": {
+   "tab": "atomic",
+   "tier": 7,
+   "text": "Matter Fabricator: 8 Parallels (a Parallel Hatch can raise it)"
+  },
+  "gtapexadditions:maxwell_maker": {
+   "tab": "other",
+   "tier": 1,
+   "text": "Makes Maxwell"
+  },
+  "gtapexadditions:mega_apiary": {
+   "tab": "farming",
+   "tier": 6,
+   "text": "One bee queen per LuV amp, each 64 times as fast as in an apiary. Needs Forestry."
+  },
+  "gtapexadditions:mega_bath_tank": {
+   "tab": "chemistry",
+   "tier": 10,
+   "text": "Chemical Bath / Ore Washer: 8 Parallels, 500% Speed, 60% EU Usage"
+  },
+  "gtapexadditions:mega_brewer": {
+   "tab": "chemistry",
+   "tier": 10,
+   "text": "Brewery / Fermenter: 8 Parallels, 500% Speed, 60% EU Usage"
+  },
+  "gtapexadditions:mega_canner": {
+   "tab": "chemistry",
+   "tier": 10,
+   "text": "Canner: 8 Parallels, 500% Speed, 60% EU Usage"
+  },
+  "gtapexadditions:mega_distillation_tower": {
+   "tab": "chemistry",
+   "tier": 7,
+   "text": "Distillation Tower: Up to 256 parallels"
+  },
+  "gtapexadditions:mega_wiremill": {
+   "tab": "shaping",
+   "tier": 10,
+   "text": "Wiremill: 8 Parallels, 500% Speed, 60% EU Usage"
+  },
+  "gtapexadditions:micro_spacetime_fabricatorio": {
+   "tab": "endgame",
+   "tier": 11,
+   "text": "Artificial SpaceTime Fabricator: makes SpaceTime"
+  },
+  "gtapexadditions:miracle_top": {
+   "tab": "endgame",
+   "tier": 9,
+   "text": "Circuit Assembler: circuit assembler recipes with ring parallels"
+  },
+  "gtapexadditions:molten_core": {
+   "tab": "chemistry",
+   "tier": 10,
+   "text": "Fluid Heater: 8 Parallels, 500% Speed, 60% EU Usage"
+  },
+  "gtapexadditions:mystical_cultivation_array": {
+   "tab": "farming",
+   "tier": 1,
+   "text": "Crop Farm: Put seeds in its Seed Hatches (up to 2): each seed is one crop and is never used up"
+  },
+  "gtapexadditions:nano_phagocytosis_plant": {
+   "tab": "ores",
+   "tier": 10,
+   "text": "Macerator / Milling: Milling recipes take their milling ball from an input bus (not used up here)"
+  },
+  "gtapexadditions:nanochip_assembly_complex": {
+   "tab": "assembly",
+   "tier": 8,
+   "text": "Nanochip Assembly Complex: Uses Circuit Components (CCs) to create circuits at unimaginable speeds"
+  },
+  "gtapexadditions:naquadah_fuel_refinery": {
+   "tab": "atomic",
+   "tier": 8,
+   "text": "Naquadah Fuel Refinery: Produces Naquadah Fuels"
+  },
+  "gtapexadditions:nether_interface": {
+   "tab": "endgame",
+   "tier": 5,
+   "text": "Pulls Nether fluids and gases from the dimension"
+  },
+  "gtapexadditions:neutronium_wire_cutter": {
+   "tab": "shaping",
+   "tier": 9,
+   "text": "Cutter: 8 Parallels, 500% Speed, 60% EU Usage"
+  },
+  "gtapexadditions:ore_processing_factory": {
+   "tab": "ores",
+   "tier": 6,
+   "text": "Ore Processor: runs the whole ore line in one step for every ore in its buses"
+  },
+  "gtapexadditions:phase_change_cube": {
+   "tab": "shaping",
+   "tier": 11,
+   "text": "Extractor / Fluid Solidifier: 8 Parallels, 500% Speed, 60% EU Usage"
+  },
+  "gtapexadditions:plasma_forge_prototype_mk2": {
+   "tab": "endgame",
+   "tier": 10,
+   "text": "Plasma Forge: The prototype of the Dimensionally Transcendent Plasma Forge; runs its recipes"
+  },
+  "gtapexadditions:purification_plant": {
+   "tab": "chemistry",
+   "tier": 8,
+   "text": "Water Purification Plant: Main controller for the purification units"
+  },
+  "gtapexadditions:purification_unit_baryonic_perfection": {
+   "tab": "chemistry",
+   "tier": 12,
+   "text": "Purification Unit (Grade 8): Uses Quark Creation Catalysts and Molten Neutronium for 95%"
+  },
+  "gtapexadditions:purification_unit_clarifier": {
+   "tab": "chemistry",
+   "tier": 6,
+   "text": "Purification Unit (Grade 1): Filters water through Activated Carbon Filter Meshes (used up 1 per cycle)"
+  },
+  "gtapexadditions:purification_unit_degasser": {
+   "tab": "chemistry",
+   "tier": 10,
+   "text": "Purification Unit (Grade 7): Flushes out residual gases with noble gases and a superconductor for 95%"
+  },
+  "gtapexadditions:purification_unit_flocculation": {
+   "tab": "chemistry",
+   "tier": 7,
+   "text": "Purification Unit (Grade 3): Circuit 1: 100k L Polyaluminium Chloride per cycle for 90%; circuit 2: none, 10%"
+  },
+  "gtapexadditions:purification_unit_ozonation": {
+   "tab": "chemistry",
+   "tier": 6,
+   "text": "Purification Unit (Grade 2): Circuit 1-4: 128k / 256k / 512k / 1M L Ozone per cycle for 20 / 40 / 60 / 80%"
+  },
+  "gtapexadditions:purification_unit_ph_adjustment": {
+   "tab": "chemistry",
+   "tier": 7,
+   "text": "Purification Unit (Grade 4): Balances the water with Sodium Hydroxide and Hydrochloric Acid for 95%"
+  },
+  "gtapexadditions:purification_unit_plasma_heater": {
+   "tab": "chemistry",
+   "tier": 8,
+   "text": "Purification Unit (Grade 5): Heats with Helium Plasma and cools with Liquid Helium for 95%"
+  },
+  "gtapexadditions:purification_unit_uv_treatment": {
+   "tab": "chemistry",
+   "tier": 8,
+   "text": "Purification Unit (Grade 6): Needs Glass, Diamond, Ruby, Emerald, Sapphire, Green Sapphire, Topaz, Blue Topaz and Amethyst Lenses"
+  },
+  "gtapexadditions:quantum_force_transformer": {
+   "tab": "endgame",
+   "tier": 9,
+   "text": "Quantum Force Transformer: Allows complex processing lines to be performed instantly in one step"
+  },
+  "gtapexadditions:real_annihilation_generator": {
+   "tab": "power",
+   "tier": 12,
+   "text": "Antimatter generator that sends its power into the team's wireless network"
+  },
+  "gtapexadditions:resource_collection_module": {
+   "tab": "space",
+   "tier": 14,
+   "text": "Space Elevator Module, Space Mining / Space Pumping: Mines asteroids and pumps planetary gases in one module"
+  },
+  "gtapexadditions:silicon_rock_synthesizer": {
+   "tab": "ores",
+   "tier": 5,
+   "text": "Rock Breaker: Runs every Industrial Rock Breaker recipe (circuit picks the block)"
+  },
+  "gtapexadditions:singularity_data_hub": {
+   "tab": "assembly",
+   "tier": 9,
+   "text": "Item / Fluid Vault: Stores unlimited types and amounts of items and fluids"
+  },
+  "gtapexadditions:smart_sifting_hub": {
+   "tab": "ores",
+   "tier": 10,
+   "text": "Sifter: 8 Parallels, 500% Speed, 60% EU Usage"
+  },
+  "gtapexadditions:source_chamber": {
+   "tab": "assembly",
+   "tier": 7,
+   "text": "Particle Source: makes a particle beam from an item"
+  },
+  "gtapexadditions:space_assembler_module_mk1": {
+   "tab": "space",
+   "tier": 9,
+   "text": "Space Elevator Module, SPASS: Module that adds the Space Assembler to the Space Elevator"
+  },
+  "gtapexadditions:space_assembler_module_mk2": {
+   "tab": "space",
+   "tier": 14,
+   "text": "Space Elevator Module, SPASS: Module that adds the Space Assembler to the Space Elevator"
+  },
+  "gtapexadditions:space_assembler_module_mk3": {
+   "tab": "space",
+   "tier": 14,
+   "text": "Space Elevator Module, SPASS: Module that adds the Space Assembler to the Space Elevator"
+  },
+  "gtapexadditions:space_drill_mk123": {
+   "tab": "space",
+   "tier": 14,
+   "text": "Space Elevator Module, Space Mining: Drills straight through whole asteroids"
+  },
+  "gtapexadditions:space_elevator": {
+   "tab": "space",
+   "tier": 9,
+   "text": "Space Elevator: Elevates to space"
+  },
+  "gtapexadditions:space_mining_module_mk1": {
+   "tab": "space",
+   "tier": 8,
+   "text": "Space Elevator Module: Module that adds Space Mining Operations to the Space Elevator"
+  },
+  "gtapexadditions:space_mining_module_mk2": {
+   "tab": "space",
+   "tier": 9,
+   "text": "Space Elevator Module: Module that adds Space Mining Operations to the Space Elevator"
+  },
+  "gtapexadditions:space_mining_module_mk3": {
+   "tab": "space",
+   "tier": 14,
+   "text": "Space Elevator Module: Module that adds Space Mining Operations to the Space Elevator"
+  },
+  "gtapexadditions:space_pumping_module_mk1": {
+   "tab": "space",
+   "tier": 9,
+   "text": "Space Elevator Module: Module that adds Space Pumping Operations to the Space Elevator"
+  },
+  "gtapexadditions:space_pumping_module_mk2": {
+   "tab": "space",
+   "tier": 10,
+   "text": "Space Elevator Module: Module that adds Space Pumping Operations to the Space Elevator"
+  },
+  "gtapexadditions:space_pumping_module_mk3": {
+   "tab": "space",
+   "tier": 14,
+   "text": "Space Elevator Module: Module that adds Space Pumping Operations to the Space Elevator"
+  },
+  "gtapexadditions:spinmatron": {
+   "tab": "chemistry",
+   "tier": 8,
+   "text": "Centrifuge: centrifuge recipes with rotor-level parallels"
+  },
+  "gtapexadditions:strange_matter_aggregator": {
+   "tab": "atomic",
+   "tier": 11,
+   "text": "Antimatter Breeder: Breeds Semi-Stable Antimatter for the Shielded Lagrangian Annihilation Matrix"
+  },
+  "gtapexadditions:super_water_purifier": {
+   "tab": "chemistry",
+   "tier": 9,
+   "text": "Perfect Water Creator: Makes every grade of purified water in one machine, no units needed"
+  },
+  "gtapexadditions:superconducting_electromagnetism": {
+   "tab": "shaping",
+   "tier": 10,
+   "text": "Electromagnetic Separator / Polarizer: 8 Parallels, 500% Speed, 60% EU Usage"
+  },
+  "gtapexadditions:superconducting_magnetic_presser": {
+   "tab": "shaping",
+   "tier": 10,
+   "text": "Forming Press: 8 Parallels, 500% Speed, 60% EU Usage"
+  },
+  "gtapexadditions:synchrotron": {
+   "tab": "atomic",
+   "tier": 7,
+   "text": "Particle Accelerator: bends a beam round a ring"
+  },
+  "gtapexadditions:target_chamber": {
+   "tab": "atomic",
+   "tier": 7,
+   "text": "Collision Chamber: shines a beam through a mask onto a target"
+  },
+  "gtapexadditions:uev_fusion_reactor": {
+   "tab": "atomic",
+   "tier": 14,
+   "text": "Runs fusion recipes up to UEV, with perfect overclocks"
+  },
+  "gtapexadditions:uhv_fusion_reactor": {
+   "tab": "atomic",
+   "tier": 10,
+   "text": "Runs fusion recipes up to UHV, with perfect overclocks"
+  },
+  "gtapexadditions:vortex_matter_centrifuge": {
+   "tab": "chemistry",
+   "tier": 10,
+   "text": "Centrifuge / Thermal Centrifuge: 8 Parallels, 500% Speed, 60% EU Usage"
+  },
+  "gtceu:active_transformer": {
+   "tab": "power",
+   "tier": 6
+  },
+  "gtceu:alloy_blast_smelter": {
+   "tab": "smelting",
+   "tier": 4
+  },
+  "gtceu:assembly_line": {
+   "tab": "assembly",
+   "tier": 5
+  },
+  "gtceu:bronze_large_boiler": {
+   "tab": "steam",
+   "tier": 1
+  },
+  "gtceu:bronze_multiblock_tank": {
+   "tab": "other",
+   "tier": 0
+  },
+  "gtceu:central_monitor": {
+   "tab": "other",
+   "tier": 2
+  },
+  "gtceu:charcoal_pile_igniter": {
+   "tab": "steam",
+   "tier": 0
+  },
+  "gtceu:cleanroom": {
+   "tab": "other",
+   "tier": 3
+  },
+  "gtceu:coke_oven": {
+   "tab": "steam",
+   "tier": 0
+  },
+  "gtceu:cracker": {
+   "tab": "chemistry",
+   "tier": 3
+  },
+  "gtceu:data_bank": {
+   "tab": "assembly",
+   "tier": 6
+  },
+  "gtceu:distillation_tower": {
+   "tab": "chemistry",
+   "tier": 3
+  },
+  "gtceu:electric_blast_furnace": {
+   "tab": "smelting",
+   "tier": 1
+  },
+  "gtceu:ev_bedrock_ore_miner": {
+   "tab": "ores"
+  },
+  "gtceu:ev_fluid_drilling_rig": {
+   "tab": "ores",
+   "tier": 6
+  },
+  "gtceu:ev_large_miner": {
+   "tab": "ores",
+   "tier": 4
+  },
+  "gtceu:extreme_combustion_engine": {
+   "tab": "power",
+   "tier": 4
+  },
+  "gtceu:gas_large_turbine": {
+   "tab": "power",
+   "tier": 3
+  },
+  "gtceu:high_performance_computation_array": {
+   "tab": "assembly",
+   "tier": 7
+  },
+  "gtceu:hv_bedrock_ore_miner": {
+   "tab": "ores"
+  },
+  "gtceu:hv_fluid_drilling_rig": {
+   "tab": "ores",
+   "tier": 4
+  },
+  "gtceu:implosion_compressor": {
+   "tab": "shaping",
+   "tier": 3
+  },
+  "gtceu:iv_large_miner": {
+   "tab": "ores",
+   "tier": 5
+  },
+  "gtceu:large_arc_smelter": {
+   "tab": "smelting",
+   "tier": 4
+  },
+  "gtceu:large_assembler": {
+   "tab": "assembly",
+   "tier": 4
+  },
+  "gtceu:large_autoclave": {
+   "tab": "chemistry",
+   "tier": 4
+  },
+  "gtceu:large_brewer": {
+   "tab": "chemistry",
+   "tier": 4
+  },
+  "gtceu:large_centrifuge": {
+   "tab": "chemistry",
+   "tier": 4
+  },
+  "gtceu:large_chemical_bath": {
+   "tab": "chemistry",
+   "tier": 4
+  },
+  "gtceu:large_chemical_reactor": {
+   "tab": "chemistry",
+   "tier": 3
+  },
+  "gtceu:large_circuit_assembler": {
+   "tab": "assembly",
+   "tier": 5
+  },
+  "gtceu:large_combustion_engine": {
+   "tab": "power",
+   "tier": 3
+  },
+  "gtceu:large_cutter": {
+   "tab": "shaping",
+   "tier": 4
+  },
+  "gtceu:large_distillery": {
+   "tab": "chemistry",
+   "tier": 5
+  },
+  "gtceu:large_electrolyzer": {
+   "tab": "chemistry",
+   "tier": 6
+  },
+  "gtceu:large_electromagnet": {
+   "tab": "shaping",
+   "tier": 6
+  },
+  "gtceu:large_engraving_laser": {
+   "tab": "assembly",
+   "tier": 5
+  },
+  "gtceu:large_extractor": {
+   "tab": "shaping",
+   "tier": 4
+  },
+  "gtceu:large_extruder": {
+   "tab": "shaping",
+   "tier": 4
+  },
+  "gtceu:large_maceration_tower": {
+   "tab": "ores",
+   "tier": 4
+  },
+  "gtceu:large_material_press": {
+   "tab": "shaping",
+   "tier": 4
+  },
+  "gtceu:large_mixer": {
+   "tab": "chemistry",
+   "tier": 6
+  },
+  "gtceu:large_packer": {
+   "tab": "assembly",
+   "tier": 3
+  },
+  "gtceu:large_sifting_funnel": {
+   "tab": "ores",
+   "tier": 4
+  },
+  "gtceu:large_solidifier": {
+   "tab": "shaping",
+   "tier": 4
+  },
+  "gtceu:large_wiremill": {
+   "tab": "shaping",
+   "tier": 4
+  },
+  "gtceu:luv_fusion_reactor": {
+   "tab": "atomic",
+   "tier": 6
+  },
+  "gtceu:luv_large_miner": {
+   "tab": "ores",
+   "tier": 6
+  },
+  "gtceu:mega_blast_furnace": {
+   "tab": "smelting",
+   "tier": 8
+  },
+  "gtceu:mega_vacuum_freezer": {
+   "tab": "smelting",
+   "tier": 8
+  },
+  "gtceu:multi_smelter": {
+   "tab": "smelting",
+   "tier": 3
+  },
+  "gtceu:mv_bedrock_ore_miner": {
+   "tab": "ores"
+  },
+  "gtceu:mv_fluid_drilling_rig": {
+   "tab": "ores",
+   "tier": 2
+  },
+  "gtceu:network_switch": {
+   "tab": "assembly",
+   "tier": 8
+  },
+  "gtceu:plasma_large_turbine": {
+   "tab": "power",
+   "tier": 5
+  },
+  "gtceu:power_substation": {
+   "tab": "power",
+   "tier": 5
+  },
+  "gtceu:primitive_blast_furnace": {
+   "tab": "steam",
+   "tier": 0
+  },
+  "gtceu:primitive_pump": {
+   "tab": "steam",
+   "tier": 0
+  },
+  "gtceu:pyrolyse_oven": {
+   "tab": "smelting",
+   "tier": 2
+  },
+  "gtceu:research_station": {
+   "tab": "assembly",
+   "tier": 7
+  },
+  "gtceu:steam_grinder": {
+   "tab": "steam"
+  },
+  "gtceu:steam_large_turbine": {
+   "tab": "power",
+   "tier": 3
+  },
+  "gtceu:steam_oven": {
+   "tab": "steam"
+  },
+  "gtceu:steel_large_boiler": {
+   "tab": "steam",
+   "tier": 3
+  },
+  "gtceu:steel_multiblock_tank": {
+   "tab": "other",
+   "tier": 0
+  },
+  "gtceu:titanium_large_boiler": {
+   "tab": "power",
+   "tier": 3
+  },
+  "gtceu:tungstensteel_large_boiler": {
+   "tab": "power",
+   "tier": 4
+  },
+  "gtceu:uv_fusion_reactor": {
+   "tab": "atomic",
+   "tier": 8
+  },
+  "gtceu:vacuum_freezer": {
+   "tab": "smelting",
+   "tier": 3
+  },
+  "gtceu:wooden_multiblock_tank": {
+   "tab": "other",
+   "tier": 1
+  },
+  "gtceu:zpm_fusion_reactor": {
+   "tab": "atomic",
+   "tier": 7
+  }
+ }
+}

@@ -9,15 +9,15 @@ import net.minecraft.world.item.ItemStack;
  * Block counts for the "blocks needed" slots (preview page and Apex Guide scene).
  * Vanilla's {@code renderItemDecorations} draws the count at full size, right-aligned to the slot, so a count with
  * four or more digits grows to the left past the 16 px slot, over the item and the slot before it. Here big counts
- * are shortened (1.2k, 64k, 1.2M) and a label still wider than a slot is drawn at 3/4 size, anchored to the slot's
+ * are shortened (1.2k, 64k, 1.2M) and a label wider than a slot is drawn at 3/4 size, anchored to the slot's
  * bottom-right corner like vanilla. The exact number goes in the tooltip ({@link #exact}).
  */
 public final class PartCounts {
 
     private PartCounts() {}
 
-    /** widest label drawn at full size: three digits, as vanilla draws "999" (1 px over the slot edge) */
-    private static final int FULL_SIZE_MAX = 18;
+    /** widest label drawn at full size: two digits; three at full size run into the next slot's number */
+    private static final int FULL_SIZE_MAX = 16;
 
     /** 999, 1.2k, 64k, 999k, 1.2M, 12M, 2.1G; never rounds up, so a label never says more than is needed */
     public static String shortCount(long n) {

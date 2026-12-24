@@ -53,3 +53,25 @@ description='''${mod_description}'''
     versionRange="[0.5,)"
     ordering="AFTER"
     side="BOTH"
+
+# the Elven Workshop, Blood Soul Sacrificial Array and Mega Apiary only exist with these
+[[dependencies.${mod_id}]]
+    modId="botania"
+    mandatory=false
+    versionRange="[1.20.1-440,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="bloodmagic"
+    mandatory=false
+    versionRange="[3.3,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="forestry"
+    mandatory=false
+    versionRange="[2.11,)"
+    ordering="AFTER"
+    side="BOTH"

@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#minecraft:is_nether"
+  ],
+  "remove": [
+    "#gtapexadditions:toxic_mob_quiet_biomes",
+    "minecraft:warped_forest"
+  ]
+}

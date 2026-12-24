@@ -319,6 +319,7 @@ public class GTAARecipeTypes {
         GTAA.REGISTRATE.addRawLang("gtapexadditions.particle.alpha", "Alpha Particle");
         GTAA.REGISTRATE.addRawLang("gtapexadditions.particle.glueball", "Glueball");
         GTAA.REGISTRATE.addRawLang("gtapexadditions.particle.pion", "Pion");
+        GTAAModdedTypes.init();
         DRACONIC_FUSION = new com.omnicrox.gtaa.api.DefcRecipeType(GTAA.id("draconic_fusion_crafter"), "multiblock");
         GTRegistries.register(BuiltInRegistries.RECIPE_TYPE, DRACONIC_FUSION.registryName, DRACONIC_FUSION);
         GTRegistries.register(BuiltInRegistries.RECIPE_SERIALIZER, DRACONIC_FUSION.registryName, new GTRecipeSerializer());

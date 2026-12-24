@@ -109,6 +109,9 @@ To see one in 3D, press **U** on its controller in JEI (see [Seeing multiblocks]
 | [Compound Extreme Cooling Unit](compound_extreme_cooling_unit.md) | UEV | Processing |
 | [Crystal Builder](crystal_builder.md) | UIV | Processing |
 | [Horizontal Compressor](horizontal_compressor.md) | UIV | Processing |
+| [Elven Workshop](mod-multiblocks.md) | EV | Magic (Botania) |
+| [Mega Apiary](mod-multiblocks.md) | LuV | Farming (Forestry) |
+| [Blood Soul Sacrificial Array](mod-multiblocks.md) | UV | Magic (Blood Magic) |
 
 Also in Apex: the Compact Fusion Computers MK-I to MK-V (GoodGenerator), the Quantum Force Transformer catalysts,
 and GTNH multis from GT++, GoodGenerator, KubaTech, GT-Not-Leisure, Twist Space Technology and 123Technology.

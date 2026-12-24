@@ -49,6 +49,7 @@ public class GTAARecipes {
         GTAAGTNHRecipes.init(provider);
         GTAAHyperNaquadah.init(provider);
         GTAATimeBottleRecipes.init(provider);
+        GTAAModdedRecipes.init(provider);
     }
 
     /** a gtna material if it's installed and has the given form */

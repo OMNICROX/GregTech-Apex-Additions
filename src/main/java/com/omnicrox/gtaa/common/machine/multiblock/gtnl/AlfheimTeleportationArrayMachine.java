@@ -98,6 +98,21 @@ public class AlfheimTeleportationArrayMachine extends WorkableElectricMultiblock
         }
     }
 
+    /** how much mana the internal tank holds */
+    protected long capacity() {
+        return CAPACITY;
+    }
+
+    /** the portal: costs mana every second while it runs and blows up when fed bread */
+    protected boolean hasPortal() {
+        return true;
+    }
+
+    /** most runs of a recipe at once */
+    protected int maxRuns() {
+        return Integer.MAX_VALUE;
+    }
+
     private Fluid liquidMana() {
         if (liquidMana == null) {
             Fluid f = ForgeRegistries.FLUIDS.getValue(new ResourceLocation("manafluid", "mana"));
@@ -119,6 +134,7 @@ public class AlfheimTeleportationArrayMachine extends WorkableElectricMultiblock
         pullMana();
         if (getOffsetTimer() % 20 != 0) return;
         infinite = hasInfiniteSource();
+        if (!hasPortal()) return;
         breadCheck();
         // the portal's own upkeep, paid every second while it works
         if (getRecipeLogic().isWorking() && !infinite) {
@@ -135,7 +151,7 @@ public class AlfheimTeleportationArrayMachine extends WorkableElectricMultiblock
 
     /** takes liquid mana from the input hatches and the Mana Hatches into the internal tank */
     private void pullMana() {
-        long space = CAPACITY - storedMana;
+        long space = capacity() - storedMana;
         if (space <= 0) return;
         for (IMultiPart part : getParts()) {
             if (space <= 0) return;
@@ -177,7 +193,7 @@ public class AlfheimTeleportationArrayMachine extends WorkableElectricMultiblock
     public static ModifierFunction recipeModifier(@NotNull MetaMachine machine, @NotNull GTRecipe recipe) {
         if (!(machine instanceof AlfheimTeleportationArrayMachine array)) return ModifierFunction.NULL;
         long mana = recipe.data.getLong(MANA);
-        int max = Integer.MAX_VALUE;
+        int max = array.maxRuns();
         if (mana > 0 && !array.infinite) {
             long affordable = array.storedMana / mana;
             if (affordable <= 0) return ModifierFunction.cancel(Component.literal("Needs " + ApexFormat.num(mana) + " mana"));
@@ -207,7 +223,7 @@ public class AlfheimTeleportationArrayMachine extends WorkableElectricMultiblock
         super.addDisplayText(textList);
         if (!isFormed()) return;
         textList.add(infinite ? Component.literal("Mana: unlimited").withStyle(ChatFormatting.LIGHT_PURPLE) :
-                Component.literal("Mana: " + ApexFormat.num(storedMana) + " / " + ApexFormat.num(CAPACITY))
+                Component.literal("Mana: " + ApexFormat.num(storedMana) + " / " + ApexFormat.num(capacity()))
                         .withStyle(ChatFormatting.AQUA));
         if (starved) textList.add(Component.literal("Out of mana: the portal needs 100 mB of liquid mana a second")
                 .withStyle(ChatFormatting.RED));

@@ -108,6 +108,9 @@ the Aether) only get their recipes when that mod is installed.
 | Compound Extreme Cooling Unit | UEV | Processing |  |
 | Crystal Builder | UIV | Processing |  |
 | Horizontal Compressor | UIV | Processing |  |
+| Elven Workshop | EV | Magic | Only with Botania. Twist Space Technology: Terrasteel and mana infusions, and Botania's runes |
+| Mega Apiary | LuV | Farming | Only with Forestry. kubatech: one bee queen per LuV amp, each 64x as fast |
+| Blood Soul Sacrificial Array | UV | Magic | Only with Blood Magic. GT Not Leisure: Blood Altar, Alchemy Table and meteor recipes for LP, no EU |
 | Fusion Reactor Computer MK IV / MK V | UHV / UEV | Power | GTCEu's fusion ring with GTNH energy buffers (320M / 1.28B EU per hatch) and perfect overclocks |
 | Compact Fusion Computer MK I-V | LuV-UEV | Power | GoodGenerator's compact fusion, one controller per tier |
 | Hyper / Advanced Hyper Naquadah Reactor | UHV / UIV | Power | After GT Not Leisure: naquadah fuel + catalyst reactions with a fixed EU/t per parallel (UV for MkI + hydrogen up to 64x MAX for MkVI + quark-gluon plasma); 4 / 16 parallels, x4 with Naquadah Gas / SpaceTime boost (plus x8 / x16 power, x4 speed) |
@@ -121,6 +124,8 @@ Most machines have a page in the in-game guide ([Apex Guide](https://github.com/
 
 ## Systems and items
 
+- **Nether mobs**: GT++'s Staballoy Construct (a golem of depleted uranium) and Infected Zealot (a sick blaze). Both work
+  in the Extreme Entity Crusher.
 - **Time in a Bottle and Eternity Bottle**: ported from NH-Utilities. The bottle collects time while you carry it
   and spends it to run a block 4x to 128x as fast; GregTech machines gain recipe progress directly. The Eternity
   Bottle (UV) never runs out, and both work from a dispenser.

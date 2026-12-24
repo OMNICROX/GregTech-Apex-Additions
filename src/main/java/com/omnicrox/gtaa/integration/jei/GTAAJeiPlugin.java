@@ -36,7 +36,8 @@ public class GTAAJeiPlugin implements IModPlugin {
         registration.addRecipeCategories(new BottledChaosCategories.RouteCategory(gui), new BottledChaosCategories.PackCategory(gui));
         if (com.omnicrox.gtaa.common.arch.ArchShapes.available()) registration.addRecipeCategories(new ArchitectureShapesCategory(gui));
         if (!on()) return;
-        registration.addRecipeCategories(new MultiblockPreviewCategory(registration.getJeiHelpers().getGuiHelper()));
+        for (var tab : com.omnicrox.gtaa.common.xei.MultiblockPages.viewerTabs())
+            registration.addRecipeCategories(new MultiblockPreviewCategory(gui, tab));
         // our page replaces GregTech's, which builds a full 3D preview widget for every multiblock while JEI starts
         // (most of GregTech's ~15 s there): with its page hidden anyway, tell GregTech to skip them
         com.omnicrox.gtaa.client.preview.PreviewRecipes.skipGregTechPages();
@@ -49,9 +50,9 @@ public class GTAAJeiPlugin implements IModPlugin {
         if (com.omnicrox.gtaa.common.arch.ArchShapes.available())
             registration.addRecipes(ArchitectureShapesCategory.TYPE, ArchitectureShapesCategory.all());
         if (!on()) return;
-        List<MultiblockPreviewCategory.Recipe> recipes = new ArrayList<>();
-        for (var e : com.omnicrox.gtaa.client.preview.PreviewRecipes.all()) recipes.add(MultiblockPreviewCategory.recipe(e));
-        registration.addRecipes(MultiblockPreviewCategory.TYPE, recipes);
+        for (var tab : com.omnicrox.gtaa.common.xei.MultiblockPages.viewerTabs())
+            registration.addRecipes(MultiblockPreviewCategory.type(tab),
+                    com.omnicrox.gtaa.client.preview.PreviewRecipes.of(tab).stream().map(MultiblockPreviewCategory::recipe).toList());
     }
 
     @Override
@@ -60,6 +61,22 @@ public class GTAAJeiPlugin implements IModPlugin {
         registration.addRecipeCatalyst(controller, BottledChaosCategories.RouteCategory.TYPE, BottledChaosCategories.PackCategory.TYPE);
         if (com.omnicrox.gtaa.common.arch.ArchShapes.available())
             registration.addRecipeCatalyst(com.omnicrox.gtaa.common.data.GTAAGTPPMachines.ARCHITECTURE_FABRICATOR.asStack(), ArchitectureShapesCategory.TYPE);
+        bloodMagicCatalyst(registration);
+    }
+
+    /** the Blood Soul Sacrificial Array runs Blood Magic's own recipes, so it stands on Blood Magic's pages */
+    private static void bloodMagicCatalyst(mezz.jei.api.registration.IRecipeCatalystRegistration registration) {
+        var array = com.omnicrox.gtaa.common.data.GTAAModdedMachines.BLOOD_SOUL_SACRIFICIAL_ARRAY;
+        if (array == null || com.omnicrox.gtaa.config.MachineToggles.isDisabled(array.getId())) return;
+        for (String page : new String[] { "altar.BloodAltarRecipeCategory", "alchemytable.AlchemyTableRecipeCategory", "array.AlchemyArrayCraftingCategory" }) {
+            try {
+                Class<?> c = Class.forName("wayoftime.bloodmagic.compat.jei." + page);
+                for (var f : c.getFields())
+                    if (f.getType() == RecipeType.class) registration.addRecipeCatalyst(array.asStack(), (RecipeType<?>) f.get(null));
+            } catch (Throwable t) {
+                GTAA.LOGGER.debug("[GTAA] no Blood Magic page {}: {}", page, t.toString());
+            }
+        }
     }
 
     @Override

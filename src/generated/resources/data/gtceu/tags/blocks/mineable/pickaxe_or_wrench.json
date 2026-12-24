@@ -281,6 +281,11 @@
     "gtapexadditions:bec_condensate_guidance_coil",
     "gtapexadditions:bec_electromagnetic_waveguide",
     "gtapexadditions:bec_conduit",
-    "gtapexadditions:bec_conduit_casing"
+    "gtapexadditions:bec_conduit_casing",
+    "gtapexadditions:matter_fabricator_casing",
+    "gtapexadditions:rune_of_quickness",
+    "gtapexadditions:crystal_cluster",
+    "gtapexadditions:lp_materializer",
+    "gtapexadditions:life_infuser"
   ]
 }

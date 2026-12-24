@@ -35,6 +35,7 @@ public class GTAA {
         GTAACreativeTab.init();
         GTAABlocks.init();
         com.omnicrox.gtaa.common.data.GTAAItems.init();
+        com.omnicrox.gtaa.common.data.GTAAPortsC3Parts.init();
         REGISTRATE.registerRegistrate();
 
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();

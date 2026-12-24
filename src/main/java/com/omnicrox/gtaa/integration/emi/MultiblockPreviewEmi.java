@@ -2,6 +2,7 @@ package com.omnicrox.gtaa.integration.emi;
 
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.omnicrox.gtaa.GTAA;
+import com.omnicrox.gtaa.common.xei.MultiblockPages;
 import com.omnicrox.gtaa.client.preview.PreviewPanel;
 import com.omnicrox.gtaa.client.preview.PreviewRecipes;
 
@@ -16,31 +17,36 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
- * The Multiblock Structure page as a native EMI recipe (GitHub issue #1): the same 3D page the JEI / NEI version
+ * The Multiblock Structure pages as native EMI recipes (GitHub issue #1): the same tabs and 3D page the JEI / NEI version
  * draws, found from the controller (recipes) and from every block it is built from (uses).
  */
 public final class MultiblockPreviewEmi {
 
     private MultiblockPreviewEmi() {}
 
-    public static final EmiRecipeCategory CATEGORY = new EmiRecipeCategory(GTAA.id("multiblock_structure"),
-            EmiStack.of(com.gregtechceu.gtceu.common.data.machines.GTMultiMachines.ELECTRIC_BLAST_FURNACE.asStack())) {
-        @Override
-        public Component getName() {
-            return Component.literal("Multiblock Structure");
-        }
-    };
+    private static EmiRecipeCategory category(MultiblockPages.Tab tab) {
+        return new EmiRecipeCategory(GTAA.id("multiblock_structure" + (tab == MultiblockPages.ALL ? "" : "_" + tab.key())), EmiStack.of(tab.icon())) {
+            @Override
+            public Component getName() {
+                return Component.literal(tab.title());
+            }
+        };
+    }
 
     public static final class Page implements EmiRecipe {
+        private final EmiRecipeCategory category;
         private final MultiblockMachineDefinition def;
         private final ResourceLocation id;
         private final List<EmiIngredient> inputs;
         private final List<EmiStack> outputs;
 
-        Page(PreviewRecipes.Entry e) {
+        Page(EmiRecipeCategory category, PreviewRecipes.Entry e) {
+            this.category = category;
             this.def = e.def();
             this.id = GTAA.id("/multiblock_structure/" + e.def().getId().getNamespace() + "/" + e.def().getId().getPath());
             List<EmiIngredient> in = new ArrayList<>();
@@ -51,7 +57,7 @@ public final class MultiblockPreviewEmi {
 
         @Override
         public EmiRecipeCategory getCategory() {
-            return CATEGORY;
+            return category;
         }
 
         @Override
@@ -95,17 +101,20 @@ public final class MultiblockPreviewEmi {
     static void register(dev.emi.emi.api.EmiRegistry registry) {
         if (!PreviewRecipes.enabled()) return;
         PreviewRecipes.skipGregTechPages();
-        registry.addCategory(CATEGORY);
+        Map<MultiblockPages.Tab, EmiRecipeCategory> categories = new LinkedHashMap<>();
+        for (var tab : MultiblockPages.viewerTabs()) categories.put(tab, category(tab));
+        categories.values().forEach(registry::addCategory);
         registry.addDeferredRecipes(add -> {
-            var all = PreviewRecipes.all();
-            for (PreviewRecipes.Entry e : all) add.accept(new Page(e));
-            GTAA.LOGGER.info("[GTAA] EMI: {} Multiblock Structure pages", all.size());
+            categories.forEach((tab, category) -> {
+                for (PreviewRecipes.Entry e : PreviewRecipes.of(tab)) add.accept(new Page(category, e));
+            });
+            GTAA.LOGGER.info("[GTAA] EMI: {} Multiblock Structure pages", PreviewRecipes.all().size());
         });
         // no doubles: EMI's copy of our JEI page (JEI installed too), and GregTech's own page when that is hidden
         boolean hideGt = PreviewRecipes.hideGregTech();
         registry.removeRecipes(r -> {
             ResourceLocation cat = r.getCategory().getId();
-            if (r.getCategory() == CATEGORY) return false;
+            if (r instanceof Page) return false;
             if (cat.getNamespace().equals(GTAA.MOD_ID) && cat.getPath().contains("multiblock_preview")) return true;
             return hideGt && cat.getNamespace().equals("gtceu") && cat.getPath().contains("multiblock_info");
         });

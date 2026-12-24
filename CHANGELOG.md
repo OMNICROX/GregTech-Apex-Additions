@@ -2,6 +2,30 @@
 
 Versions are `main.update.bugfix`. Newest first.
 
+## 0.2.2
+
+### Added
+- **Two new mobs in the Nether:** the **Staballoy Construct**, a golem of depleted uranium with 500 health that can't be
+  burned or knocked back, and the **Infected Zealot**, a sick blaze that spits toxic balls. The Construct drops Staballoy ingots,
+  the Zealot slimeballs. Both spawn anywhere in the Nether except Warped Forests, and both work in the Extreme Entity
+  Crusher (spawn eggs, or data models with Hostile Neural Networks). Common config `mobs.toxicMobsSpawn`.
+- **Staballoy**, GT++'s uranium and titanium alloy.
+- **Elven Workshop** (EV, with Botania): a shrine of mana glass and pylons around a floating controller. It infuses items
+  with mana, Terrasteel included, and engraves Botania's runes.
+- **Industrial Apicultural Acclimatiser and Drone Domestication Station**, the Mega Apiary (LuV, with Forestry): one bee
+  queen per LuV amp, each working 64 times as fast as in an apiary. Royal Jelly makes them give more.
+- **Blood Soul Sacrificial Array** (UV, with Blood Magic): a temple of runes and ritual stones that does the work of the
+  Blood Altar, the Alchemy Table and the meteor ritual. It uses no EU, only LP from your soul network.
+
+### Changed
+- **Multiblock Structure pages are sorted.** They were one long tab in random order. Now there are 12 tabs by what the
+  machine does (Ores, Smelting, Chemistry, Power and so on), from low to high tier, each with a line on what it is for.
+  Client config `multiblockPreview.tabPerJob` brings the single tab back.
+- **Six creative tabs instead of one:** multiblocks, machines and hatches, casings and blocks, circuits and items,
+  materials, fluids.
+
+The three multiblocks only exist while their mod is installed. GTAA still runs without any of them.
+
 ## 0.2.1
 
 ### Added

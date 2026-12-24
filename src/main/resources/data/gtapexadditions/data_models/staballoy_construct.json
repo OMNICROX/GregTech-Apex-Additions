@@ -1,0 +1,40 @@
+{
+  "entity": "gtapexadditions:staballoy_construct",
+  "variants": [],
+  "name": "entity.gtapexadditions.staballoy_construct",
+  "name_color": "#14C814",
+  "gui_scale": 1,
+  "gui_x_offset": 0,
+  "gui_y_offset": 0,
+  "gui_z_offset": 0,
+  "sim_cost": 2048,
+  "input": {
+    "item": "hostilenetworks:prediction_matrix"
+  },
+  "base_drop": {
+    "item": "hostilenetworks:nether_prediction"
+  },
+  "trivia": "gtapexadditions.trivia.staballoy_construct",
+  "fabricator_drops": [
+    {
+      "item": "gtapexadditions:staballoy_ingot",
+      "count": 8
+    },
+    {
+      "item": "minecraft:dandelion",
+      "count": 24
+    }
+  ],
+  "tier_data": [
+    6,
+    54,
+    354,
+    1254
+  ],
+  "data_per_kill": [
+    1,
+    4,
+    10,
+    18
+  ]
+}

@@ -211,3 +211,13 @@ Port of the Time Vial and Eternity Vial of [NH-Utilities](https://github.com/Ker
 `eternity_bottle.png`, `eternity_bottle_mask.png`, `textures/entity/time_accelerator/`). NH-Utilities credits Random
 Things (lumien) for the notes. The Eternity Bottle's starfield is drawn by Avaritia's cosmic model loader when
 Re-Avaritia is installed. Added here: dispenser use, the recipes.
+
+## Mobs and mod multiblocks (0.2.2)
+
+| Content | Source | License |
+| --- | --- | --- |
+| Staballoy Construct, Infected Zealot (Sick Blaze), their textures, the Staballoy alloy | GT++ `EntityStaballoyConstruct`, `EntitySickBlaze`, `golemStaballoy.png`, `sickBlaze.png` (in GT5-Unofficial) | LGPL-3.0 |
+| Elven Workshop (only with Botania): structure, recipe list and yields | TST `GTCM_ElvenWorkshop` | The__Flames (author), Nxer and contributors, GPL-3.0 |
+| Blood Soul Sacrificial Array, Rune of Quickness, Crystal Cluster, Blood Lamp, LP Materializer, Life Infuser (only with Blood Magic) | GTNL `BloodSoulSacrificialArray` (structure `multiblock/blood_soul_sacrificial_array.mbs`, three modes, LP discount, parallels), `MeteorRecipeData`, `AssemblyLineRecipes`; Rune of Quickness and Crystal Cluster textures from GT New Horizons' Blood Magic fork (`QuicknessRune`, `ShardCluster`, CC BY 4.0); Blood Lamp, LP Materializer and Life Infuser are own art (GTCEu shapes recoloured) | GT Not Leisure, GPL-3.0 with the additional terms in `licenses/GT-Not-Leisure/` |
+| Matter Fabricator Casing texture | GT++ in GT5-Unofficial `miscutils/textures/blocks/TileEntities/` | LGPL-3.0 |
+| Mega Apiary ("Industrial Apicultural Acclimatiser and Drone Domestication Station", only with Forestry) | kubatech `MTEMegaIndustrialApiary` (in GT5-Unofficial: structure, logic, numbers, controller recipe); bee finishing chances from GTNH's Forestry fork (`Bee.getFinalChance`). Forestry is only called, nothing of it is copied | LGPL-3.0 |

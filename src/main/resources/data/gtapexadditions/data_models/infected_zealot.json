@@ -1,0 +1,24 @@
+{
+  "entity": "gtapexadditions:infected_zealot",
+  "variants": [],
+  "name": "entity.gtapexadditions.infected_zealot",
+  "name_color": "#28B428",
+  "gui_scale": 1,
+  "gui_x_offset": 0,
+  "gui_y_offset": 0,
+  "gui_z_offset": 0,
+  "sim_cost": 256,
+  "input": {
+    "item": "hostilenetworks:prediction_matrix"
+  },
+  "base_drop": {
+    "item": "hostilenetworks:nether_prediction"
+  },
+  "trivia": "gtapexadditions.trivia.infected_zealot",
+  "fabricator_drops": [
+    {
+      "item": "minecraft:slime_ball",
+      "count": 32
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "gtceu:machine",
+  "machine": "gtapexadditions:blood_soul_sacrificial_array",
+  "texture_overrides": {
+    "all": "gtapexadditions:block/casing/radiant_naquadah_alloy_casing"
+  },
+  "variants": {
+    "is_formed=false,recipe_logic_status=idle": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "gtapexadditions:block/casing/radiant_naquadah_alloy_casing",
+          "overlay_front": "gtapexadditions:block/multiblock/dimensionally_transcendent_plasma_forge/overlay_front"
+        }
+      }
+    },
+    "is_formed=false,recipe_logic_status=suspend": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "gtapexadditions:block/casing/radiant_naquadah_alloy_casing",
+          "overlay_front": "gtapexadditions:block/multiblock/dimensionally_transcendent_plasma_forge/overlay_front"
+        }
+      }
+    },
+    "is_formed=false,recipe_logic_status=waiting": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "gtapexadditions:block/casing/radiant_naquadah_alloy_casing",
+          "overlay_front": "gtapexadditions:block/multiblock/dimensionally_transcendent_plasma_forge/overlay_front_active"
+        }
+      }
+    },
+    "is_formed=false,recipe_logic_status=working": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "gtapexadditions:block/casing/radiant_naquadah_alloy_casing",
+          "overlay_front": "gtapexadditions:block/multiblock/dimensionally_transcendent_plasma_forge/overlay_front_active"
+        }
+      }
+    },
+    "is_formed=true,recipe_logic_status=idle": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "gtapexadditions:block/casing/radiant_naquadah_alloy_casing",
+          "overlay_front": "gtapexadditions:block/multiblock/dimensionally_transcendent_plasma_forge/overlay_front"
+        }
+      }
+    },
+    "is_formed=true,recipe_logic_status=suspend": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "gtapexadditions:block/casing/radiant_naquadah_alloy_casing",
+          "overlay_front": "gtapexadditions:block/multiblock/dimensionally_transcendent_plasma_forge/overlay_front"
+        }
+      }
+    },
+    "is_formed=true,recipe_logic_status=waiting": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "gtapexadditions:block/casing/radiant_naquadah_alloy_casing",
+          "overlay_front": "gtapexadditions:block/multiblock/dimensionally_transcendent_plasma_forge/overlay_front_active"
+        }
+      }
+    },
+    "is_formed=true,recipe_logic_status=working": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "gtapexadditions:block/casing/radiant_naquadah_alloy_casing",
+          "overlay_front": "gtapexadditions:block/multiblock/dimensionally_transcendent_plasma_forge/overlay_front_active"
+        }
+      }
+    }
+  }
+}

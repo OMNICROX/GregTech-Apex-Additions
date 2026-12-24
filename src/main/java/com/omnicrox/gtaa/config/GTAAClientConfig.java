@@ -6,7 +6,7 @@ import net.minecraftforge.common.ForgeConfigSpec;
 public final class GTAAClientConfig {
 
     public static final ForgeConfigSpec SPEC;
-    public static final ForgeConfigSpec.BooleanValue PREVIEW_ENABLED, PREVIEW_HIDE_GREGTECH, PREVIEW_INVERT_X, PREVIEW_INVERT_Y;
+    public static final ForgeConfigSpec.BooleanValue PREVIEW_ENABLED, PREVIEW_HIDE_GREGTECH, PREVIEW_TABS, PREVIEW_INVERT_X, PREVIEW_INVERT_Y;
     public static final ForgeConfigSpec.DoubleValue PREVIEW_ROTATE_SPEED, PREVIEW_ZOOM_SPEED;
     public static final ForgeConfigSpec.IntValue PREVIEW_CACHE;
     public static final ForgeConfigSpec.BooleanValue TOOLTIP_DETAILS_ALWAYS, TOOLTIP_HIGHLIGHT;
@@ -24,6 +24,8 @@ public final class GTAAClientConfig {
         PREVIEW_ENABLED = b.comment("Show the Multiblock Structure page. Off: GregTech's own multiblock page comes back.",
                 "Takes effect on the next world join.").define("enabled", true);
         PREVIEW_HIDE_GREGTECH = b.comment("Hide GregTech's own multiblock page while ours is on").define("hideGregTechPage", true);
+        PREVIEW_TABS = b.comment("A tab for each kind of multiblock (ores, smelting, power ...). Off: one tab with all of them.",
+                "Takes effect on the next world join.").define("tabPerJob", true);
         PREVIEW_ROTATE_SPEED = b.comment("Degrees turned per pixel dragged (GT New Horizons: 1)").defineInRange("rotateSpeed", 1.0, 0.1, 10.0);
         PREVIEW_ZOOM_SPEED = b.comment("Blocks of zoom per scroll notch (GT New Horizons: 5)").defineInRange("scrollZoom", 5.0, 0.5, 50.0);
         PREVIEW_INVERT_X = b.comment("Turn the other way when dragging left/right").define("invertHorizontal", false);

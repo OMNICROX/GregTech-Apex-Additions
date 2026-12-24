@@ -347,6 +347,14 @@ public class GTAAItems {
             .item("bottled_chaos_machine_structure_module", com.omnicrox.gtaa.common.item.BottledChaosMachineModuleItem::new)
             .lang("Bottled Chaos Machine Structure Module").model(NonNullBiConsumer.noop()).register();
 
+    // GT++'s spawn egg colours
+    public static final ItemEntry<net.minecraftforge.common.ForgeSpawnEggItem> STABALLOY_CONSTRUCT_SPAWN_EGG = REGISTRATE.item("staballoy_construct_spawn_egg",
+            p -> new net.minecraftforge.common.ForgeSpawnEggItem(com.omnicrox.gtaa.common.entity.GTAAEntities.STABALLOY_CONSTRUCT, 0x14C814, 0x141414, p))
+            .lang("Staballoy Construct Spawn Egg").model(NonNullBiConsumer.noop()).register();
+    public static final ItemEntry<net.minecraftforge.common.ForgeSpawnEggItem> INFECTED_ZEALOT_SPAWN_EGG = REGISTRATE.item("infected_zealot_spawn_egg",
+            p -> new net.minecraftforge.common.ForgeSpawnEggItem(com.omnicrox.gtaa.common.entity.GTAAEntities.INFECTED_ZEALOT, 0x28B428, 0x4B4B4B, p))
+            .lang("Infected Zealot Spawn Egg").model(NonNullBiConsumer.noop()).register();
+
     static {
         var L = REGISTRATE;
         L.addRawLang("item.gtapexadditions.bottled_chaos_credential.bound", "Bottled Chaos Credential %s");

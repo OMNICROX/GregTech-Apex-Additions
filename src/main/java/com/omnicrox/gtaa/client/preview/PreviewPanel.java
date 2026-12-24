@@ -1,5 +1,6 @@
 package com.omnicrox.gtaa.client.preview;
 
+import com.omnicrox.gtaa.common.xei.MultiblockPages;
 import com.omnicrox.gtaa.config.GTAAClientConfig;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -37,8 +38,12 @@ public final class PreviewPanel {
     static final int PART_COLS = 9, PART_ROWS = 2, PARTS_H = PART_ROWS * 18;
     static final int BAR_X = PART_COLS * 18 + 2, BAR_W = W - BAR_X - 1;
 
-    /** the "big viewer" button in the title row */
-    static final int BIG_X = W - 11;
+    /** NEI Rewrite puts its favourite button over the page's top right corner; the controller and "+" move left of it */
+    private static final int CORNER = net.minecraftforge.fml.ModList.get().isLoaded("notenoughitems") ? 16 : 0;
+    /** left edge of the controller's slot in the title row (JEI, NEI) */
+    public static final int CONTROLLER_X = W - 16 - CORNER;
+    /** the "big viewer" button in the title row, left of the controller's slot */
+    static final int BIG_X = CONTROLLER_X - 13;
 
     private PreviewPanel() {}
 
@@ -125,8 +130,15 @@ public final class PreviewPanel {
         int imx = (int) Math.floor(mx), imy = (int) Math.floor(my);
         handleMouse(p, mc, mx, my);
 
-        String name = p.def.getItem().getDescription().getString();
-        g.drawString(font, font.plainSubstrByWidth(name, BIG_X - 4), 1, 2, 0xFF303030, false);
+        String tier = MultiblockPages.tierPrefix(p.def);
+        // the tier's colours are made for dark backgrounds, so it stands on a small dark plate
+        int nameX = 1;
+        if (!tier.isEmpty()) {
+            nameX = 5 + font.width(tier.trim());
+            g.fill(0, 1, nameX - 2, 11, 0xFF303030);
+            g.drawString(font, tier, 2, 2, 0xFFFFFFFF, false);
+        }
+        g.drawString(font, cut(font, MultiblockPages.name(p.def), BIG_X - 3 - nameX), nameX, 2, 0xFF303030, false);
         drawSmall(g, BIG_X, 0, "+", imx, imy);
         g.fill(SX, SY, SX + SW, SY + SH, 0x30000000);
         g.renderOutline(SX, SY, SW, SH, 0xFF555555);
@@ -144,6 +156,7 @@ public final class PreviewPanel {
         }
         if (p.isCompiling())
             g.drawString(font, "Loading " + (int) (p.compileProgress() * 100) + "%", SX + 4, SY + SH - 11, 0xFFFFFFFF, true);
+        else g.drawString(font, cut(font, MultiblockPages.summary(p.def), SW - 8), SX + 4, SY + SH - 11, 0xFFFFFFFF, true);
 
         // what the selected spot accepts (BlockRenderer6343 shows it in place of the ingredients)
         List<ItemStack> cands = p.selected == null ? List.of() : p.candidates(p.selected);
@@ -216,7 +229,8 @@ public final class PreviewPanel {
         }
         else if (!hoveredCandidate.isEmpty()) tip = List.of(hoveredCandidate.getHoverName());
         else if (hovered != null && target == Target.NONE) tip = p.tooltip(hovered);
-        if (in(mx, my, BIG_X, 0, 10, BTN_H)) tip = List.of(Component.literal("Open the big viewer"),
+        if (in(mx, my, 0, 0, BIG_X - 2, SY)) tip = MultiblockPages.about(p.def);
+        else if (in(mx, my, BIG_X, 0, 10, BTN_H)) tip = List.of(Component.literal("Open the big viewer"),
                 Component.literal(p.groups().size() > 1 ? "Every block group's tier on its own, layers, the whole block list" :
                         "Full screen, layers, the whole block list").withStyle(ChatFormatting.GRAY));
         else if (in(mx, my, btnX(0), btnY(0), BTN_W, BTN_H)) tip = List.of(Component.literal("Toggle hatch position highlight"));
@@ -234,6 +248,11 @@ public final class PreviewPanel {
         pendingX = (int) Math.floor(gx);
         pendingY = (int) Math.floor(gy);
         pendingFrame = FRAME[0];
+    }
+
+    /** the text, ending in "..." where it does not fit */
+    private static String cut(Font font, String text, int width) {
+        return font.width(text) <= width ? text : font.plainSubstrByWidth(text, width - font.width("...")).stripTrailing() + "...";
     }
 
     static int rows(int parts) {
@@ -313,6 +332,7 @@ public final class PreviewPanel {
     private static List<Component> help() {
         List<Component> l = new ArrayList<>();
         l.add(Component.literal("Multiblock Structure").withStyle(ChatFormatting.GOLD));
+        l.add(Component.literal("Point at the name: its tier and what it does").withStyle(ChatFormatting.GRAY));
         l.add(Component.literal("Left-drag: rotate").withStyle(ChatFormatting.GRAY));
         l.add(Component.literal("Right-drag or scroll: zoom").withStyle(ChatFormatting.GRAY));
         l.add(Component.literal("Middle-drag: move").withStyle(ChatFormatting.GRAY));

@@ -9,7 +9,7 @@ public final class GTAACommonConfig {
     public static final ForgeConfigSpec.BooleanValue AUTOBUILD_CASING_FIRST;
     public static final ForgeConfigSpec.BooleanValue GLASS_TIER_LIMITS_ENERGY;
     public static final ForgeConfigSpec.BooleanValue PERSONAL_SPACE;
-    public static final ForgeConfigSpec.BooleanValue HARDER_ARMOR;
+    public static final ForgeConfigSpec.BooleanValue HARDER_ARMOR, TOXIC_MOBS;
     public static final ForgeConfigSpec.LongValue DSP_SAIL_POWER_POINT;
     public static final ForgeConfigSpec.LongValue DSP_MAX_POINTS_PER_RECEIVER;
     public static final ForgeConfigSpec.BooleanValue DSP_SAIL_DECAY;
@@ -182,6 +182,11 @@ public final class GTAACommonConfig {
                 "getting 4x faster per tier, as in GT New Horizons. false: GTCEu's limits. Needs a restart; use the same",
                 "value on server and clients.")
                 .define("highTierSpeeds", true);
+        b.pop();
+        b.comment("GTAA's own mobs").push("mobs");
+        TOXIC_MOBS = b.comment("Infected Zealots and the rare Staballoy Construct spawn all over the Nether except the Warped Forest",
+                "(biome tags gtapexadditions:toxic_mob_biomes, and toxic_mob_quiet_biomes where they are rarer). Off: only spawn eggs and commands make them.")
+                .define("toxicMobsSpawn", true);
         b.pop();
         SPEC = b.build();
     }

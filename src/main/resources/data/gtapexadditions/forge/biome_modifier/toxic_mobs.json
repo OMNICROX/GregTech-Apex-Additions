@@ -1,0 +1,18 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "#gtapexadditions:toxic_mob_biomes",
+  "spawners": [
+    {
+      "type": "gtapexadditions:infected_zealot",
+      "weight": 20,
+      "minCount": 1,
+      "maxCount": 3
+    },
+    {
+      "type": "gtapexadditions:staballoy_construct",
+      "weight": 4,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}
